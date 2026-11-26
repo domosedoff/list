@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 124" fill="none">
+  <g transform="translate(8 10)">
+    <circle cx="52" cy="52" r="48" fill="#19382E"/>
+    <path d="M52 16c-12 13-19 23-19 33 0 5 2 9 5 12l-7 8h14v18h14V69h14l-7-8c3-3 5-7 5-12 0-10-7-20-19-33Z" fill="#C5CF9B"/>
+    <path d="M31 43c-7 8-11 14-11 21 0 4 2 7 4 9l-5 6h11v8h11V79h6l-5-6c2-2 3-5 3-8 0-7-5-14-14-22Zm43 5c-7 7-11 13-11 19 0 4 1 6 4 8l-5 5h10v7h10v-7h10l-5-5c2-2 4-4 4-8 0-6-4-12-11-19" fill="#E9C98F"/>
+    <path d="M52 29v58M31 52v35m43-29v29" stroke="#19382E" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="52" cy="52" r="48" stroke="#C5CF9B" stroke-width="1.5"/>
+  </g>
+  <text x="132" y="67" fill="#19382E" font-family="Georgia, 'Times New Roman', serif" font-size="43" font-weight="700" letter-spacing="-1.7">Лиственница</text>
+  <text x="135" y="94" fill="#626E64" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.3">СОЗДАНО ПРИРОДОЙ</text>
+</svg>

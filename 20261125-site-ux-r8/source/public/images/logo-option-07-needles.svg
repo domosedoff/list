@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 124" fill="none">
+  <g transform="translate(8 10)">
+    <rect x="4" y="4" width="96" height="96" rx="28" fill="#19382E"/>
+    <path d="M28 78c17-17 27-33 45-55" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"/>
+    <path d="m37 67-12-3m17-7-13-11m24 4-4-17m12 10 12-12M48 55l-17 2m26-13 16 1m-31 31-1 13m23-50 13 7" stroke="#C5CF9B" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M70 70c7 2 12 8 12 14-7 1-13-3-15-9-2-5-1-9 3-12 3 3 3 5 0 7Z" fill="#BD5D3C"/>
+    <path d="M4 4h96v96H4z" stroke="#C5CF9B" stroke-width="1.5"/>
+  </g>
+  <text x="132" y="66" fill="#19382E" font-family="Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-2">Лиственница</text>
+  <text x="135" y="94" fill="#626E64" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.3">ПИЛОМАТЕРИАЛЫ И ОТДЕЛКА</text>
+</svg>

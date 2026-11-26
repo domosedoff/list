@@ -1,0 +1,18 @@
+[Unit]
+Description=Listvennitsa website container
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/leadbot/listvennitsa-site/current/deploy
+ExecStartPre=/usr/bin/docker compose -p listvennitsa-site -f compose.yaml config --quiet
+ExecStart=/usr/bin/docker compose -p listvennitsa-site -f compose.yaml up --no-build
+ExecStop=/usr/bin/docker compose -p listvennitsa-site -f compose.yaml down
+Restart=always
+RestartSec=10
+TimeoutStartSec=0
+TimeoutStopSec=45
+
+[Install]
+WantedBy=default.target

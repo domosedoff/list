@@ -1,0 +1,445 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { afterEach, test } from "node:test";
+import {
+  assertSiteOrigin,
+  getPublicSiteCatalog,
+  PublicSiteApiError,
+  submitPublicSiteIntake,
+} from "../source/lib/site-public-api.ts";
+import { buildSiteCheckout, canonicalUnitForDisplay, displayErpUnit, matchesPublishedVariant } from "../source/lib/site-checkout.ts";
+import { syntheticSiteIntake, syntheticSitePreview } from "../source/lib/site-public-preview-fixture.ts";
+
+const syntheticGuard = 'process.env.NODE_ENV === "development" && process.env.LIST_SITE_SYNTHETIC_FIXTURE === "true"';
+const syntheticRoutes = [
+  readFileSync(new URL("../source/app/api/site/catalog/route.ts", import.meta.url), "utf8"),
+  readFileSync(new URL("../source/app/api/site/intake/route.ts", import.meta.url), "utf8"),
+];
+const cartSource = readFileSync(new URL("../source/app/cart/cart-contents.tsx", import.meta.url), "utf8");
+
+const envKeys = [
+  "LIST_SITE_API_ENABLED",
+  "LIST_SITE_API_CONTRACT_VERSION",
+  "LIST_SITE_API_BASE_URL",
+  "LIST_SITE_PUBLIC_ID",
+  "LIST_SITE_ORIGIN",
+  "LIST_SITE_CONSENT_VERSION",
+  "LIST_SITE_MAX_FEED_AGE_SECONDS",
+  "LIST_SITE_SYNTHETIC_FIXTURE",
+  "LIST_SITE_SYNTHETIC_FEED_STATE",
+  "NODE_ENV",
+];
+const savedEnv = Object.fromEntries(envKeys.map((key) => [key, process.env[key]]));
+const originalFetch = globalThis.fetch;
+
+afterEach(() => {
+  for (const key of envKeys) {
+    if (savedEnv[key] === undefined) delete process.env[key];
+    else process.env[key] = savedEnv[key];
+  }
+  globalThis.fetch = originalFetch;
+});
+
+function configure() {
+  process.env.LIST_SITE_API_ENABLED = "true";
+  process.env.LIST_SITE_API_CONTRACT_VERSION = "site-publication-crm-catalog-mapping-20261125-r5@cc409e7ea79820fb450be14649d318987061a9aaf58f61188aafb2a687232efa";
+  process.env.LIST_SITE_API_BASE_URL = "https://platform.example.test";
+  process.env.LIST_SITE_PUBLIC_ID = "public_test_id";
+  process.env.LIST_SITE_ORIGIN = "https://list.complexmedia.ru";
+  process.env.LIST_SITE_CONSENT_VERSION = "privacy-v1";
+  process.env.LIST_SITE_MAX_FEED_AGE_SECONDS = "60";
+}
+
+function jsonResponse(value, status = 200) {
+  return new Response(JSON.stringify(value), { status, headers: { "content-type": "application/json" } });
+}
+
+function catalog(overrides = {}) {
+  const now = Date.now();
+  return {
+    ok: true,
+    as_of: new Date(now).toISOString(),
+    valid_until: new Date(now + 30_000).toISOString(),
+    currency: "RUB",
+    items: [{
+      sku: "SYNTH-WOOD-001",
+      name: "Брусок",
+      dimensions: [{ key: "length", value: "3", unit: "m" }, { key: "thickness", value: "50", unit: "mm" }, { key: "width", value: "50", unit: "mm" }],
+      quantity: { available: "3.50", precision: 2, unit: "м2" },
+      quantity_input: { mode: "base_unit", units: ["м2"], unsupported_unit_behavior: "verification_required" },
+      price: { amount_minor: 14900, currency: "RUB", basis_unit: "м2" },
+    }],
+    ...overrides,
+  };
+}
+
+function receipt(overrides = {}) {
+  return {
+    ok: true,
+    receipt_id: "opaque-receipt-001",
+    replayed: false,
+    status: "request_received",
+    order_created: false,
+    reservation_created: false,
+    shortage: false,
+    verification_required: false,
+    ...overrides,
+  };
+}
+
+function requestDraft({ mode = "base_unit", unit = "м2", quantity = 0.59, items = undefined } = {}) {
+  return {
+    purpose: "product_request",
+    contact: { name: "Synthetic visitor", phone: "+70000000000" },
+    consent: { accepted: true, version: "privacy-v1" },
+    items: items ?? [{
+      sku: "SYNTH-WOOD-001",
+      dimensions: "must-not-be-forwarded",
+      length_m: 3,
+      grade: "AB",
+      quantity_input: { mode, quantity, unit, rounded_quantity: 0.6, board_count: 2 },
+      finishes: ["Шлифовка", "Масло"],
+      color: "RAL 3005",
+    }],
+  };
+}
+
+const syntheticProduct = { sku: "SYNTH-WOOD-001", kind: "timber", dimensions: "50 × 50 мм", lengthM: 3, unit: null };
+const syntheticCartLine = (overrides = {}) => ({
+  sku: syntheticProduct.sku,
+  unit: "м²",
+  quantity: 0.59,
+  grade: "Synthetic grade",
+  finishes: ["Шлифовка"],
+  color: "Synthetic color",
+  ...overrides,
+});
+
+test("uses exact ERP UOM for base requests and rejects display-token substitution", () => {
+  const item = catalog().items[0];
+  assert.equal(matchesPublishedVariant(item, syntheticProduct), true);
+  assert.equal(canonicalUnitForDisplay(item, syntheticProduct, "м²"), "м2");
+  assert.equal(displayErpUnit("м2"), "м²");
+
+  const checkout = buildSiteCheckout([syntheticCartLine()], "fresh", new Map([[item.sku, item]]), new Map([[item.sku, syntheticProduct]]));
+  assert.equal(checkout.purpose, "product_request");
+  assert.equal(checkout.items[0].quantity_input.unit, "м2");
+  assert.notEqual(checkout.items[0].quantity_input.unit, "м²");
+  assert.deepEqual(checkout.items[0].finishes, ["Шлифовка"]);
+  assert.equal(checkout.items[0].color, "Synthetic color");
+
+  const repeated = buildSiteCheckout([syntheticCartLine({ quantity: 0.1 }), syntheticCartLine({ quantity: 0.2 })],
+    "fresh", new Map([[item.sku, item]]), new Map([[item.sku, syntheticProduct]]));
+  assert.equal(repeated.items[0].quantity_input.quantity, 0.3, "merged cart quantities remain plain decimals accepted by the API");
+
+  const latinLookalike = { ...item, quantity: { ...item.quantity, unit: "m2" },
+    quantity_input: { ...item.quantity_input, units: ["m2"] }, price: { ...item.price, basis_unit: "m2" } };
+  assert.equal(canonicalUnitForDisplay(latinLookalike, syntheticProduct, "м²"), null);
+});
+
+test("dimension mismatch hides feed data and routes the request to a contact-only manager inquiry", () => {
+  const item = catalog().items[0];
+  const mismatch = { ...item, dimensions: item.dimensions.map((dimension) => dimension.key === "width" ? { ...dimension, value: "60" } : dimension) };
+  assert.equal(matchesPublishedVariant(mismatch, syntheticProduct), false);
+  const result = buildSiteCheckout([syntheticCartLine()], "fresh", new Map([[item.sku, mismatch]]), new Map([[item.sku, syntheticProduct]]));
+  assert.equal(result.purpose, "contact_request");
+  assert.deepEqual(result.items, []);
+  assert.equal(result.managerInquiry, true);
+
+  const meterDimensions = item.dimensions.map((dimension) => dimension.key === "thickness" || dimension.key === "width"
+    ? { ...dimension, value: "0.05", unit: "m" } : dimension);
+  assert.equal(matchesPublishedVariant({ ...item, dimensions: meterDimensions }, syntheticProduct), true,
+    "the exact same dimensions in metric base units remain a deterministic match");
+});
+
+test("linear metres use manager verification with no ERP price or stock path", () => {
+  const item = catalog().items[0];
+  const line = syntheticCartLine({ unit: "пог. м", quantity: 1.2 });
+  assert.equal(canonicalUnitForDisplay(item, syntheticProduct, line.unit), null);
+  const result = buildSiteCheckout([line], "fresh", new Map([[item.sku, item]]), new Map([[item.sku, syntheticProduct]]));
+  assert.equal(result.items[0].quantity_input.mode, "manager_verification");
+  assert.equal(result.items[0].quantity_input.unit, "linear_m");
+  assert.equal(result.items[0].quantity_input.quantity, 1.2);
+  assert.equal(result.managerInquiry, false);
+  const stale = buildSiteCheckout([line], "stale", new Map([[item.sku, item]]), new Map([[item.sku, syntheticProduct]]));
+  assert.equal(stale.purpose, "contact_request");
+  assert.deepEqual(stale.items, []);
+});
+
+test("base quantities are never submitted from stale or missing feed data", () => {
+  const item = catalog().items[0];
+  const line = syntheticCartLine();
+  for (const [status, items] of [["stale", new Map([[item.sku, item]])], ["fresh", new Map()]]) {
+    const result = buildSiteCheckout([line], status, items, new Map([[item.sku, syntheticProduct]]));
+    assert.equal(result.purpose, "contact_request");
+    assert.deepEqual(result.items, []);
+    assert.equal(result.managerInquiry, true);
+  }
+});
+
+test("rejects duplicate SKU rows in a catalog snapshot", async () => {
+  configure();
+  const row = catalog().items[0];
+  globalThis.fetch = async () => jsonResponse(catalog({ items: [row, row] }));
+  await assert.rejects(getPublicSiteCatalog(), (error) => error instanceof PublicSiteApiError && error.code === "invalid_upstream_response");
+});
+
+test("maps the platform catalog DTO, preserves precision, and converts kopecks", async () => {
+  configure();
+  let called;
+  globalThis.fetch = async (url, init) => {
+    called = { url: String(url), init };
+    return jsonResponse(catalog());
+  };
+
+  const result = await getPublicSiteCatalog();
+
+  assert.equal(result.freshness, "fresh");
+  assert.equal(result.items[0].sku, "SYNTH-WOOD-001");
+  assert.deepEqual(result.items[0].dimensions[0], { key: "length", value: "3", unit: "m" });
+  assert.deepEqual(result.items[0].quantity, { available: "3.50", precision: 2, unit: "м2" });
+  assert.equal(result.items[0].price.amount_minor, 14900);
+  assert.equal(result.items[0].price.amount_rub, "149.00");
+  assert.equal(result.items[0].price.basis_unit, "м2");
+  assert.equal(called.url, "https://platform.example.test/api/public/site/public_test_id/catalog");
+  assert.equal(called.init.cache, "no-store");
+  assert.equal(new Headers(called.init.headers).get("origin"), "https://list.complexmedia.ru");
+});
+
+test("hides all numeric rows when as_of exceeds the local max age or valid_until expires", async () => {
+  configure();
+  process.env.LIST_SITE_MAX_FEED_AGE_SECONDS = "30";
+  globalThis.fetch = async () => {
+    const now = Date.now();
+    return jsonResponse(catalog({
+      as_of: new Date(now - 45_000).toISOString(),
+      valid_until: new Date(now + 30_000).toISOString(),
+    }));
+  };
+  const old = await getPublicSiteCatalog();
+  assert.equal(old.freshness, "stale");
+  assert.deepEqual(old.items, []);
+
+  globalThis.fetch = async () => {
+    const now = Date.now();
+    return jsonResponse(catalog({
+      as_of: new Date(now - 1_000).toISOString(),
+      valid_until: new Date(now - 1).toISOString(),
+    }));
+  };
+  const expired = await getPublicSiteCatalog();
+  assert.equal(expired.freshness, "stale");
+  assert.deepEqual(expired.items, []);
+});
+
+test("maps the platform stale snapshot error to an empty stale catalog", async () => {
+  configure();
+  globalThis.fetch = async () => jsonResponse({ error: "catalog_snapshot_stale" }, 503);
+  const result = await getPublicSiteCatalog();
+  assert.equal(result.freshness, "stale");
+  assert.deepEqual(result.items, []);
+  assert.equal(result.as_of, null);
+});
+
+test("requires the exact r5 contract-document pin and rejects r2 before network access", async () => {
+  configure();
+  let calls = 0;
+  globalThis.fetch = async () => { calls += 1; return jsonResponse(catalog()); };
+  process.env.LIST_SITE_API_CONTRACT_VERSION = "site-erp-publication-crm-intake-20261125-r2@91f9ae95cbaa4f4f1b40345b9f91331ccd8cfd5e890a22b3033b9bc95ff4dbf7";
+  await assert.rejects(getPublicSiteCatalog(), (error) => error instanceof PublicSiteApiError && error.code === "integration_disabled");
+  assert.equal(calls, 0, "a stale contract pin cannot call the platform");
+  configure();
+  const mapped = await getPublicSiteCatalog();
+  assert.equal(mapped.items[0].sku, "SYNTH-WOOD-001", "the exact r5 contract pin accepts the reviewed DTO shape");
+});
+
+test("maps product intake to the allowlisted platform DTO and preserves requested options", async () => {
+  configure();
+  let sent;
+  globalThis.fetch = async (url, init) => {
+    sent = { url: String(url), init, body: JSON.parse(String(init.body)) };
+    return jsonResponse(receipt({ status: "shortage_request_received", shortage: true }));
+  };
+
+  const result = await submitPublicSiteIntake(requestDraft(), "synthetic-key-0001");
+
+  assert.equal(sent.url, "https://platform.example.test/api/public/site/public_test_id/intake");
+  assert.equal(new Headers(sent.init.headers).get("origin"), "https://list.complexmedia.ru");
+  assert.equal(new Headers(sent.init.headers).get("idempotency-key"), "synthetic-key-0001");
+  assert.deepEqual(sent.body.lines, [{
+    sku: "SYNTH-WOOD-001",
+    quantity: "0.59",
+    unit: "м2",
+    requested_options: { finish: "Шлифовка, Масло", color: "RAL 3005", grade: "AB" },
+  }]);
+  assert.equal(sent.body.consent.policy_version, "privacy-v1");
+  assert.equal(sent.body.website, "");
+  assert.equal("dimensions" in sent.body.lines[0], false);
+  assert.equal("length_m" in sent.body.lines[0], false);
+  assert.equal("board_count" in sent.body.lines[0], false);
+  assert.equal("price" in sent.body.lines[0], false);
+  assert.equal(result.status, "shortage_request_received");
+  assert.equal(result.shortage, true);
+  assert.equal(result.order_created, false);
+  assert.equal(result.reservation_created, false);
+});
+
+test("sends linear metres only as manager verification and preserves replay receipt", async () => {
+  configure();
+  let sent;
+  globalThis.fetch = async (_url, init) => {
+    sent = JSON.parse(String(init.body));
+    return jsonResponse(receipt({
+      replayed: true,
+      status: "verification_request_received",
+    shortage: null,
+      verification_required: true,
+    }));
+  };
+
+  const result = await submitPublicSiteIntake(requestDraft({
+    mode: "manager_verification",
+    unit: "linear_m",
+    quantity: "3",
+  }), "synthetic-key-replay-01");
+
+  assert.equal(sent.lines[0].quantity, "3");
+  assert.equal(sent.lines[0].unit, "linear_m");
+  assert.equal(sent.lines[0].requested_options.color, "RAL 3005");
+  assert.equal(result.replayed, true);
+  assert.equal(result.verification_required, true);
+  assert.equal(result.shortage, null);
+});
+
+test("accepts only positive plain decimal quantities for every request unit", async () => {
+  configure();
+  let calls = 0;
+  let sent;
+  globalThis.fetch = async (_url, init) => {
+    calls += 1;
+    sent = JSON.parse(String(init.body));
+    return jsonResponse(receipt({
+      status: "verification_request_received",
+      shortage: null,
+      verification_required: true,
+    }));
+  };
+
+  for (const [mode, unit] of [["base_unit", "м2"], ["manager_verification", "linear_m"]]) {
+    for (const quantity of ["0", "-1", "abc", "1e3", "1.1234567891"]) {
+      await assert.rejects(
+        submitPublicSiteIntake(requestDraft({ mode, unit, quantity }), `invalid-quantity-${mode}-${quantity}-01`),
+        (error) => error instanceof PublicSiteApiError && error.code === "invalid_request" && error.status === 400,
+      );
+    }
+  }
+  assert.equal(calls, 0, "invalid quantities are rejected before the site calls the platform");
+
+  const boundary = await submitPublicSiteIntake(requestDraft({
+    mode: "manager_verification",
+    unit: "linear_m",
+    quantity: "0.000000001",
+  }), "valid-linear-decimal-boundary-01");
+  assert.equal(calls, 1);
+  assert.equal(sent.lines[0].quantity, "0.000000001");
+  assert.equal(sent.lines[0].unit, "linear_m");
+  assert.equal(boundary.status, "verification_request_received");
+  assert.equal(boundary.shortage, null);
+});
+
+test("rejects an intake response without a receipt and inconsistent verification state", async () => {
+  configure();
+  globalThis.fetch = async () => jsonResponse({
+    ok: true,
+    replayed: false,
+    status: "verification_request_received",
+    shortage: false,
+    verification_required: true,
+    order_created: false,
+    reservation_created: false,
+  });
+  await assert.rejects(
+    submitPublicSiteIntake(requestDraft({ mode: "manager_verification", unit: "linear_m" }), "synthetic-key-invalid-01"),
+    (error) => error instanceof PublicSiteApiError && error.code === "invalid_upstream_response",
+  );
+});
+
+test("preserves an idempotency conflict without leaking upstream response text", async () => {
+  configure();
+  globalThis.fetch = async () => jsonResponse({ error: "idempotency_payload_conflict", detail: "private backend text" }, 409);
+  await assert.rejects(
+    submitPublicSiteIntake(requestDraft(), "synthetic-key-conflict-01"),
+    (error) => error instanceof PublicSiteApiError && error.code === "idempotency_payload_conflict" && error.status === 409,
+  );
+});
+
+test("contact-only intake is supported and same-origin is enforced", async () => {
+  configure();
+  let sent;
+  globalThis.fetch = async (_url, init) => {
+    sent = JSON.parse(String(init.body));
+    return jsonResponse(receipt());
+  };
+  await submitPublicSiteIntake({
+    purpose: "contact_request",
+    contact: { name: "Synthetic visitor", email: "visitor@example.test" },
+    consent: { accepted: true, version: "privacy-v1" },
+    message: "Please call me",
+    items: [],
+  }, "synthetic-key-contact-01");
+  assert.equal(sent.purpose, "contact_request");
+  assert.deepEqual(sent.lines, []);
+  assert.equal(sent.message, "Please call me");
+  assert.throws(
+    () => assertSiteOrigin(new Request("https://list.complexmedia.ru/api/site/intake", { headers: { origin: "https://other.example.test" } })),
+    (error) => error instanceof PublicSiteApiError && error.code === "origin_not_allowed",
+  );
+});
+
+test("synthetic preview is development-only and replays mock receipts without writes", () => {
+  const globals = globalThis;
+  globals.__listSiteSyntheticIntakes?.clear();
+  process.env.LIST_SITE_SYNTHETIC_FIXTURE = "true";
+  process.env.NODE_ENV = "production";
+  for (const route of syntheticRoutes) {
+    const guardAt = route.indexOf(syntheticGuard);
+    const fixtureAt = route.indexOf("await import(\"../../../../lib/site-public-preview-fixture\")");
+    assert.ok(guardAt >= 0 && fixtureAt > guardAt, "synthetic fixture import is behind the explicit development-only guard");
+  }
+  process.env.NODE_ENV = "development";
+  process.env.LIST_SITE_SYNTHETIC_FEED_STATE = "stale";
+  assert.equal(syntheticSitePreview().catalog.items.length, 0, "stale fixture contains no numeric rows");
+  delete process.env.LIST_SITE_SYNTHETIC_FEED_STATE;
+  const fixture = syntheticSitePreview();
+  assert.equal(fixture.mode, "synthetic");
+  assert.equal(fixture.catalog.items[0].quantity.available, "0.37");
+  assert.equal(fixture.catalog.items[0].price.amount_rub, "123456.78");
+
+  const body = { purpose: "product_request", items: [{ sku: "41KM-0015", quantity_input: { mode: "base_unit", quantity: 1, unit: "м2" } }] };
+  const first = syntheticSiteIntake(body, "synthetic-intake-key-0001");
+  assert.equal(first.status, 200);
+  assert.equal(first.body.mode, "synthetic");
+  const firstReceipt = first.body.receipt;
+  assert.equal(firstReceipt.shortage, true);
+  assert.equal(firstReceipt.order_created, false);
+  assert.equal(firstReceipt.reservation_created, false);
+  const replay = syntheticSiteIntake(body, "synthetic-intake-key-0001");
+  assert.equal(replay.body.receipt.receipt_id, firstReceipt.receipt_id);
+  assert.equal(replay.body.receipt.replayed, true);
+  assert.equal(syntheticSiteIntake({ ...body, items: [] }, "synthetic-intake-key-0001").status, 409);
+
+  const linear = syntheticSiteIntake({ items: [{ sku: "41KM-0015", quantity_input: { mode: "manager_verification", quantity: 2, unit: "linear_m" } }] }, "synthetic-intake-key-0002");
+  assert.equal(linear.body.receipt.shortage, null);
+  assert.equal(linear.body.receipt.verification_required, true);
+  globals.__listSiteSyntheticIntakes?.clear();
+});
+
+test("cart notice does not claim CRM intake in synthetic or unconfigured mode", () => {
+  assert.match(cartSource, /feed\.mode === "synthetic"\s*\?\s*"Локальный тест: отправка не создаёт CRM-заявку\."\s*:\s*feed\.mode === "live"/);
+  assert.match(cartSource, /feed\.mode === "live"\s*\?\s*"Отправка создаёт CRM-заявку для менеджера\."/);
+  assert.match(cartSource, /Подключение CRM ещё не настроено; заявка не отправлена\./);
+  assert.doesNotMatch(cartSource, /<p className=\{styles\.cartNote\}>Отправка создаёт CRM-заявку/);
+  const catalogSource = readFileSync(new URL("../source/app/catalog/catalog-browser.tsx", import.meta.url), "utf8");
+  assert.match(catalogSource, /showLiveData = Boolean\(feedItem && feedVariantMatches && selectedBaseUnit && \(!isTimber \|\| measurement === "area"\)\)/);
+  assert.match(cartSource, /matchesPublishedVariant\(item, product\)/);
+});

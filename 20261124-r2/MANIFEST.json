@@ -1,0 +1,109 @@
+{
+  "release": "listvennitsa-site-catalog-20261124-r2",
+  "createdAt": "2026-11-24T17:52:16.7542912+03:00",
+  "status": "candidate_frozen",
+  "ownerAuthorization": "Explicit owner approval in this thread for build, desktop/mobile review, and publication of the catalog without prices or stock; preserve unrelated changes.",
+  "base": {
+    "productionRelease": "20261124-1",
+    "sourceArchive": "deploy/source-20261124-1.tar.gz",
+    "sourceArchiveSha256": "C183934A0175D25BFB38DA86119E225248EAED1D7E8A0AD0F525793B185318D0"
+  },
+  "artifact": {
+    "file": "listvennitsa-site-20261124-r2.tar.gz",
+    "sha256": "65DE9C0BFEF098D496319FC52649C9E7C6F01FCEEE2A35451168FB68138EFD21",
+    "bytes": 11914953,
+    "dockerImage": "listvennitsa-site:20261124-2",
+    "changedFiles": [
+      {
+        "path": "app/catalog/page.tsx",
+        "sha256": "5EC8032349D9974A1E379A96418C7459630EC3C0E61EAA347DF92F954C372BB4",
+        "baseSha256": "AAA2F8E37C328F4F7D3B759B33A193AFCD5E8FE25CD8B48ED6D18D87412C9645"
+      },
+      {
+        "path": "app/catalog/catalog-browser.tsx",
+        "sha256": "F48CEB35A5BB3F4AFE9F8BF21AE4B5C75AB0DFAAF8516DEB488E1D927E473DF2",
+        "baseSha256": "7591143D15EA789888CD480554CEF16A4DDA36ED4F50055D42D525417D75CA3B"
+      },
+      {
+        "path": "app/catalog/catalog.module.css",
+        "sha256": "5F3BE2333AF7F28BA713EBEC23273B1418F0819170152A91A4C9997E53633402",
+        "baseSha256": "966CF4952F2712221C62A63BE189D82BD43F79B781771637719A36808D3598BC"
+      },
+      {
+        "path": ".dockerignore",
+        "sha256": "6BF06B640390C688EE798D4FC774721E28FBEECF15BB9C88D7AD37388E02616E",
+        "baseSha256": "0DD0C27C482830CA44E58F580B7CD24A5BEFB00407033CD0515C8D0E2583E4C9"
+      },
+      {
+        "path": "deploy/compose.yaml",
+        "sha256": "64733FB236FEDA3CCDDBCD39074479591E9108A91D1E422C31C4D05CBA3F63ED",
+        "baseSha256": "A5EE47CEFDC6E66139D2B18B4DFF8FF2F7202E4DACD87E7DA77F3CBD3541D052"
+      }
+    ],
+    "unchangedIncludedFiles": [
+      {
+        "sha256": "DF97DDC9EF2B8F970B4B5770750BE2CC38CFA51222F1D1B90993FA13F0CC28EE",
+        "path": "app/catalog/catalog-products.json"
+      },
+      {
+        "sha256": "38ADCA050DC08BAABD4D0E25C9F3B70FEF8AC4ACC412B850B33592DF6CB1BC24",
+        "path": "public/images/hardware-category-20261124.png"
+      }
+    ]
+  },
+  "checks": {
+    "sourceDiff": "Exactly five file differences vs frozen Production 20261124-1 archive; 43 source files remain identical in count.",
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "next": "16.4.6",
+      "node": "22.16.0",
+      "bundler": "Turbopack",
+      "routes": [
+        "/",
+        "/_not-found",
+        "/catalog",
+        "/consent",
+        "/contacts",
+        "/delivery",
+        "/finishing",
+        "/logo-options",
+        "/privacy",
+        "/request"
+      ]
+    },
+    "catalog": {
+      "skuCount": 244,
+      "uniqueSkuCount": 244,
+      "priceOrStockFields": false,
+      "imageReferences": 5,
+      "missingImages": 0,
+      "grouping": "Profile cards with exact SKU variants for grade and length",
+      "cart": "Local-only; no CRM submission and no stock reservation"
+    },
+    "browser": {
+      "desktop": "Checked in local browser: search updates during typing, only one category expands, local cart and removal work, cookie notice button closes notice.",
+      "mobile": "Full device viewport emulation was unavailable; responsive CSS breakpoints were inspected. Marked as a remaining acceptance limitation."
+    }
+  },
+  "production": {
+    "installed": false,
+    "dns": "NXDOMAIN on 2026-11-24; public host unavailable until owner configures DNS A record list -> 217.177.44.253",
+    "internalRoute": "Existing r1 returned HTTP 200 through local Traefik host routing in read-only preflight",
+    "changesExcluded": [
+      "Prices",
+      "live ERP stock",
+      "reservations",
+      "CRM submission",
+      "platform API",
+      "DNS",
+      "TLS configuration"
+    ]
+  },
+  "rollback": {
+    "keepRelease": "20261124-1",
+    "keepImage": "listvennitsa-site:20261124-1",
+    "procedure": "Restore current symlink to releases/20261124-1 and restart listvennitsa-site.service",
+    "databaseChanges": false
+  }
+}

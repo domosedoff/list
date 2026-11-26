@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 124" fill="none">
+  <g transform="translate(8 10)">
+    <circle cx="52" cy="52" r="48" fill="#E8E4D9"/>
+    <path d="M24 78C24 43 44 22 80 21c0 34-19 56-54 59l-2-2Z" fill="#C5CF9B" stroke="#19382E" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M27 77 75 27M39 65l-1-19m14 5 18-2M47 56l-14 1m31-18 2 13" stroke="#19382E" stroke-width="2" stroke-linecap="round"/>
+    <path d="M52 4a48 48 0 1 1 0 96 48 48 0 0 1 0-96Z" stroke="#BD5D3C" stroke-width="2"/>
+  </g>
+  <text x="132" y="69" fill="#19382E" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" letter-spacing="-1.8">Лиственница</text>
+  <text x="135" y="94" fill="#626E64" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.3">ДЕРЕВО · МАТЕРИАЛ · ФАКТУРА</text>
+</svg>

@@ -1,0 +1,11 @@
+**/.git
+**/.next
+**/node_modules
+**/.env
+**/.env.*
+design-previews
+*.log
+npm-debug.log*
+*.md
+AGENTS.md
+deploy/source-*.tar.gz
