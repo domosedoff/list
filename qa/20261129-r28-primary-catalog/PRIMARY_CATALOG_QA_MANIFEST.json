@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "qa": "r28-primary-catalog-pr-copy",
+  "status": "review_artifact_only",
+  "deployment_allowed": false,
+  "r28_readiness_manifest_sha256": "cf470aff440348235d6e029995534adb25f8cd1ca79fcde8045cae19c5add131",
+  "parent_external_qa_manifest_sha256": "53eb928b6a2ac35436f20ea8baf16cf3b21a5ae7b0aafdf3789e42e4a606668a",
+  "repository_base_commit": "27e023b86c5e836263b8f4296cdbd45cf086f17b",
+  "combined_test_result": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "external_network_requests": 0,
+    "production_changes": false
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 2234,
+      "sha256": "13765380ea06750986a00e88ee4addb4dbd24e8996e1c3016ffc73b35e177ba0"
+    },
+    {
+      "path": "primary-catalog.test.mjs",
+      "size_bytes": 7842,
+      "sha256": "3fb277a0b457064c168d8e6a4a4e94bab8f08c443a1ba86dc92bd0387f439a11"
+    },
+    {
+      "path": "PRIMARY_CATALOG_RESULT.json",
+      "size_bytes": 2653,
+      "sha256": "117a6356de0c32e2fac7b48f01ef66dc66b4bebaf15c39c7717dfdd8a0615c5c"
+    }
+  ]
+}

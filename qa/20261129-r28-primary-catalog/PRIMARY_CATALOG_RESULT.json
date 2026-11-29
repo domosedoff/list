@@ -1,0 +1,52 @@
+{
+  "qa": "listvennitsa-r28-primary-catalog",
+  "observed_on": "2026-11-29",
+  "status": "passed",
+  "candidate": "20261129-public-site-api-adapter-r28-positive-cart-validation",
+  "r28_readiness_manifest_sha256": "cf470aff440348235d6e029995534adb25f8cd1ca79fcde8045cae19c5add131",
+  "platform_release_manifest_sha256": "cec27210872b9bfaf0d8f3b3dbb376145bf41c1b28be2f0f6e847550fcf7fc08",
+  "test_file": "primary-catalog.test.mjs",
+  "test_file_sha256": "3fb277a0b457064c168d8e6a4a4e94bab8f08c443a1ba86dc92bd0387f439a11",
+  "runtime": {
+    "os": "Windows",
+    "node": "v22.16.0",
+    "test_count": 1,
+    "passed": 1,
+    "failed": 0
+  },
+  "command": "node --experimental-strip-types --import=./verification/register-test-loader.mjs --test verification/site-r24-platform-pins.test.mjs verification/site-r23-catalog-filter.test.mjs ../qa/20261129-r28-primary-catalog/primary-catalog.test.mjs",
+  "verified": [
+    "R28 manifest and five involved source-file hashes",
+    "Platform R3 API/release/mapping contract pins",
+    "Mocked public catalog GET returns the selected retail price for exact SKU/dimensions",
+    "Fresh exact variant resolves to the catalog card and formats as 1 234,50 ₽ / м²",
+    "Catalog card source displays the formatted retail price only for a fresh exact feed row",
+    "Empty upstream items produce no BFF catalog row, no display product and no price candidate",
+    "Browser-facing response omits stock, quantity, availability, wholesale, cost, generic-price and ERP identity fields",
+    "No cart or stock-validation code is imported; fetch is replaced by an in-process stub"
+  ],
+  "limitations": [
+    "This is not a browser DOM or visual acceptance test; the price rendering branch is checked statically and the formatter runs directly.",
+    "The empty upstream response models Platform R3 omission of zero-stock variants; it does not query live stock or prove current 41-й км data.",
+    "No live API, Docker/Compose build, profile, token, feed or Production behavior was exercised."
+  ],
+  "external_network_requests": 0,
+  "production_changes": false,
+  "cart_validation_tested": false,
+  "deployment_allowed": false,
+  "repository_copy": {
+    "base_commit": "27e023b86c5e836263b8f4296cdbd45cf086f17b",
+    "branch": "codex/site-r28-review-20261129",
+    "path_adjustment_only": true,
+    "combined_run": {
+      "node": "v22.16.0",
+      "test_count": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "component_tests": 11,
+      "focused_primary_catalog_test": 1
+    }
+  },
+  "parent_external_qa_manifest_sha256": "53eb928b6a2ac35436f20ea8baf16cf3b21a5ae7b0aafdf3789e42e4a606668a"
+}

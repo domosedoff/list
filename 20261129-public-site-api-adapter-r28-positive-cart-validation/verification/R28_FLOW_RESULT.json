@@ -1,0 +1,22 @@
+{
+  "candidate": "20261129-public-site-api-adapter-r28-positive-cart-validation",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--experimental-strip-types",
+    "--import=./verification/register-test-loader.mjs",
+    "--test",
+    "verification/site-r28-positive-cart-flow.test.mjs"
+  ],
+  "exit_code": 0,
+  "signal": null,
+  "error": null,
+  "tests": 1,
+  "passed": 1,
+  "failed": 0,
+  "output_sha256": "28dd7220061a8836724a74486d3dcbaa8462435b9d724de011212675e4849476",
+  "tap_sha256": "28dd7220061a8836724a74486d3dcbaa8462435b9d724de011212675e4849476",
+  "network_access_requested": false,
+  "actual_live_calls": false,
+  "production_changes": false,
+  "status": "PASS"
+}

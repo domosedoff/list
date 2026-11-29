@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "candidate": "site-publication-sale-tiers-zero-stock-20261128-r3-owner-rounding",
+  "created_on": "2026-11-28T15:49:26.318Z",
+  "status": "provisional_local_candidate",
+  "review_status": "pending_exact_sha_read_only_review",
+  "contracts": {
+    "public_api_contract": {
+      "path": "PUBLIC_API_CONTRACT.md",
+      "sha256": "d33442585f26a61d0be21e732fc08bf964cf1c9c4ac9b5bcbf77b67f9813a83e"
+    },
+    "public_mapping_contract": {
+      "path": "PUBLIC_MAPPING_CONTRACT.md",
+      "sha256": "7c18eba6f9698df54522e58ea32a5604b3904ce3b6b8f14c165c5ec787e0fea7"
+    }
+  },
+  "release_scope": "universal_company_scoped_named_sale_tiers_from_actual_posted_receipt_cost_with_explicit_profile_selection; public_feed_only_selected_tier_and_exact_positive_stock_variants; zero_stock_variants_omitted; no_public_stock_quantity_status_nonselected_tier_cost_or_generic_price_fallback; authenticated_read_only_coarse_stock_validation; intake_default_off",
+  "release_gate": "Local candidate only. Main platform developer is the sole Production releaser. Any release requires independent exact-manifest review, current owner decision, matching fresh read-only preflight, reviewed proxy receipt, and standard SQLite+code backup/deploy-lock/staged self-check. Catalog import, ERP mapping, publication profile, site adapter and feed activation remain separate data/acceptance gates.",
+  "baseline": {
+    "schema_version": 135,
+    "source_file_count": 89,
+    "source_snapshot_sha256": "8fada78a0cd2e7be5669e35be39fa1db725be9cab45e477720d04dde6ee063d4",
+    "source_inventory_file": "BASELINE_SHA256SUMS.txt",
+    "source_snapshot_method": "SHA-256 of UTF-8 src/relative/path|sha256 lines, ordinal path order, LF separators, no trailing LF.",
+    "reconstruction": "Exact 89-file source inventory captured in the frozen stock-only R1 baseline and reconstructed as described in BASELINE_REF.md; reported live source must be rechecked before any release.",
+    "fresh_live_preflight": "full_current_source_hash_preflight_not_run_for_this_candidate; repeat immediately before installation"
+  },
+  "payload": {
+    "files": [
+      {
+        "path": "src/app.js",
+        "base_sha256": "4a0d56d46cb9e75de91d8745f3a0e762415d80c8e9156f4e1348f67e1874f7b2",
+        "sha256": "20c7ed7627ad49b9c41ab3ef6b85b2a62007e6e50d210853fc7308bf625b5af0",
+        "bytes": 147937
+      },
+      {
+        "path": "src/crm.mjs",
+        "base_sha256": "9b2431954cee68d16c8843980f27f320635e82e6844f36f886f4ed67cc01b3c2",
+        "sha256": "897e0dac9ee064469ed684162d86628be929a65632d35c0b8deef4118b73a3ad",
+        "bytes": 283725
+      },
+      {
+        "path": "src/db.mjs",
+        "base_sha256": "61abb0e220ebb800be2a1f689326b6f623517d9b83ce230592748de8b7a62d6b",
+        "sha256": "9837a776982b2c45cf9feb9f68583a507193a4bbf76998a36c9945ced0cc9e43",
+        "bytes": 904992
+      },
+      {
+        "path": "src/erp.mjs",
+        "base_sha256": "be9cfc95939a8eac6b0e57326f36f638f05a8c4b87ee0a2b4ad46683bdc06fea",
+        "sha256": "17486d9410b75aa565912e61b213eca626dac2a4bd6796bca08c9b49b8649d74",
+        "bytes": 361580
+      },
+      {
+        "path": "src/erp_documents_schema.sql",
+        "base_sha256": "d2b8373ac3a8f94163adfee2580ae9455e6a3cc1568fec33a921dad4efc11fef",
+        "sha256": "4f17c351bf96bece7231e913c15367149148f9c9956e2b5b0fd98849ecc5cb53",
+        "bytes": 21758
+      },
+      {
+        "path": "src/erp_schema.sql",
+        "base_sha256": "1aa4844a54c36d00c032bfdd5576d23de57cc1aa6ff7f6a25a7f9e18b0934e0e",
+        "sha256": "ed9ed0656394215dd16f26c6f22770ee83a1f78241b04a9fe2b76a523440267b",
+        "bytes": 17058
+      },
+      {
+        "path": "src/server.mjs",
+        "base_sha256": "1278f606fd8c8c6e28dbf11ca462070ccc43b864fccc75d3560eb527451c1edc",
+        "sha256": "656e9f1a7373f7474ab445988dac393396af747d8b5d2d305642ec49d5707b2d",
+        "bytes": 969698
+      },
+      {
+        "path": "src/site_publication.mjs",
+        "base_sha256": null,
+        "sha256": "1a418102a297c012ed6900339b61d89563cb59fed057e41e037fce19b0fe309c",
+        "bytes": 64964
+      },
+      {
+        "path": "src/site_publication_schema.sql",
+        "base_sha256": null,
+        "sha256": "75e706bea89e763afefbd67831203ade6d1eeab8726d4f7eec59d8790e4be6a8",
+        "bytes": 10318
+      },
+      {
+        "path": "src/views.mjs",
+        "base_sha256": "0a38f9301211d458a14c9804fd5cff50ed1754a0694a020e78fb993fe8e88b8d",
+        "sha256": "95fa585315f60482d9e7c84c73c5490525bdc15064589f4f1401df603bb2687e",
+        "bytes": 1071608
+      },
+      {
+        "path": "src/webchat.mjs",
+        "base_sha256": "c7b71a730ceb080a6bc4c1e7e4d75766a294a679c61a8a94ad0970cc184a0834",
+        "sha256": "dd1c2dd462ee45c627d229a0d3c5ef24673f4346070ba7b5beabd34f35ec4a6a",
+        "bytes": 23202
+      }
+    ],
+    "aggregate_sha256": "1db3ffdfb55218d478efa221842b12bf5c80a37be3a28c4da2fa77a8817aa251",
+    "aggregate_method": "SHA-256 of UTF-8 path|sha256 lines sorted ordinally and joined by LF without trailing LF."
+  },
+  "database": {
+    "schema_before": 135,
+    "schema_after": 143,
+    "migration_required": true,
+    "migration": "Advances the exact schema-135 baseline to schema 143, carrying the existing site-publication/token and stock-validation work and adding company-scoped sale tiers, explicit profile tier selection, PO-line variant dimensions, posted receipt-line actual costs, and the separate actual-cost permission. No catalog/profile/tier/cost data is seeded; planned PO costs are not copied, and generic price rows are not backfilled or reclassified."
+  },
+  "verification": {
+    "files": [
+      {
+        "path": "BASELINE_REF.md",
+        "sha256": "a4810c90be296baac9c574d291b30a84b4a65f527c404296da4354e92adfce78",
+        "bytes": 1711
+      },
+      {
+        "path": "BASELINE_SHA256SUMS.txt",
+        "sha256": "e60376c80e48a3a4c0fb5c8fa2296a5a5c0a0e1dd21325cdb950534b805fccef",
+        "bytes": 8033
+      },
+      {
+        "path": "CANDIDATE_SCOPE.md",
+        "sha256": "2e57465420e756fd0360fc6d141b89f8feaba395d578ef659fd66211d8d0c9be",
+        "bytes": 4255
+      },
+      {
+        "path": "PUBLIC_API_CONTRACT.md",
+        "sha256": "d33442585f26a61d0be21e732fc08bf964cf1c9c4ac9b5bcbf77b67f9813a83e",
+        "bytes": 5427
+      },
+      {
+        "path": "PUBLIC_MAPPING_CONTRACT.md",
+        "sha256": "7c18eba6f9698df54522e58ea32a5604b3904ce3b6b8f14c165c5ec787e0fea7",
+        "bytes": 6665
+      },
+      {
+        "path": "README.md",
+        "sha256": "b79bcd204256a03786acf22904556af23b4551dbf0fdace46c5745efce9bcfe3",
+        "bytes": 3163
+      },
+      {
+        "path": "verification/RESULT.json",
+        "sha256": "729cba44810fa7b9f332a45e5dd93e3e57f162169c96056850d09ce350e4981e",
+        "bytes": 3096
+      },
+      {
+        "path": "verification/build-manifest.mjs",
+        "sha256": "b0abc8395afdc8ad89ef0987f5b2adecbe1e8090c071c344278bf26fa1e56097",
+        "bytes": 10288
+      },
+      {
+        "path": "verification/catalog_erp_mapping.test.mjs",
+        "sha256": "222d419aa845a7f41e94e694d3164f720db4210aa5ed9ec47083bc106fa8305e",
+        "bytes": 35401
+      },
+      {
+        "path": "verification/fixtures/erp_item_uom_fixture.json",
+        "sha256": "915818cdc72ae30e58cbbfb9678446729b9431cafef3627e59ff0f421a404d59",
+        "bytes": 17566
+      },
+      {
+        "path": "verification/fixtures/site_catalog_import_fixture.json",
+        "sha256": "9e92bda0c9e87e664635cbd4fa23419dc76be1b481e0836d34ecd4751efe7ccb",
+        "bytes": 333316
+      },
+      {
+        "path": "verification/no-network.mjs",
+        "sha256": "c81e94f85bfdbc46238c74547a111d6f2f1952c303d4275ed0d80b4381fc1002",
+        "bytes": 152
+      },
+      {
+        "path": "verification/run-tests.mjs",
+        "sha256": "3ce2d30c436a0fac44675c77513d96fd5d661ca4bb6bdef3e6f472d2a8ce6f70",
+        "bytes": 10611
+      },
+      {
+        "path": "verification/runner.stdout.txt",
+        "sha256": "55b37cf0dc9e5254ee93ef58bc0e92769d2954c3c00f98b555c73cfa9a3520ce",
+        "bytes": 4101
+      },
+      {
+        "path": "verification/site_publication.test.mjs",
+        "sha256": "dd00deebfce0dcc2cadd8623cd16de77246ed3ab9d5f94e88bda890a2c1eed00",
+        "bytes": 151161
+      },
+      {
+        "path": "verification/verify-manifest.mjs",
+        "sha256": "8efe0a5698195231131d24f9bc7175ae58393e1d84a5278af283df49c3d59d4c",
+        "bytes": 6461
+      }
+    ],
+    "synthetic_test_count": 10,
+    "passed": 10,
+    "failed": 0,
+    "syntax_checked_files": 14,
+    "focused_suite": "Synthetic only: company-scoped named Sale 1..N tiers use exact posted receipt-line costs, separate actual-cost permission/audit, and PO variant dimensions; public GET emits only the active profile-selected tier for exact mapped variants with positive canonical stock, omitting zero-stock variants and all stock/cost/non-selected-tier/generic-price data. Conflicting same-time actual costs fail closed; equal-cost duplicates are covered. Mapping provenance, freshness, tenant isolation, rollback/atomicity, idempotency, migration preservation and zero ERP side effects remain covered. The authenticated server-to-server stock validator returns coarse statuses only, enforces token/origin/profile/rate/body/100-line bounds and performs no durable writes. Intake remains default-off.",
+    "runner_record": "verification/runner.stdout.txt is the exact recorded offline TAP output; run-tests.mjs verifies manifest hashes before and after tests.",
+    "full_platform_suite": "not_run",
+    "live_site_acceptance": "not_run",
+    "live_erp_uom_mapping_or_catalog_import": "not_run; no Production or client data changed",
+    "http_socket_e2e": "not_run; in-process handler calls and route source assertions only",
+    "independent_review": "pending exact manifest SHA"
+  },
+  "known_limitations": [
+    "The 244-row Catalog package is local and unaccepted, unuploaded and unapplied. The 233 timber rows have unknown source UOM; this candidate does not prove live ERP SKU/UOM/dimensions or 41-й км mapping/profile.",
+    "Existing generic ERP price rows remain unclassified and are never copied into sale tiers or published. A variant is absent unless it has exact positive stock, exact mapping and a priceable actual receipt cost under the selected active tier.",
+    "The site adapter is not part of this payload and remains disabled. It must consume the exact retail-only public DTO; stock validation is server-to-server and exposes only coarse line status, never a quantity.",
+    "Stock validation requires a per-profile bearer secret stored only as a SHA-256 digest, and a site-side server environment secret. This candidate creates no Production token, profile or site configuration.",
+    "CRM intake remains default-off and outside this release; validator requests create no CRM, consent, intake, audit, ERP order, reservation or movement records.",
+    "The local verification host lacks undici; a fail-closed test-only ProxyAgent stub is used for unrelated server-module loading. MAX transport is not tested.",
+    "Synthetic acceptance does not run the real HTTP listener, middleware dispatch, browser rendering, live ERP/CRM or site business acceptance."
+  ],
+  "deployment": {
+    "status": "candidate_only",
+    "production_writes": false,
+    "deployment_allowed": false,
+    "owner_code_scope_authorized": true,
+    "catalog_import_or_erp_mapping_data_write_authorized_by_this_manifest": false,
+    "profile_activation_authorized_by_this_manifest": false,
+    "rollback": "Restore only the 11 manifest-listed payload files under the reviewed executor. Do not reverse schema migrations or erase any explicitly entered receipt costs, sale tiers, profile selections or tokens as part of code rollback. This candidate seeds no company catalog, mapping, profile, tier or cost data."
+  }
+}

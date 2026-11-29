@@ -1,0 +1,23 @@
+TAP version 13
+# (node:21012) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21012) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21012) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/darvo/Documents/ChatGPT/%D0%91%D0%BE%D1%82%D1%8B%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5/clients/listvennitsa/site-candidates/20261129-public-site-api-adapter-r28-positive-cart-validation/source/app/api/site/catalog/route.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Users\\darvo\\Documents\\ChatGPT\\Боты создание\\clients\\listvennitsa\\site-candidates\\20261129-public-site-api-adapter-r28-positive-cart-validation\\source\\package.json.
+# Subtest: 41KM-0015 runs from synthetic retail catalog through the cart and private validator
+ok 1 - 41KM-0015 runs from synthetic retail catalog through the cart and private validator
+  ---
+  duration_ms: 73.7659
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 402.9533

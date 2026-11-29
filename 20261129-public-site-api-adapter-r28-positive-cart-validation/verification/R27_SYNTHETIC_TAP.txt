@@ -1,0 +1,297 @@
+=== NODE SYNTHETIC TESTS ===
+TAP version 13
+# (node:5788) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5788) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5788) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/darvo/Documents/ChatGPT/%D0%91%D0%BE%D1%82%D1%8B%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5/clients/listvennitsa/site-candidates/20261129-public-site-api-adapter-r27-after-logo-r6/source/app/api/site/catalog/route.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Users\\darvo\\Documents\\ChatGPT\\Боты создание\\clients\\listvennitsa\\site-candidates\\20261129-public-site-api-adapter-r27-after-logo-r6\\source\\package.json.
+# Subtest: unmatched platform price rows are absent from the complete browser BFF response
+ok 1 - unmatched platform price rows are absent from the complete browser BFF response
+  ---
+  duration_ms: 60.4977
+  type: 'test'
+  ...
+# Subtest: browser catalog items and display cards contain the same unique exact SKU/dimension matches
+ok 2 - browser catalog items and display cards contain the same unique exact SKU/dimension matches
+  ---
+  duration_ms: 3.7998
+  type: 'test'
+  ...
+# (node:21388) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21388) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21388) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/darvo/Documents/ChatGPT/%D0%91%D0%BE%D1%82%D1%8B%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5/clients/listvennitsa/site-candidates/20261129-public-site-api-adapter-r27-after-logo-r6/source/app/api/site/catalog/route.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Users\\darvo\\Documents\\ChatGPT\\Боты создание\\clients\\listvennitsa\\site-candidates\\20261129-public-site-api-adapter-r27-after-logo-r6\\source\\package.json.
+# Subtest: only exact variants present in a fresh feed are built into public catalog cards
+ok 3 - only exact variants present in a fresh feed are built into public catalog cards
+  ---
+  duration_ms: 6.7653
+  type: 'test'
+  ...
+# Subtest: an empty positive-stock feed hides every static catalog product
+ok 4 - an empty positive-stock feed hides every static catalog product
+  ---
+  duration_ms: 0.5145
+  type: 'test'
+  ...
+# Subtest: stale, failed, loading, and unavailable catalog states never fall back to static products
+ok 5 - stale, failed, loading, and unavailable catalog states never fall back to static products
+  ---
+  duration_ms: 0.5663
+  type: 'test'
+  ...
+# Subtest: duplicate exact feed identities fail closed instead of rendering an ambiguous card
+ok 6 - duplicate exact feed identities fail closed instead of rendering an ambiguous card
+  ---
+  duration_ms: 0.4539
+  type: 'test'
+  ...
+# Subtest: catalog UI groups only feed-filtered products and has no static fallback message
+ok 7 - catalog UI groups only feed-filtered products and has no static fallback message
+  ---
+  duration_ms: 1.9979
+  type: 'test'
+  ...
+# Subtest: only exact positive-feed rows and their allowlisted labels reach browser catalog JSON
+ok 8 - only exact positive-feed rows and their allowlisted labels reach browser catalog JSON
+  ---
+  duration_ms: 81.1773
+  type: 'test'
+  ...
+# Subtest: the 244-row static source is imported only in the server BFF, never a browser page or cart
+ok 9 - the 244-row static source is imported only in the server BFF, never a browser page or cart
+  ---
+  duration_ms: 3.6167
+  type: 'test'
+  ...
+# Subtest: fresh synthetic preview is also restricted to its exact fixture rows
+ok 10 - fresh synthetic preview is also restricted to its exact fixture rows
+  ---
+  duration_ms: 0.252
+  type: 'test'
+  ...
+# Subtest: R24 pins the exact reviewed retail-tier and zero-stock platform contract
+ok 11 - R24 pins the exact reviewed retail-tier and zero-stock platform contract
+  ---
+  duration_ms: 3.0828
+  type: 'test'
+  ...
+# (node:4364) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: stock validator refuses non-platform origins before sending the bearer token
+ok 12 - stock validator refuses non-platform origins before sending the bearer token
+  ---
+  duration_ms: 69.6895
+  type: 'test'
+  ...
+# Subtest: public catalog also rejects an unreviewed API origin before fetch
+ok 13 - public catalog also rejects an unreviewed API origin before fetch
+  ---
+  duration_ms: 1.6462
+  type: 'test'
+  ...
+# (node:4364) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R26 bounds cart grid tracks and stacks cart controls on narrow screens
+ok 14 - R26 bounds cart grid tracks and stacks cart controls on narrow screens
+  ---
+  duration_ms: 2.3966
+  type: 'test'
+  ...
+# Subtest: R27 keeps the R6 logo assets and responsive sizes
+ok 15 - R27 keeps the R6 logo assets and responsive sizes
+  ---
+  duration_ms: 5.6718
+  type: 'test'
+  ...
+# Subtest: R27 keeps the platform feed and isolated runtime env while using a new image tag
+ok 16 - R27 keeps the platform feed and isolated runtime env while using a new image tag
+  ---
+  duration_ms: 4.7334
+  type: 'test'
+  ...
+# Subtest: R27 describes hidden stock and leaves the existing request form non-transmitting
+ok 17 - R27 describes hidden stock and leaves the existing request form non-transmitting
+  ---
+  duration_ms: 2.1047
+  type: 'test'
+  ...
+# (node:4596) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4596) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4596) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/darvo/Documents/ChatGPT/%D0%91%D0%BE%D1%82%D1%8B%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5/clients/listvennitsa/site-candidates/20261129-public-site-api-adapter-r27-after-logo-r6/source/lib/site-public-api.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Users\\darvo\\Documents\\ChatGPT\\Боты создание\\clients\\listvennitsa\\site-candidates\\20261129-public-site-api-adapter-r27-after-logo-r6\\source\\package.json.
+# Subtest: public retail catalog accepts only explicit retail DTO and strips it to the exact browser allowlist
+ok 18 - public retail catalog accepts only explicit retail DTO and strips it to the exact browser allowlist
+  ---
+  duration_ms: 85.7892
+  type: 'test'
+  ...
+# Subtest: expired or over-age retail snapshot returns an empty stale catalog; expiry clears rendered prices
+ok 19 - expired or over-age retail snapshot returns an empty stale catalog; expiry clears rendered prices
+  ---
+  duration_ms: 0.7436
+  type: 'test'
+  ...
+# Subtest: catalog BFF returns only price DTO and generic stale/error responses
+ok 20 - catalog BFF returns only price DTO and generic stale/error responses
+  ---
+  duration_ms: 28.3826
+  type: 'test'
+  ...
+# Subtest: price lookup requires an exact SKU and full dimension tuple
+ok 21 - price lookup requires an exact SKU and full dimension tuple
+  ---
+  duration_ms: 0.8727
+  type: 'test'
+  ...
+# Subtest: stock line builder sends exact variant and preserves duplicate cart lines without merging
+ok 22 - stock line builder sends exact variant and preserves duplicate cart lines without merging
+  ---
+  duration_ms: 2.5023
+  type: 'test'
+  ...
+# Subtest: stock line builder accepts 100, rejects 101 atomically, and does not truncate invalid carts
+ok 23 - stock line builder accepts 100, rejects 101 atomically, and does not truncate invalid carts
+  ---
+  duration_ms: 1.5298
+  type: 'test'
+  ...
+# Subtest: cart lines stay in tab memory only and are copied defensively
+ok 24 - cart lines stay in tab memory only and are copied defensively
+  ---
+  duration_ms: 1.3001
+  type: 'test'
+  ...
+# Subtest: browser BFF response is byte-shape identical for every accepted platform status
+ok 25 - browser BFF response is byte-shape identical for every accepted platform status
+  ---
+  duration_ms: 9.919
+  type: 'test'
+  ...
+# Subtest: stock-validation route delegates through the same-origin BFF and returns no upstream status
+ok 26 - stock-validation route delegates through the same-origin BFF and returns no upstream status
+  ---
+  duration_ms: 1.6528
+  type: 'test'
+  ...
+# Subtest: validator timeout, stale, malformed or unexpected status is generic and never echoes upstream detail
+ok 27 - validator timeout, stale, malformed or unexpected status is generic and never echoes upstream detail
+  ---
+  duration_ms: 7.174
+  type: 'test'
+  ...
+# Subtest: missing or malformed server secret fails before reading the client body or calling the platform
+ok 28 - missing or malformed server secret fails before reading the client body or calling the platform
+  ---
+  duration_ms: 1.4189
+  type: 'test'
+  ...
+# Subtest: validator config does not depend on public-feed freshness settings
+ok 29 - validator config does not depend on public-feed freshness settings
+  ---
+  duration_ms: 1.0242
+  type: 'test'
+  ...
+# Subtest: origin, browser-supplied auth/URL, content type and rate limits fail closed
+ok 30 - origin, browser-supplied auth/URL, content type and rate limits fail closed
+  ---
+  duration_ms: 1.4743
+  type: 'test'
+  ...
+# Subtest: built-in validation limiter allows 25 requests and blocks the 26th in one window
+ok 31 - built-in validation limiter allows 25 requests and blocks the 26th in one window
+  ---
+  duration_ms: 11.7693
+  type: 'test'
+  ...
+# Subtest: line limit and 64 KiB body limit are exact, bounded and never partially forwarded
+ok 32 - line limit and 64 KiB body limit are exact, bounded and never partially forwarded
+  ---
+  duration_ms: 6.8802
+  type: 'test'
+  ...
+# Subtest: malformed client input is rejected without echo; platform line schema allows only exact fields
+ok 33 - malformed client input is rejected without echo; platform line schema allows only exact fields
+  ---
+  duration_ms: 0.49
+  type: 'test'
+  ...
+# Subtest: client helper returns a uniform safe result and does not mutate the existing cart on failure
+ok 34 - client helper returns a uniform safe result and does not mutate the existing cart on failure
+  ---
+  duration_ms: 1.6995
+  type: 'test'
+  ...
+# Subtest: intake and receipt routes remain hard-disabled and never call upstream
+ok 35 - intake and receipt routes remain hard-disabled and never call upstream
+  ---
+  duration_ms: 1.4632
+  type: 'test'
+  ...
+# Subtest: no client module, API response, or test fixture emits token, stock quantity or upstream status
+ok 36 - no client module, API response, or test fixture emits token, stock quantity or upstream status
+  ---
+  duration_ms: 5.0044
+  type: 'test'
+  ...
+# (node:25344) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:25344) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:25344) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/darvo/Documents/ChatGPT/%D0%91%D0%BE%D1%82%D1%8B%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5/clients/listvennitsa/site-candidates/20261129-public-site-api-adapter-r27-after-logo-r6/source/app/api/site/catalog/route.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Users\\darvo\\Documents\\ChatGPT\\Боты создание\\clients\\listvennitsa\\site-candidates\\20261129-public-site-api-adapter-r27-after-logo-r6\\source\\package.json.
+# Subtest: Compose and user service pass only the protected out-of-build runtime env file
+ok 37 - Compose and user service pass only the protected out-of-build runtime env file
+  ---
+  duration_ms: 5.8333
+  type: 'test'
+  ...
+# Subtest: runtime guard limits names and never prints runtime env values
+ok 38 - runtime guard limits names and never prints runtime env values
+  ---
+  duration_ms: 2.4627
+  type: 'test'
+  ...
+# Subtest: without runtime env, retail and stock-validation routes fail closed before fetch or body read
+ok 39 - without runtime env, retail and stock-validation routes fail closed before fetch or body read
+  ---
+  duration_ms: 38.3335
+  type: 'test'
+  ...
+# Subtest: private runtime variable names do not appear in client modules
+ok 40 - private runtime variable names do not appear in client modules
+  ---
+  duration_ms: 3.825
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 830.6572
+
+=== PYTHON RUNTIME GUARD TESTS ===
+test_absent_file_is_disabled_without_opening (verification.test_runtime_env_guard.RuntimeEnvironmentGuardTests.test_absent_file_is_disabled_without_opening) ... ok
+test_file_replacement_between_lstat_and_open_fstat_fails_closed (verification.test_runtime_env_guard.RuntimeEnvironmentGuardTests.test_file_replacement_between_lstat_and_open_fstat_fails_closed) ... ok
+test_guard_output_never_contains_runtime_values (verification.test_runtime_env_guard.RuntimeEnvironmentGuardTests.test_guard_output_never_contains_runtime_values) ... ok
+test_only_allowlisted_environment_names_and_unambiguous_values_are_accepted (verification.test_runtime_env_guard.RuntimeEnvironmentGuardTests.test_only_allowlisted_environment_names_and_unambiguous_values_are_accepted) ... ok
+test_private_regular_file_outside_build_context_is_accepted (verification.test_runtime_env_guard.RuntimeEnvironmentGuardTests.test_private_regular_file_outside_build_context_is_accepted) ... ok
+test_symlink_parent_wrong_parent_mode_and_symlink_file_fail_closed (verification.test_runtime_env_guard.RuntimeEnvironmentGuardTests.test_symlink_parent_wrong_parent_mode_and_symlink_file_fail_closed) ... ok
+test_wrong_owner_mode_or_nonregular_file_fail_closed (verification.test_runtime_env_guard.RuntimeEnvironmentGuardTests.test_wrong_owner_mode_or_nonregular_file_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.033s
+
+OK
