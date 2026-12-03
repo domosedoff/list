@@ -1,0 +1,38 @@
+services:
+  site:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: listvennitsa-site:20261129-logo-r6
+    container_name: listvennitsa-site
+    init: true
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    networks:
+      - complexmedia_my_network
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: complexmedia_my_network
+      traefik.http.routers.listvennitsa-site.rule: "Host(`list.complexmedia.ru`)"
+      traefik.http.routers.listvennitsa-site.entrypoints: websecure
+      traefik.http.routers.listvennitsa-site.tls: "true"
+      traefik.http.routers.listvennitsa-site.tls.certresolver: myresolver
+      traefik.http.services.listvennitsa-site.loadbalancer.server.port: "3000"
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/catalog').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 30s
+
+networks:
+  complexmedia_my_network:
+    external: true

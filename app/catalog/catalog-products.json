@@ -1,0 +1,4374 @@
+{
+  "warehouseCode": "41KM",
+  "sourceVersion": "41km_2026-11-23_v2",
+  "generatedOn": "2026-11-24",
+  "productCount": 244,
+  "contains": [
+    "SKU",
+    "название",
+    "категория",
+    "порода",
+    "сечение",
+    "длина",
+    "сорт",
+    "единица учёта"
+  ],
+  "excludes": [
+    "цены",
+    "остатки",
+    "резервы",
+    "партии",
+    "внутренние идентификаторы",
+    "строки-источника"
+  ],
+  "products": [
+    {
+      "sku": "41KM-0015",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Хвоя · Брусок",
+      "species": "Хвоя",
+      "dimensions": "50 × 50 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "50 × 50 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0016",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Хвоя · Брусок",
+      "species": "Хвоя",
+      "dimensions": "40 × 50 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "40 × 50 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0017",
+      "kind": "timber",
+      "category": "Рейка",
+      "title": "Хвоя · Рейка",
+      "species": "Хвоя",
+      "dimensions": "20 × 40 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 40 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0018",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Лиственница · Брусок",
+      "species": "Лиственница",
+      "dimensions": "45 × 90 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "45 × 90 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0019",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Лиственница · Брусок",
+      "species": "Лиственница",
+      "dimensions": "45 × 90 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "45 × 90 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0020",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Лиственница · Брусок",
+      "species": "Лиственница",
+      "dimensions": "45 × 90 мм",
+      "lengthM": 1.0,
+      "lengthLabel": "Длина 1 м",
+      "grade": "SF",
+      "unit": null,
+      "specs": [
+        "45 × 90 мм",
+        "Длина 1 м",
+        "Сорт SF"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0021",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Лиственница · Брусок",
+      "species": "Лиственница",
+      "dimensions": "45 × 68 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "45 × 68 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0022",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Лиственница · Брусок",
+      "species": "Лиственница",
+      "dimensions": "45 × 68 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "45 × 68 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0023",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Лиственница · Брусок",
+      "species": "Лиственница",
+      "dimensions": "45 × 45 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "45 × 45 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0024",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Лиственница · Брусок",
+      "species": "Лиственница",
+      "dimensions": "45 × 45 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "45 × 45 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0025",
+      "kind": "timber",
+      "category": "Рейка декоративная",
+      "title": "Лиственница · Рейка декоративная",
+      "species": "Лиственница",
+      "dimensions": "20 × 40 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 40 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0026",
+      "kind": "timber",
+      "category": "Рейка декоративная",
+      "title": "Лиственница · Рейка декоративная",
+      "species": "Лиственница",
+      "dimensions": "20 × 40 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 40 мм",
+        "Длина 3,5 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0027",
+      "kind": "timber",
+      "category": "Рейка декоративная",
+      "title": "Лиственница · Рейка декоративная",
+      "species": "Лиственница",
+      "dimensions": "20 × 45 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 45 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0028",
+      "kind": "timber",
+      "category": "Рейка декоративная",
+      "title": "Лиственница · Рейка декоративная",
+      "species": "Лиственница",
+      "dimensions": "20 × 45 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 45 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0029",
+      "kind": "timber",
+      "category": "Рейка декоративная",
+      "title": "Лиственница · Рейка декоративная",
+      "species": "Лиственница",
+      "dimensions": "20 × 45 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 45 мм",
+        "Длина 2 м",
+        "Сорт АВ"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0030",
+      "kind": "timber",
+      "category": "Рейка строй",
+      "title": "Лиственница · Рейка строй",
+      "species": "Лиственница",
+      "dimensions": "20 × 40 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 40 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0031",
+      "kind": "timber",
+      "category": "Рейка строй",
+      "title": "Ангара сосна · Рейка строй",
+      "species": "Ангара сосна",
+      "dimensions": "30 × 40 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "30 × 40 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0032",
+      "kind": "timber",
+      "category": "Паркет",
+      "title": "Лиственница · Паркет",
+      "species": "Лиственница",
+      "dimensions": "19 × 134 мм",
+      "lengthM": 0.938,
+      "lengthLabel": "Длина 0,938 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "19 × 134 мм",
+        "Длина 0,938 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0033",
+      "kind": "timber",
+      "category": "Паркет",
+      "title": "Лиственница · Паркет",
+      "species": "Лиственница",
+      "dimensions": "19 × 134 мм",
+      "lengthM": 0.938,
+      "lengthLabel": "Длина 0,938 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "19 × 134 мм",
+        "Длина 0,938 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0034",
+      "kind": "timber",
+      "category": "Паркет",
+      "title": "Лиственница · Паркет",
+      "species": "Лиственница",
+      "dimensions": "19 × 134 мм",
+      "lengthM": 0.938,
+      "lengthLabel": "Длина 0,938 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "19 × 134 мм",
+        "Длина 0,938 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0035",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "45 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "45 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0036",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "45 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "45 × 140 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0037",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "45 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "45 × 140 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0038",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "45 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "45 × 140 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0039",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "40 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "40 × 140 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0040",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "34 × 145 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "34 × 145 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0041",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "34 × 145 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "34 × 145 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0042",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "34 × 145 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "С",
+      "unit": null,
+      "specs": [
+        "34 × 145 мм",
+        "Длина 3 м",
+        "Сорт С"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0043",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "34 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "34 × 120 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0044",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "34 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "34 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0045",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "34 × 90 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "34 × 90 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0046",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0047",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0048",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.8,
+      "lengthLabel": "Длина 2,8 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,8 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0049",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0050",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0051",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0052",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0053",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.8,
+      "lengthLabel": "Длина 2,8 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,8 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0054",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0055",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0056",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0057",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0058",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0059",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0060",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0061",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0062",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0063",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0064",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0065",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0066",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0067",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0068",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0069",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0070",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0071",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0072",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0073",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0074",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0075",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0076",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Лиственница · Палубная доска",
+      "species": "Лиственница",
+      "dimensions": "24 × 142 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "ВС",
+      "unit": null,
+      "specs": [
+        "24 × 142 мм",
+        "Длина 3,5 м",
+        "Сорт ВС"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0077",
+      "kind": "timber",
+      "category": "Пол",
+      "title": "Лиственница · Пол",
+      "species": "Лиственница",
+      "dimensions": "27 × 134 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "27 × 134 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0078",
+      "kind": "timber",
+      "category": "Пол",
+      "title": "Лиственница · Пол",
+      "species": "Лиственница",
+      "dimensions": "27 × 134 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "27 × 134 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0079",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0080",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0081",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0082",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0083",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0084",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0085",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 1.0,
+      "lengthLabel": "Длина 1 м",
+      "grade": "SF",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 1 м",
+        "Сорт SF"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0086",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 3 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0087",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 2 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0088",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "П",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 4 м",
+        "Сорт П"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0089",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "П",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 3 м",
+        "Сорт П"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0090",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0091",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Лиственница · Террасная доска",
+      "species": "Лиственница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "С",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 4 м",
+        "Сорт С"
+      ],
+      "image": "/images/direction-lumber.jpg"
+    },
+    {
+      "sku": "41KM-0092",
+      "kind": "timber",
+      "category": "Доска (прямая)",
+      "title": "Лиственница · Доска (прямая)",
+      "species": "Лиственница",
+      "dimensions": "20 × 200 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 200 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0093",
+      "kind": "timber",
+      "category": "Доска (прямая)",
+      "title": "Лиственница · Доска (прямая)",
+      "species": "Лиственница",
+      "dimensions": "20 × 170 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 170 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0094",
+      "kind": "timber",
+      "category": "Доска (прямая)",
+      "title": "Лиственница · Доска (прямая)",
+      "species": "Лиственница",
+      "dimensions": "20 × 170 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "С",
+      "unit": null,
+      "specs": [
+        "20 × 170 мм",
+        "Длина 3 м",
+        "Сорт С"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0095",
+      "kind": "timber",
+      "category": "Доска (прямая)",
+      "title": "Лиственница · Доска (прямая)",
+      "species": "Лиственница",
+      "dimensions": "20 × 170 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Д",
+      "unit": null,
+      "specs": [
+        "20 × 170 мм",
+        "Длина 4 м",
+        "Сорт Д"
+      ],
+      "image": "/images/lengths-and-batches.png"
+    },
+    {
+      "sku": "41KM-0096",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 145 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 145 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0097",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 145 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 145 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0098",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0099",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0100",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0101",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0102",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0103",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0104",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0105",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0106",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0107",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0108",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0109",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0110",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0111",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0112",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0113",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 1.5,
+      "lengthLabel": "Длина 1,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 1,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0114",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "ВС",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт ВС"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0115",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 1.0,
+      "lengthLabel": "Длина 1 м",
+      "grade": "SF",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 1 м",
+        "Сорт SF"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0116",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0117",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0118",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0119",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0120",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0121",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0122",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0123",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0124",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0125",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0126",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0127",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0128",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 1.5,
+      "lengthLabel": "Длина 1,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 1,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0129",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 1.0,
+      "lengthLabel": "Длина 1 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 1 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0130",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 115 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 115 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0131",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0132",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0133",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0134",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0135",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0136",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0137",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0138",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0139",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0140",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 2 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0141",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Лиственница · Планкен (прямой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 1.0,
+      "lengthLabel": "Длина 1 м",
+      "grade": "SF",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 1 м",
+        "Сорт SF"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0142",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 145 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 145 мм",
+        "Длина 2,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0143",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 145 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 145 мм",
+        "Длина 2 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0144",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0145",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.8,
+      "lengthLabel": "Длина 3,8 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,8 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0146",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,5 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0147",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0148",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.8,
+      "lengthLabel": "Длина 2,8 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,8 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0149",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0150",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0151",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0152",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.8,
+      "lengthLabel": "Длина 3,8 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,8 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0153",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0154",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.8,
+      "lengthLabel": "Длина 2,8 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,8 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0155",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0156",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0157",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0158",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,5 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0159",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0160",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.8,
+      "lengthLabel": "Длина 2,8 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,8 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0161",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0162",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0163",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0164",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0165",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0166",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 1.0,
+      "lengthLabel": "Длина 1 м",
+      "grade": "SF",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 1 м",
+        "Сорт SF"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0167",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0168",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0169",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0170",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0171",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0172",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0173",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0174",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0175",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0176",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0177",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0178",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0179",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0180",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0181",
+      "kind": "timber",
+      "category": "Термопланкен(косой)",
+      "title": "Лиственница · Термопланкен(косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0182",
+      "kind": "timber",
+      "category": "Термопланкен(косой)",
+      "title": "Лиственница · Термопланкен(косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0183",
+      "kind": "timber",
+      "category": "Термопланкен(косой)",
+      "title": "Лиственница · Термопланкен(косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0184",
+      "kind": "timber",
+      "category": "Термопланкен(косой)",
+      "title": "Лиственница · Термопланкен(косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0185",
+      "kind": "timber",
+      "category": "Термопланкен(косой)",
+      "title": "Лиственница · Термопланкен(косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0186",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Лиственница · Планкен (косой)",
+      "species": "Лиственница",
+      "dimensions": "20 × 110 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 110 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0187",
+      "kind": "timber",
+      "category": "Имитация",
+      "title": "Лиственница · Имитация",
+      "species": "Лиственница",
+      "dimensions": "20 × 138 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 138 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0188",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0189",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0190",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0191",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0192",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0193",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0194",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0195",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0196",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0197",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0198",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0199",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0200",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0201",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0202",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 4 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0203",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 3 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0204",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 2,5 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0205",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0206",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0207",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0208",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0209",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0210",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0211",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 4 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0212",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 3 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0213",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0214",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0215",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0216",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0217",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0218",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0219",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Лиственница · Вагонка (штиль)",
+      "species": "Лиственница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0220",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Кедр · Вагонка (штиль)",
+      "species": "Кедр",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0221",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Кедр · Вагонка (штиль)",
+      "species": "Кедр",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0222",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Кедр · Вагонка (штиль)",
+      "species": "Кедр",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт АВ"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0223",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Кедр · Вагонка (штиль)",
+      "species": "Кедр",
+      "dimensions": "14 × 80 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 80 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0224",
+      "kind": "timber",
+      "category": "Имитация",
+      "title": "Ангарская сосна · Имитация",
+      "species": "Ангарская сосна",
+      "dimensions": "18 × 140 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "18 × 140 мм",
+        "Длина 4 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0225",
+      "kind": "timber",
+      "category": "Имитация",
+      "title": "Ангарская сосна · Имитация",
+      "species": "Ангарская сосна",
+      "dimensions": "18 × 140 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "18 × 140 мм",
+        "Длина 2 м",
+        "Сорт Э"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0226",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0227",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0228",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0229",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0230",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0231",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0232",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0233",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0234",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0235",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0236",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0237",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0238",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0239",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт В"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0240",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0241",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0242",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0243",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0244",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0245",
+      "kind": "timber",
+      "category": "Крашеная 245(3001)",
+      "title": "Ангарская сосна · Крашеная 245(3001)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4.0,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0246",
+      "kind": "timber",
+      "category": "Крашеная 245(3001)",
+      "title": "Ангарская сосна · Крашеная 245(3001)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3.0,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0247",
+      "kind": "timber",
+      "category": "Крашеная 245(3001)",
+      "title": "Ангарская сосна · Крашеная 245(3001)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.0,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ],
+      "image": "/images/direction-facade.jpg"
+    },
+    {
+      "sku": "41KM-0004",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Fix · 3.2х60 1000шт",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [],
+      "image": "/images/hardware-category-20261124.png"
+    },
+    {
+      "sku": "41KM-0005",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Rus · 3.2х60 200шт",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [],
+      "image": "/images/hardware-category-20261124.png"
+    },
+    {
+      "sku": "41KM-0006",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Fix · 3.2х45 1000шт",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [],
+      "image": "/images/hardware-category-20261124.png"
+    },
+    {
+      "sku": "41KM-0007",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Rus · 3.2х45 500шт",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [],
+      "image": "/images/hardware-category-20261124.png"
+    },
+    {
+      "sku": "41KM-0008",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Змейк · 4х20 2кг уп",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [],
+      "image": "/images/hardware-category-20261124.png"
+    },
+    {
+      "sku": "41KM-0009",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Вагон · 2.5х 20 5000шт уп",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [],
+      "image": "/images/hardware-category-20261124.png"
+    },
+    {
+      "sku": "41KM-0010",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Крепёж · Змейка",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [],
+      "image": "/images/hardware-category-20261124.png"
+    },
+    {
+      "sku": "41KM-0011",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Крепёж · Змейка усил.",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [],
+      "image": "/images/hardware-category-20261124.png"
+    },
+    {
+      "sku": "41KM-0012",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Крепёж · Змейка мини",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [],
+      "image": "/images/hardware-category-20261124.png"
+    },
+    {
+      "sku": "41KM-0013",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Крепёж · Кляймер (150шт)",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "уп",
+      "specs": [],
+      "image": "/images/hardware-category-20261124.png"
+    },
+    {
+      "sku": "41KM-0014",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Крепёж · Кляймер (50шт)",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "уп",
+      "specs": [],
+      "image": "/images/hardware-category-20261124.png"
+    }
+  ]
+}
