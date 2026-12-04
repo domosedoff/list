@@ -16,8 +16,7 @@
 
 .searchField,
 .selectorGrid label,
-.quantityRow label,
-.colorField {
+.quantityRow label {
   display: grid;
   gap: 8px;
   color: var(--ink-soft);
@@ -29,8 +28,7 @@
 .selectorGrid select,
 .productSelector select,
 .quantityRow input,
-.quantityRow select,
-.colorField input {
+.quantityRow select {
   width: 100%;
   min-height: 46px;
   padding: 0 13px;
@@ -46,8 +44,7 @@
 .selectorGrid select:focus-visible,
 .productSelector select:focus-visible,
 .quantityRow input:focus-visible,
-.quantityRow select:focus-visible,
-.colorField input:focus-visible {
+.quantityRow select:focus-visible {
   outline: 2px solid var(--clay);
   outline-offset: 2px;
 }
@@ -78,6 +75,14 @@
   color: var(--forest);
 }
 
+.catalogIntro {
+  max-width: 760px;
+  margin: -12px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 .categoryGroups {
   display: grid;
   gap: 12px;
@@ -92,10 +97,10 @@
 .categorySummary {
   width: 100%;
   display: grid;
-  min-height: 156px;
-  grid-template-columns: minmax(0, 1fr) minmax(160px, 250px) 24px;
+  min-height: 94px;
+  grid-template-columns: minmax(0, 1fr) 24px;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
   padding: 16px 20px;
   border: 0;
   color: inherit;
@@ -138,17 +143,6 @@
   font-size: 11px;
 }
 
-.categoryImage {
-  position: relative;
-  height: 126px;
-  overflow: hidden;
-  background: var(--paper-deep);
-}
-
-.categoryImage img {
-  object-fit: cover;
-}
-
 .chevron {
   color: var(--clay);
   font-size: 22px;
@@ -168,28 +162,62 @@
 
 .profileGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .productCard {
   min-width: 0;
   display: grid;
-  align-content: start;
-  gap: 14px;
-  padding: 20px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(240px, .9fr);
+  align-items: stretch;
+  gap: clamp(18px, 3vw, 36px);
+  padding: clamp(18px, 3vw, 28px);
   background: var(--white);
 }
 
-.profileImage {
-  position: relative;
-  aspect-ratio: 16 / 7;
-  overflow: hidden;
-  background: var(--paper-deep);
+.productConfiguration {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 14px;
 }
 
-.profileImage img {
-  object-fit: cover;
+.productPhoto {
+  min-width: 0;
+  min-height: 320px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 9px;
+  padding: 24px;
+  border: 1px dashed #c9c1af;
+  color: var(--ink-soft);
+  background: #f3f0e7;
+  text-align: center;
+}
+
+.photoMark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c9c1af;
+  border-radius: 50%;
+  color: var(--forest);
+  font-size: 25px;
+  font-weight: 300;
+}
+
+.productPhoto strong {
+  color: var(--forest-deep);
+  font-size: 15px;
+}
+
+.productPhoto p {
+  max-width: 240px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .productMeta {
@@ -215,6 +243,13 @@
   margin: 0;
   color: var(--ink);
   font: 500 21px/1.2 var(--serif);
+}
+
+.productName {
+  margin: -8px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .dimensions {
@@ -292,53 +327,9 @@
   font-size: 10px;
 }
 
-.finishes {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 12px;
-  border: 1px solid var(--line);
-}
-
-.finishes legend {
-  padding: 0 5px;
-  color: var(--ink-soft);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.finishOptions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-}
-
-.finishOptions label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--ink);
-  font-size: 11px;
-}
-
-.finishOptions input {
-  accent-color: var(--forest);
-}
-
-.colorField {
-  font-size: 10px;
-}
-
-.colorField small {
-  color: var(--ink-soft);
-  font-size: 10px;
-  font-weight: 400;
-}
-
 .addButton,
 .cartShortcut,
-.cartHeading button,
-.cartList li > button {
+.cartHeading button {
   min-height: 42px;
   padding: 0 15px;
   border: 0;
@@ -351,8 +342,7 @@
 
 .addButton:hover,
 .cartShortcut:hover,
-.cartHeading button:hover,
-.cartList li > button:hover {
+.cartHeading button:hover {
   background: var(--forest-deep);
 }
 
@@ -440,7 +430,7 @@
   background: var(--white);
 }
 
-.cartList li > div {
+.cartList li > div:first-child {
   display: grid;
   gap: 4px;
   min-width: 0;
@@ -457,11 +447,59 @@
   line-height: 1.4;
 }
 
-.cartList li > button {
-  min-height: 34px;
+.cartQuantityControls {
+  display: flex;
   flex: 0 0 auto;
-  padding-inline: 10px;
-  font-size: 10px;
+  align-items: center;
+  gap: 5px;
+}
+
+.cartQuantityButton,
+.cartRemoveButton {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  color: var(--forest-deep);
+  background: transparent;
+  font: inherit;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cartQuantityButton:hover,
+.cartRemoveButton:hover {
+  border-color: var(--forest);
+  background: var(--paper);
+}
+
+.cartRemoveButton {
+  margin-left: 4px;
+  color: var(--clay);
+  font-size: 25px;
+}
+
+.cartQuantityButton:disabled {
+  color: #9a9d96;
+  background: var(--paper);
+  cursor: not-allowed;
+}
+
+.cartQuantityButton:focus-visible,
+.cartRemoveButton:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+
+.cartQuantityValue {
+  min-width: 88px;
+  color: var(--forest-deep);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
 }
 
 .emptyCart,
@@ -519,14 +557,10 @@
   }
 
   .categorySummary {
-    min-height: 116px;
-    grid-template-columns: minmax(0, 1fr) 92px 20px;
-    gap: 10px;
+    min-height: 88px;
+    grid-template-columns: minmax(0, 1fr) 20px;
+    gap: 12px;
     padding: 13px;
-  }
-
-  .categoryImage {
-    height: 82px;
   }
 
   .profileGrid {
@@ -534,8 +568,13 @@
   }
 
   .productCard {
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
     padding: 16px;
+  }
+
+  .productPhoto {
+    min-height: 220px;
   }
 
   .selectorGrid {
@@ -549,11 +588,7 @@
 
 @media (max-width: 420px) {
   .categorySummary {
-    grid-template-columns: minmax(0, 1fr) 72px 18px;
-  }
-
-  .categoryImage {
-    height: 70px;
+    grid-template-columns: minmax(0, 1fr) 18px;
   }
 
   .selectorGrid,
@@ -565,7 +600,222 @@
     grid-template-columns: 1fr;
   }
 
-  .cartList li {
-    align-items: flex-start;
+  .cart {
+    grid-template-columns: minmax(0, 1fr);
   }
+
+  .cartList {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cartList li {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cartQuantityControls {
+    align-self: flex-end;
+  }
+}
+
+
+/* API-backed catalog and request modal; r8 cart controls stay above. */
+.liveData {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  padding: 12px;
+  border-left: 2px solid var(--forest);
+  background: #f2f1e9;
+}
+
+.liveData div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.liveData span,
+.liveData small {
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.liveData strong {
+  color: var(--forest-deep);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.liveData small {
+  grid-column: 1 / -1;
+  color: #8a3e2b;
+  font-weight: 700;
+}
+
+.feedHint,
+.feedBanner,
+.syntheticBanner {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--clay);
+  color: var(--ink-soft);
+  background: rgba(255, 253, 247, .95);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.syntheticBanner {
+  border-left-color: #a33c28;
+  color: #782714;
+  background: #fff0e9;
+  font-weight: 800;
+}
+
+.checkoutOverlay {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(10, 25, 18, .7);
+}
+
+.checkoutDialog {
+  width: min(100%, 600px);
+  max-height: min(90vh, 900px);
+  overflow: auto;
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .24);
+}
+
+.checkoutDialog h2 {
+  margin: 0 0 10px;
+  color: var(--forest-deep);
+  font: 500 clamp(28px, 5vw, 38px)/1.05 var(--serif);
+}
+
+.checkoutDialog > p {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.checkoutForm {
+  display: grid;
+  gap: 14px;
+}
+
+.checkoutForm label:not(.checkoutConsent) {
+  display: grid;
+  gap: 7px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.checkoutForm input:not([type="checkbox"]),
+.checkoutForm textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--white);
+  font: inherit;
+}
+
+.checkoutForm textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+
+.checkoutConsent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.checkoutConsent input {
+  flex: 0 0 15px;
+  margin: 2px 0 0;
+  accent-color: var(--forest);
+}
+
+.checkoutLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: -8px 0 0 24px;
+  font-size: 11px;
+}
+
+.checkoutLinks a {
+  color: var(--forest-deep);
+  text-underline-offset: 3px;
+}
+
+.checkoutButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.checkoutButtons button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--forest);
+  color: var(--white);
+  background: var(--forest);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checkoutButtons button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.checkoutButtons .secondaryButton {
+  color: var(--forest);
+  background: transparent;
+}
+
+.checkoutStatus {
+  margin: 0;
+  color: var(--forest-deep);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.checkoutStatusError {
+  color: #8b2d1c;
+}
+
+.checkoutOpenButton {
+  justify-self: start;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 0;
+  color: var(--white);
+  background: var(--forest);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 420px) {
+  .liveData { grid-template-columns: 1fr; }
+  .checkoutOverlay { align-items: end; padding: 0; }
+  .checkoutDialog { width: 100%; max-height: 94vh; padding: 22px 18px calc(22px + env(safe-area-inset-bottom)); }
 }

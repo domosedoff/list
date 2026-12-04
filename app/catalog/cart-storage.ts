@@ -4,6 +4,7 @@ export type CartLine = {
   title: string;
   dimensions: string;
   length: string;
+  lengthM?: number | null;
   grade: string;
   quantity: number;
   unit: string;
@@ -13,9 +14,14 @@ export type CartLine = {
   color: string;
 };
 
-const CART_KEY = "listvennitsa-cart-v1";
+let cartSnapshot: CartLine[] = [];
+const LEGACY_CART_KEY = "listvennitsa-cart-v1";
 
-function isCartLine(value: unknown): value is CartLine {
+function cloneCart(cart: CartLine[]): CartLine[] {
+  return cart.map((line) => ({ ...line, finishes: [...line.finishes] }));
+}
+
+export function isCartLine(value: unknown): value is CartLine {
   if (!value || typeof value !== "object") return false;
   const line = value as Partial<CartLine>;
   return typeof line.id === "string"
@@ -23,6 +29,7 @@ function isCartLine(value: unknown): value is CartLine {
     && typeof line.title === "string"
     && typeof line.dimensions === "string"
     && typeof line.length === "string"
+    && (line.lengthM === undefined || line.lengthM === null || (typeof line.lengthM === "number" && Number.isFinite(line.lengthM) && line.lengthM > 0))
     && typeof line.grade === "string"
     && typeof line.quantity === "number"
     && typeof line.unit === "string"
@@ -34,18 +41,16 @@ function isCartLine(value: unknown): value is CartLine {
 }
 
 export function readCart(): CartLine[] {
-  try {
-    const saved: unknown = JSON.parse(window.sessionStorage.getItem(CART_KEY) ?? "[]");
-    return Array.isArray(saved) ? saved.filter(isCartLine) : [];
-  } catch {
-    return [];
+  if (typeof window !== "undefined") {
+    try {
+      window.sessionStorage.removeItem(LEGACY_CART_KEY);
+    } catch {
+      // The new cart remains memory-only if browser storage is unavailable.
+    }
   }
+  return cloneCart(cartSnapshot);
 }
 
 export function saveCart(cart: CartLine[]) {
-  try {
-    window.sessionStorage.setItem(CART_KEY, JSON.stringify(cart));
-  } catch {
-    // The cart remains usable in memory when browser storage is unavailable.
-  }
+  cartSnapshot = cloneCart(cart.filter(isCartLine));
 }

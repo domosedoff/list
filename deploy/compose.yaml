@@ -3,13 +3,16 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
-    image: listvennitsa-site:20261129-logo-r6
+    image: listvennitsa-site:20261204-r6-catalog-ux-r1
     container_name: listvennitsa-site
     init: true
     environment:
       NODE_ENV: production
       HOSTNAME: 0.0.0.0
       PORT: "3000"
+    env_file:
+      - path: /home/leadbot/listvennitsa-site/shared/site-api.env
+        required: false
     networks:
       - complexmedia_my_network
     labels:

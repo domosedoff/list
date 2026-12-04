@@ -14,7 +14,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ru">
       <body>
-        <div className="preview-notice" role="status"><span className="preview-dot" aria-hidden="true"></span>Тестовая версия · цены и наличие уточняйте у менеджера · форма пока не отправляет заявки</div>
+        <div className="preview-notice" role="status"><span className="preview-dot" aria-hidden="true"></span>Цены показываются только при точной публикации платформы · остатки браузеру не передаются · заявки отключены</div>
         <SiteHeader />
         {children}
         <footer className="site-footer">

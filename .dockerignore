@@ -9,3 +9,10 @@ npm-debug.log*
 *.md
 AGENTS.md
 deploy/source-*.tar.gz
+/2026*/
+**/2026*/
+/2026*.json
+release-evidence/
+**/release-evidence/
+verification/
+**/verification/

@@ -4,7 +4,11 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci && npm cache clean --force
 COPY . .
-RUN npm run build && npm prune --omit=dev
+RUN npm run build \
+    && npm prune --omit=dev \
+    && rm -f lib/site-public-preview-fixture.ts lib/site-public-preview-variants.json \
+    && test ! -e lib/site-public-preview-fixture.ts \
+    && test ! -e lib/site-public-preview-variants.json
 
 FROM node:22-bookworm-slim AS runtime
 

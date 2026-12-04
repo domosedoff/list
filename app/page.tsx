@@ -29,7 +29,7 @@ export default function Home() {
         <div className="editorial-hero-copy">
           <p className="eyebrow"><span className="eyebrow-mark" aria-hidden="true" />Лиственница · склад 41-й км</p>
           <h1>Пиломатериал<br />под задачу.<br /><em>Длина — по<br />партии.</em></h1>
-          <p className="editorial-lede">В карточке товара будут показаны доступные длины и остатки. Пока онлайн-каталог не подключён, выбранный материал и количество подтвердит менеджер.</p>
+          <p className="editorial-lede">Цены показываются только для точных вариантов с актуальной публикацией платформы. Остатки посетителям не раскрываются; проверка корзины не создаёт заказ или резерв.</p>
           <div className="editorial-actions">
             <Link className="button button-dark" href="/catalog">Выбрать материал</Link>
             <Link className="text-link text-link-dark" href="/request">Обсудить с менеджером</Link>

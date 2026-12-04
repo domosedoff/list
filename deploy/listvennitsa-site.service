@@ -6,6 +6,7 @@ StartLimitIntervalSec=0
 [Service]
 Type=simple
 WorkingDirectory=/home/leadbot/listvennitsa-site/current/deploy
+ExecStartPre=/usr/bin/python3 /home/leadbot/listvennitsa-site/current/deploy/verify_runtime_env.py
 ExecStartPre=/usr/bin/docker compose -p listvennitsa-site -f compose.yaml config --quiet
 ExecStart=/usr/bin/docker compose -p listvennitsa-site -f compose.yaml up --no-build
 ExecStop=/usr/bin/docker compose -p listvennitsa-site -f compose.yaml down
