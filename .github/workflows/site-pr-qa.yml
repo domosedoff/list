@@ -34,9 +34,6 @@ jobs:
       - name: Run existing synthetic regression suite
         run: node verification/r6-catalog-ux/run-tests.mjs
 
-      - name: Build Next production output
-        run: npm run build -- --webpack
-
       - name: Build Docker image from exact release payload
         id: image
         shell: bash
