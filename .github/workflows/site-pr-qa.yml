@@ -4,12 +4,15 @@ on:
   pull_request:
     branches:
       - main
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
 
 concurrency:
-  group: site-pr-qa-${{ github.event.pull_request.number }}
+  group: site-pr-qa-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -17,10 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - name: Checkout exact PR head
+      - name: Checkout exact source commit
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
       - name: Set up Node
@@ -77,11 +80,12 @@ jobs:
           }
           console.log(`manifest ${manifestSha}; source payload ${files.length} files verified`);
           NODE
-          image="listvennitsa-site:pr-${{ github.event.pull_request.number }}"
+          image="listvennitsa-site:20261204-r6-catalog-ux-r1"
           docker build --pull --file "$context/deploy/Dockerfile" --tag "$image" "$context"
           image_id="$(docker image inspect --format '{{.Id}}' "$image")"
           echo "image=$image" >> "$GITHUB_OUTPUT"
           echo "image_id=$image_id" >> "$GITHUB_OUTPUT"
+          echo "context=$context" >> "$GITHUB_OUTPUT"
           echo "Docker image ID: $image_id"
 
       - name: Run isolated feed-disabled container smoke
@@ -107,6 +111,7 @@ jobs:
 
       - name: Write QA receipt
         id: receipt
+        if: github.event_name == 'pull_request'
         shell: bash
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -137,21 +142,86 @@ jobs:
           printf '%s  %s\n' "$receipt_sha" "$(basename "$receipt")" > "${RUNNER_TEMP}/site-pr-qa-receipt.sha256"
           {
             echo "### Site PR QA"
-            echo "- PR head: `$PR_HEAD_SHA`"
-            echo "- Release manifest: `$manifest_sha`"
-            echo "- Workflow: `$workflow_sha`"
-            echo "- Docker image ID: `$IMAGE_ID`"
-            echo "- Receipt SHA-256: `$receipt_sha`"
+            echo "- PR head: $PR_HEAD_SHA"
+            echo "- Release manifest: $manifest_sha"
+            echo "- Workflow: $workflow_sha"
+            echo "- Docker image ID: $IMAGE_ID"
+            echo "- Receipt SHA-256: $receipt_sha"
             echo "- No image was published and no Production/Platform endpoint was used."
           } >> "$GITHUB_STEP_SUMMARY"
           echo "receipt_sha=$receipt_sha" >> "$GITHUB_OUTPUT"
 
       - name: Upload QA receipt only
+        if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: site-pr-qa-receipt-${{ github.run_id }}
           path: |
             ${{ runner.temp }}/site-pr-qa-receipt.json
             ${{ runner.temp }}/site-pr-qa-receipt.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Create exact main image delivery bundle
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: release
+        shell: bash
+        env:
+          IMAGE: ${{ steps.image.outputs.image }}
+          IMAGE_ID: ${{ steps.image.outputs.image_id }}
+          CONTEXT: ${{ steps.image.outputs.context }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          bundle="${RUNNER_TEMP}/site-release-${GITHUB_RUN_ID}"
+          mkdir -m 700 "$bundle"
+          image_archive="$bundle/listvennitsa-site-image.tar.gz"
+          source_archive="$bundle/site-source-payload.tar.gz"
+          docker save "$IMAGE" | gzip -1 > "$image_archive"
+          tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner \
+            -C "$CONTEXT" -czf "$source_archive" .
+          image_sha="$(sha256sum "$image_archive" | cut -d' ' -f1)"
+          source_sha="$(sha256sum "$source_archive" | cut -d' ' -f1)"
+          manifest_sha="$(sha256sum release-evidence/r6-catalog-ux-r1/RELEASE_MANIFEST.json | cut -d' ' -f1)"
+          workflow_sha="$(sha256sum .github/workflows/site-pr-qa.yml | cut -d' ' -f1)"
+          IMAGE="$IMAGE" IMAGE_ID="$IMAGE_ID" SOURCE_COMMIT="$SOURCE_COMMIT" \
+            IMAGE_SHA="$image_sha" SOURCE_ARCHIVE_SHA="$source_sha" \
+            MANIFEST_SHA="$manifest_sha" WORKFLOW_SHA="$workflow_sha" \
+            node --input-type=module - "$bundle/release-receipt.json" <<'NODE'
+          import { writeFileSync } from "node:fs";
+          const value = {
+            source_commit_sha: process.env.SOURCE_COMMIT,
+            release_manifest_sha256: process.env.MANIFEST_SHA,
+            workflow_sha256: process.env.WORKFLOW_SHA,
+            source_payload_tree_sha256: "09fb18e517bddacb0775cdba51cdcd7d33ddbcc18d3495cdc2b5d93bfeb2acd5",
+            source_payload_file_count: 76,
+            image_ref: process.env.IMAGE,
+            image_id: process.env.IMAGE_ID,
+            image_archive_sha256: process.env.IMAGE_SHA,
+            source_archive_sha256: process.env.SOURCE_ARCHIVE_SHA,
+            runtime_environment_included: false,
+            production_deployed: false,
+          };
+          writeFileSync(process.argv[2], JSON.stringify(value, null, 2) + "\n");
+          NODE
+          (cd "$bundle" && sha256sum \
+            listvennitsa-site-image.tar.gz \
+            site-source-payload.tar.gz \
+            release-receipt.json > SHA256SUMS)
+          printf '%s\n' "### Site release image bundle" \
+            "Source commit: $SOURCE_COMMIT" \
+            "Release manifest: $manifest_sha" \
+            "Image: $IMAGE_ID" \
+            "Image archive SHA-256: $image_sha" \
+            "Source archive SHA-256: $source_sha" \
+            "No runtime secrets included; Production was not changed." \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload exact main image delivery bundle
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: site-release-image-${{ github.run_id }}
+          path: ${{ runner.temp }}/site-release-${{ github.run_id }}
           if-no-files-found: error
           retention-days: 7
