@@ -1,0 +1,160 @@
+name: Site PR QA
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-pr-qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout exact PR head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.22.2"
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run existing synthetic regression suite
+        run: node verification/r6-catalog-ux/run-tests.mjs
+
+      - name: Build Next production output
+        run: npm run build -- --webpack
+
+      - name: Build Docker image from exact release payload
+        id: image
+        shell: bash
+        run: |
+          set -euo pipefail
+          context="${RUNNER_TEMP}/site-pr-docker-context"
+          SITE_DOCKER_CONTEXT="$context" node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { createHash } from "node:crypto";
+          import { copyFileSync, lstatSync, mkdirSync, readFileSync, realpathSync, rmSync } from "node:fs";
+          import path from "node:path";
+          const root = realpathSync(process.cwd());
+          const manifestPath = path.join(root, "release-evidence/r6-catalog-ux-r1/RELEASE_MANIFEST.json");
+          const expectedManifestSha = "36599c0f8e65cdb07de3145eec711b6295fafff2b05e7b35261781316cad2568";
+          const bytes = readFileSync(manifestPath);
+          const manifestSha = createHash("sha256").update(bytes).digest("hex");
+          assert.equal(manifestSha, expectedManifestSha, "release manifest hash changed");
+          const manifest = JSON.parse(bytes.toString("utf8"));
+          assert.equal(manifest.source_payload.file_count, 76);
+          assert.equal(manifest.source_payload.tree_sha256, "09fb18e517bddacb0775cdba51cdcd7d33ddbcc18d3495cdc2b5d93bfeb2acd5");
+          const context = path.resolve(process.env.SITE_DOCKER_CONTEXT);
+          const runnerTemp = realpathSync(process.env.RUNNER_TEMP);
+          assert.ok(context.startsWith(runnerTemp + path.sep), "Docker context must stay under runner temp");
+          rmSync(context, { recursive: true, force: true });
+          mkdirSync(context, { recursive: true });
+          const files = manifest.source_payload.files;
+          assert.equal(files.length, 76);
+          for (const entry of files) {
+            assert.equal(path.isAbsolute(entry.path), false);
+            assert.equal(entry.path.split(/[\\/]/u).includes(".."), false);
+            const source = path.join(root, entry.path);
+            const stat = lstatSync(source);
+            assert.equal(stat.isFile(), true, `not a regular file: ${entry.path}`);
+            assert.equal(stat.isSymbolicLink(), false, `symlink in manifest payload: ${entry.path}`);
+            assert.ok(realpathSync(source).startsWith(root + path.sep), `source escaped checkout: ${entry.path}`);
+            assert.equal(stat.size, entry.size, `size mismatch: ${entry.path}`);
+            assert.equal(createHash("sha256").update(readFileSync(source)).digest("hex"), entry.sha256, `hash mismatch: ${entry.path}`);
+            const target = path.join(context, entry.path);
+            mkdirSync(path.dirname(target), { recursive: true });
+            copyFileSync(source, target);
+          }
+          console.log(`manifest ${manifestSha}; source payload ${files.length} files verified`);
+          NODE
+          image="listvennitsa-site:pr-${{ github.event.pull_request.number }}"
+          docker build --pull --file "$context/deploy/Dockerfile" --tag "$image" "$context"
+          image_id="$(docker image inspect --format '{{.Id}}' "$image")"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "image_id=$image_id" >> "$GITHUB_OUTPUT"
+          echo "Docker image ID: $image_id"
+
+      - name: Run isolated feed-disabled container smoke
+        shell: bash
+        env:
+          IMAGE: ${{ steps.image.outputs.image }}
+        run: |
+          set -euo pipefail
+          container="site-pr-runtime-${GITHUB_RUN_ID}"
+          cleanup() { docker rm --force "$container" >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+          docker run --detach --rm --network none --name "$container" "$IMAGE" >/dev/null
+          ready=0
+          for attempt in $(seq 1 60); do
+            if docker exec "$container" node -e 'fetch("http://127.0.0.1:3000/catalog").then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))'; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          [[ "$ready" == "1" ]]
+          docker exec "$container" node --input-type=module -e 'const response = await fetch("http://127.0.0.1:3000/api/site/catalog"); const body = await response.json(); if (response.status !== 503 || JSON.stringify(body) !== JSON.stringify({error:"catalog_unavailable"})) process.exit(1); console.log("/catalog=200; feed-disabled API=503; network=none")'
+
+      - name: Write QA receipt
+        id: receipt
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          IMAGE_ID: ${{ steps.image.outputs.image_id }}
+        run: |
+          set -euo pipefail
+          manifest_sha="$(sha256sum release-evidence/r6-catalog-ux-r1/RELEASE_MANIFEST.json | cut -d' ' -f1)"
+          workflow_sha="$(sha256sum .github/workflows/site-pr-qa.yml | cut -d' ' -f1)"
+          receipt="${RUNNER_TEMP}/site-pr-qa-receipt.json"
+          PR_NUMBER="$PR_NUMBER" PR_HEAD_SHA="$PR_HEAD_SHA" IMAGE_ID="$IMAGE_ID" WORKFLOW_SHA="$workflow_sha" MANIFEST_SHA="$manifest_sha" node --input-type=module - "$receipt" <<'NODE'
+          import { writeFileSync } from "node:fs";
+          const value = {
+            pull_request: Number(process.env.PR_NUMBER),
+            head_sha: process.env.PR_HEAD_SHA,
+            workflow_sha256: process.env.WORKFLOW_SHA,
+            release_manifest_sha256: process.env.MANIFEST_SHA,
+            docker_image_id: process.env.IMAGE_ID,
+            existing_tests: "passed",
+            next_production_build: "passed",
+            docker_runtime_smoke: "passed; /catalog=200; /api/site/catalog=503; network=none",
+            container_published: false,
+            production_deployed: false,
+          };
+          writeFileSync(process.argv[2], JSON.stringify(value, null, 2) + "\n");
+          NODE
+          receipt_sha="$(sha256sum "$receipt" | cut -d' ' -f1)"
+          printf '%s  %s\n' "$receipt_sha" "$(basename "$receipt")" > "${RUNNER_TEMP}/site-pr-qa-receipt.sha256"
+          {
+            echo "### Site PR QA"
+            echo "- PR head: `$PR_HEAD_SHA`"
+            echo "- Release manifest: `$manifest_sha`"
+            echo "- Workflow: `$workflow_sha`"
+            echo "- Docker image ID: `$IMAGE_ID`"
+            echo "- Receipt SHA-256: `$receipt_sha`"
+            echo "- No image was published and no Production/Platform endpoint was used."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "receipt_sha=$receipt_sha" >> "$GITHUB_OUTPUT"
+
+      - name: Upload QA receipt only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: site-pr-qa-receipt-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/site-pr-qa-receipt.json
+            ${{ runner.temp }}/site-pr-qa-receipt.sha256
+          if-no-files-found: error
+          retention-days: 7
