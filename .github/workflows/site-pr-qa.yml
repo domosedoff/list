@@ -132,6 +132,7 @@ jobs:
             sleep 1
           done
           [[ "$ready" == "1" ]]
+          docker exec "$container" node --input-type=module -e 'import { existsSync } from "node:fs"; const fixtureFiles = ["/app/lib/site-public-preview-fixture.ts", "/app/lib/site-public-preview-variants.json"]; if (fixtureFiles.some(existsSync)) process.exit(1); console.log("synthetic fixture source files absent from runtime image")'
           docker exec "$container" node --input-type=module -e 'const response = await fetch("http://127.0.0.1:3000/api/site/catalog"); const body = await response.json(); if (response.status !== 503 || JSON.stringify(body) !== JSON.stringify({error:"catalog_unavailable"})) process.exit(1); console.log("/catalog=200; feed-disabled API=503; network=none")'
 
       - name: Write QA receipt
