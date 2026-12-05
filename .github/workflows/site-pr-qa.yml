@@ -90,7 +90,7 @@ jobs:
             assert.equal(stat.isFile(), true, `not a regular file: ${entry.path}`);
             assert.equal(stat.isSymbolicLink(), false, `symlink in manifest payload: ${entry.path}`);
             assert.ok(realpathSync(source).startsWith(root + path.sep), `source escaped checkout: ${entry.path}`);
-            assert.equal(stat.size, entry.size, `size mismatch: ${entry.path}`);
+            assert.equal(stat.size, entry.size_bytes ?? entry.size, `size mismatch: ${entry.path}`);
             assert.equal(createHash("sha256").update(readFileSync(source)).digest("hex"), entry.sha256, `hash mismatch: ${entry.path}`);
             const target = path.join(context, entry.path);
             mkdirSync(path.dirname(target), { recursive: true });
