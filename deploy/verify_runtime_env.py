@@ -4,9 +4,11 @@
 from __future__ import annotations
 
 import os
+import re
 import stat
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 RUNTIME_ENV_FILE = Path("/home/leadbot/listvennitsa-site/shared/site-api.env")
 BUILD_CONTEXT = Path("/home/leadbot/listvennitsa-site/current")
@@ -20,6 +22,11 @@ ALLOWED_KEYS = {
     "LIST_SITE_API_CONTRACT_VERSION",
     "LIST_SITE_API_BASE_URL",
     "LIST_SITE_PUBLIC_ID",
+    "LIST_SITE_DELIVERY_QUOTE_ENABLED",
+    "LIST_SITE_DELIVERY_DISPATCH_LAT",
+    "LIST_SITE_DELIVERY_DISPATCH_LON",
+    "LIST_SITE_YANDEX_GEOCODER_KEY",
+    "LIST_SITE_YANDEX_ROUTING_KEY",
     "LIST_SITE_ORIGIN",
     "LIST_SITE_MAX_FEED_AGE_SECONDS",
     "LIST_SITE_STOCK_VALIDATION_TOKEN",
@@ -32,17 +39,46 @@ def _safe_environment_names(content: bytes) -> bool:
     except UnicodeDecodeError:
         return False
 
-    seen: set[str] = set()
+    values: dict[str, str] = {}
     for line in lines:
         if not line or line.startswith("#"):
             continue
         key, separator, value = line.partition("=")
-        if (not separator or key not in ALLOWED_KEYS or key in seen
+        if (not separator or key not in ALLOWED_KEYS or key in values
                 or value != value.strip() or any(char.isspace() for char in value)
                 or any(char in value for char in "\x00\"'\\$#")):
             return False
-        seen.add(key)
-    return True
+        values[key] = value
+    return _safe_delivery_config(values)
+
+
+def _safe_delivery_config(values: dict[str, str]) -> bool:
+    enabled = values.get("LIST_SITE_DELIVERY_QUOTE_ENABLED", "false")
+    if enabled not in ("true", "false"):
+        return False
+
+    geocoder = values.get("LIST_SITE_YANDEX_GEOCODER_KEY", "")
+    routing = values.get("LIST_SITE_YANDEX_ROUTING_KEY", "")
+    lat = values.get("LIST_SITE_DELIVERY_DISPATCH_LAT", "")
+    lon = values.get("LIST_SITE_DELIVERY_DISPATCH_LON", "")
+    if any(key and not re.fullmatch(r"[A-Za-z0-9_-]{8,128}", key) for key in (geocoder, routing)):
+        return False
+    for coordinate, limit in ((lat, 90), (lon, 180)):
+        if coordinate and (not re.fullmatch(r"-?[0-9]{1,3}(?:\.[0-9]{1,16})?", coordinate)
+                           or abs(float(coordinate)) > limit):
+            return False
+
+    if enabled == "false":
+        return True
+    if not all((geocoder, routing, lat, lon)) or (float(lat) == 0 and float(lon) == 0):
+        return False
+    origin = values.get("LIST_SITE_ORIGIN", "")
+    if not re.fullmatch(r"https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[1-9][0-9]{0,4})?", origin):
+        return False
+    try:
+        return urlsplit(origin).port != 443
+    except ValueError:
+        return False
 
 
 def inspect_runtime_env_file(

@@ -8,12 +8,13 @@ import { buildStockValidationRequest, findPublishedVariant, formatRetailPrice, r
 import { formatSnapshotAsOf } from "../../lib/site-freshness";
 import { cartQuantityAtMinimum, cartQuantityStep, changeCartQuantity } from "./cart-quantity";
 import styles from "../catalog/catalog.module.css";
+import CartDeliveryQuote from "./cart-delivery-quote";
 
 function formatQuantity(value: number): string {
   return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 3 }).format(value);
 }
 
-export default function CartContents() {
+export default function CartContents({ deliveryQuoteEnabled }: { deliveryQuoteEnabled: boolean }) {
   const feed = useSiteCatalog();
   const productsBySku = useMemo(
     () => new Map<string, SiteVariant & SiteCatalogProduct>(feed.products.map((product) => [product.sku, product])),
@@ -133,6 +134,7 @@ export default function CartContents() {
         )}
       </section>
 
+      {deliveryQuoteEnabled && cartReady && cart.length > 0 && <CartDeliveryQuote />}
       {snapshotTime && feed.status === "fresh" && <p className={styles.cartNote}>Цены платформы на <time dateTime={feed.catalog?.as_of ?? ""}>{snapshotTime} МСК</time>.</p>}
       <Link className={styles.cartBackLink} href="/catalog">← Вернуться в каталог</Link>
     </div>

@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { afterEach, test } from "node:test";
 import { GET as getCatalog } from "../../app/api/site/catalog/route.ts";
 import { POST as postStockValidation } from "../../app/api/site/stock-validation/route.ts";
+
+import { POST as postDeliveryQuote } from "../../app/api/site/delivery/quote/route.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const source = root;
@@ -17,6 +20,11 @@ const envKeys = [
   "LIST_SITE_API_CONTRACT_VERSION",
   "LIST_SITE_API_BASE_URL",
   "LIST_SITE_PUBLIC_ID",
+  "LIST_SITE_DELIVERY_QUOTE_ENABLED",
+  "LIST_SITE_DELIVERY_DISPATCH_LAT",
+  "LIST_SITE_DELIVERY_DISPATCH_LON",
+  "LIST_SITE_YANDEX_GEOCODER_KEY",
+  "LIST_SITE_YANDEX_ROUTING_KEY",
   "LIST_SITE_ORIGIN",
   "LIST_SITE_MAX_FEED_AGE_SECONDS",
   "LIST_SITE_STOCK_VALIDATION_TOKEN",
@@ -75,7 +83,42 @@ test("runtime guard limits names and never prints runtime env values", () => {
   assert.equal(guard.includes("print(value"), false);
 });
 
-test("without runtime env, retail and stock-validation routes fail closed before fetch or body read", async () => {
+test("runtime guard accepts disabled delivery and requires complete valid delivery config to enable", () => {
+  const config = {
+    LIST_SITE_DELIVERY_QUOTE_ENABLED: "true",
+    LIST_SITE_DELIVERY_DISPATCH_LAT: "55.621793",
+    LIST_SITE_DELIVERY_DISPATCH_LON: "37.450244",
+    LIST_SITE_YANDEX_GEOCODER_KEY: "mock_geocoder_key",
+    LIST_SITE_YANDEX_ROUTING_KEY: "mock_router_key",
+    LIST_SITE_ORIGIN: "https://site.example.test",
+  };
+  const python = "import importlib.util, sys; spec=importlib.util.spec_from_file_location('guard', sys.argv[1]); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); sys.exit(int(not mod._safe_environment_names(sys.stdin.buffer.read())))";
+  const safe = (variables) => {
+    const input = Object.entries(variables).map(([key, value]) => `${key}=${value}`).join("\n");
+    const result = spawnSync("python3", ["-B", "-c", python, guardPath], { input, encoding: "utf8" });
+    assert.ifError(result.error);
+    assert.equal(result.stderr, "");
+    assert.equal(result.stdout, "");
+    return result.status === 0;
+  };
+
+  assert.equal(safe({}), true);
+  assert.equal(safe({ LIST_SITE_DELIVERY_QUOTE_ENABLED: "false", LIST_SITE_YANDEX_GEOCODER_KEY: "" }), true);
+  assert.equal(safe({ LIST_SITE_DELIVERY_QUOTE_ENABLED: "1" }), false);
+  assert.equal(safe({ LIST_SITE_YANDEX_ROUTING_KEY: "short" }), false);
+  assert.equal(safe(config), true);
+  for (const key of Object.keys(config).filter((name) => name !== "LIST_SITE_DELIVERY_QUOTE_ENABLED")) {
+    assert.equal(safe({ ...config, [key]: "" }), false, key);
+  }
+  for (const overrides of [
+    { LIST_SITE_DELIVERY_DISPATCH_LAT: "90.1" }, { LIST_SITE_DELIVERY_DISPATCH_LON: "-181" },
+    { LIST_SITE_DELIVERY_DISPATCH_LAT: "0", LIST_SITE_DELIVERY_DISPATCH_LON: "0" },
+    { LIST_SITE_ORIGIN: "http://site.example.test" }, { LIST_SITE_ORIGIN: "https://site.example.test/path" },
+    { LIST_SITE_ORIGIN: "https://site.example.test:443" }, { LIST_SITE_ORIGIN: "https://site.example.test:70000" },
+  ]) assert.equal(safe({ ...config, ...overrides }), false, JSON.stringify(overrides));
+});
+
+test("without runtime env, retail, stock-validation and delivery routes fail closed before fetch or body read", async () => {
   for (const key of envKeys) delete process.env[key];
   process.env.NODE_ENV = "production";
   delete process.env.LIST_SITE_SYNTHETIC_FIXTURE;
@@ -97,6 +140,13 @@ test("without runtime env, retail and stock-validation routes fail closed before
   });
   assert.equal(validation.status, 503);
   assert.deepEqual(await validation.json(), { error: "validation_unavailable" });
+  const delivery = await postDeliveryQuote({
+    method: "POST",
+    headers: new Headers({ origin: "https://list.example.test", "content-type": "application/json" }),
+    body: { getReader() { bodyReads += 1; throw new Error("body must not be read"); } },
+  });
+  assert.equal(delivery.status, 503);
+  assert.deepEqual(await delivery.json(), { error: "delivery_quote_unavailable" });
   assert.equal(bodyReads, 0);
   assert.equal(upstreamCalls, 0);
 });
@@ -105,6 +155,7 @@ test("private runtime variable names do not appear in client modules", () => {
   const clientFiles = [
     "app/catalog/catalog-browser.tsx",
     "app/cart/cart-contents.tsx",
+    "app/cart/cart-delivery-quote.tsx",
     "app/site-catalog.ts",
     "lib/site-checkout.ts",
   ];
