@@ -1,19 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { getPublishedContent } from "../../lib/site-content";
 import { DeliveryCalculator } from "../site-interactions";
 import { deliveryRateRubPerKm } from "../site-settings";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = { title: "Доставка — Лиственница", description: "Стоимость доставки со склада 41-й км рассчитывается по маршруту и подтверждается менеджером." };
 
-export default function DeliveryPage() {
+export default async function DeliveryPage() {
+  const { fields } = await getPublishedContent();
   return (
     <main>
       <section className="inner-hero page-shell delivery-hero">
         <div className="inner-hero-copy">
           <p className="eyebrow">Доставка со склада 41-й км</p>
-          <h1>Маршрут,<br /><em>который считаем.</em></h1>
-          <p>Стоимость доставки рассчитывается по расстоянию от склада. Перед оформлением менеджер подтвердит маршрут и итоговую сумму.</p>
+          <h1>{fields["delivery.title"] ?? <>Маршрут,<br /><em>который считаем.</em></>}</h1>
+          <p>{fields["delivery.intro"] ?? "Стоимость доставки рассчитывается по расстоянию от склада. Перед оформлением менеджер подтвердит маршрут и итоговую сумму."}</p>
           <a className="text-link text-link-dark" href="#delivery-calculation">Как устроен расчёт</a>
         </div>
         <figure className="inner-hero-photo photo-frame">

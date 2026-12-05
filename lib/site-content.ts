@@ -1,0 +1,160 @@
+/** Server-side content adapter. This is separate from retail, stock validation, and checkout. */
+import { getSitePublicationConfig } from "./site-public-api";
+
+const fieldKeys = [
+  "home.eyebrow", "home.title", "home.intro", "home.heroAlt",
+  "home.lumberTitle", "home.lumberDescription", "home.facadeTitle", "home.facadeDescription",
+  "home.finishingTitle", "home.finishingDescription", "home.finishTitle", "home.finishBody",
+  "finishing.title", "finishing.intro", "delivery.title", "delivery.intro",
+  "contacts.title", "contacts.intro",
+] as const;
+const imageKeys = [
+  "home.heroPhoto", "home.lumberPhoto", "home.facadePhoto",
+  "home.finishingPhoto", "home.finishPhoto", "finishing.photo",
+] as const;
+
+type FieldKey = typeof fieldKeys[number];
+type ImageKey = typeof imageKeys[number];
+type SiteContent = {
+  fields: Partial<Record<FieldKey, string>>;
+  images: Partial<Record<ImageKey, string>>;
+};
+
+const MAX_CONTENT_BYTES = 128 * 1024;
+const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+const TIMEOUT_MS = 2500;
+const ASSET_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
+const MEDIA_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+type MediaType = typeof MEDIA_TYPES[number];
+
+function record(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function sanitizeRecord<K extends string>(
+  raw: Record<string, unknown>,
+  keys: readonly K[],
+  sanitize: (value: unknown) => string | null,
+): Partial<Record<K, string>> | null {
+  const result: Partial<Record<K, string>> = {};
+  for (const key of keys) {
+    if (!Object.hasOwn(raw, key)) continue;
+    const value = sanitize(raw[key]);
+    if (value === null) return null;
+    result[key] = value;
+  }
+  return result;
+}
+
+export function parsePublishedContent(raw: unknown): SiteContent | null {
+  if (!record(raw) || raw.ok !== true || typeof raw.version !== "number" || !Number.isSafeInteger(raw.version)
+    || raw.version < 1 || !record(raw.fields) || !record(raw.images)
+    || Object.keys(raw).some((key) => !["ok", "version", "fields", "images"].includes(key))) return null;
+  const fields = sanitizeRecord(raw.fields, fieldKeys, (value) => {
+    if (typeof value !== "string" || value.length > 1200 || /[\u0000-\u0008\u000b-\u000c\u000e-\u001f\u007f]/u.test(value)) return null;
+    return value.trim() || null;
+  });
+  const images = sanitizeRecord(raw.images, imageKeys,
+    (value) => typeof value === "string" && ASSET_ID.test(value) ? `/api/site/content/${value}` : null);
+  return fields && images ? { fields, images } : null;
+}
+
+function mediaType(response: Response): string {
+  return response.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase() ?? "";
+}
+
+async function limitedBytes(response: Response, max: number): Promise<Uint8Array<ArrayBuffer> | null> {
+  const length = response.headers.get("content-length");
+  if (length !== null && (!/^\d+$/u.test(length) || Number(length) > max)) return null;
+  const reader = response.body?.getReader();
+  if (!reader) return null;
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      void reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  if (size === 0) return null;
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
+
+async function fetchContentResource<T>(
+  suffix: string,
+  accept: string,
+  fetcher: typeof fetch,
+  read: (response: Response) => Promise<T | null>,
+): Promise<T | null> {
+  if (process.env.LIST_SITE_CONTENT_FEED_ENABLED !== "true") return null;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const { baseUrl, publicId, origin } = getSitePublicationConfig();
+    const url = new URL(`/api/public/site/${publicId}/content${suffix}`, baseUrl);
+    const response = await fetcher(url, {
+      cache: "no-store", credentials: "omit", redirect: "error",
+      headers: { accept, origin }, signal: controller.signal,
+    });
+    try {
+      return response.status === 200 ? await read(response) : null;
+    } finally {
+      if (response.body && !response.body.locked) void response.body.cancel().catch(() => {});
+    }
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+/** Missing, disabled, unpublished, or invalid content uses the built-in page copy. */
+export async function getPublishedContent(fetcher: typeof fetch = fetch): Promise<SiteContent> {
+  const result = await fetchContentResource("", "application/json", fetcher, async (response) => {
+    if (mediaType(response) !== "application/json") return null;
+    const bytes = await limitedBytes(response, MAX_CONTENT_BYTES);
+    if (!bytes) return null;
+    return parsePublishedContent(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)));
+  });
+  return result ?? { fields: {}, images: {} };
+}
+
+function imageSignatureMatches(bytes: Uint8Array, type: MediaType): boolean {
+  const startsWith = (signature: number[], offset = 0) =>
+    bytes.length >= offset + signature.length && signature.every((byte, index) => bytes[index + offset] === byte);
+  if (type === "image/jpeg") return startsWith([0xff, 0xd8, 0xff]);
+  if (type === "image/png") return startsWith([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  return startsWith([0x52, 0x49, 0x46, 0x46]) && startsWith([0x57, 0x45, 0x42, 0x50], 8);
+}
+
+/** Return only validated image bytes, never upstream response headers, redirects, or credentials. */
+export async function handleSiteContentMedia(assetId: string, fetcher: typeof fetch = fetch): Promise<Response> {
+  const headers = {
+    "Cache-Control": "no-store, max-age=0",
+    "X-Content-Type-Options": "nosniff",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Content-Security-Policy": "default-src 'none'; sandbox",
+    "Referrer-Policy": "no-referrer",
+  };
+  const notFound = () => new Response(null, { status: 404, headers });
+  if (!ASSET_ID.test(assetId)) return notFound();
+  const image = await fetchContentResource(`/media/${assetId}`, MEDIA_TYPES.join(", "), fetcher, async (response) => {
+    const type = MEDIA_TYPES.find((known) => known === mediaType(response));
+    if (!type) return null;
+    const bytes = await limitedBytes(response, MAX_IMAGE_BYTES);
+    return bytes && imageSignatureMatches(bytes, type) ? { bytes, type } : null;
+  });
+  return image
+    ? new Response(image.bytes, { headers: { ...headers, "Content-Type": image.type, "Content-Length": String(image.bytes.length) } })
+    : notFound();
+}

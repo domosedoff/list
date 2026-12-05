@@ -1,0 +1,112 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { stripTypeScriptTypes } from "node:module";
+import { runInNewContext } from "node:vm";
+import test from "node:test";
+
+const viewSource = readFileSync(new URL("../../app/site-catalog.ts", import.meta.url), "utf8");
+const freshnessSource = readFileSync(new URL("../../lib/site-freshness.ts", import.meta.url), "utf8");
+const compile = (code) => stripTypeScriptTypes(code, { mode: "strip" })
+  .replace(/^import .*?;\n/gmu, "")
+  .replace(/^export /gmu, "");
+
+function simulate(responses) {
+  const start = Date.parse("2026-12-05T00:00:00Z");
+  let now = start, state, cleanup, id = 0, calls = 0;
+  const queue = new Map();
+  const events = () => {
+    const listeners = new Map();
+    return {
+      addEventListener: (key, fn) => listeners.set(key, fn),
+      removeEventListener: (key, fn) => { if (listeners.get(key) === fn) listeners.delete(key); },
+      emit: (key) => listeners.get(key)?.()
+    };
+  };
+  const win = { ...events(), setTimeout(fn, ms) { queue.set(++id, [now + ms, fn]); return id; }, clearTimeout(handle) { queue.delete(handle); } };
+  const doc = { ...events(), visibilityState: "visible" };
+  const nav = { onLine: true };
+  const ctx = {
+    navigator: nav, document: doc, window: win, AbortController, Date: class extends Date { static now() { return now; } },
+    useState(initial) { state = initial; return [state, (next) => { state = typeof next === "function" ? next(state) : next; }]; },
+    useEffect(effect) { cleanup = effect(); },
+    fetch: async (url) => {
+      calls += 1;
+      assert.equal(url, "/api/site/catalog");
+      const next = responses.shift();
+      if (!next) throw Error("test feed unavailable");
+      return { ok: true, json: async () => next(now) };
+    }
+  };
+  const settle = async () => { for (let j = 0; j < 8; j++) await Promise.resolve(); };
+  runInNewContext(compile(freshnessSource) + compile(viewSource) + "\nuseSiteCatalog();", ctx);
+  return {
+    async advance(ms) {
+      const end = now + ms;
+      await settle();
+      for (;;) {
+        const next = [...queue.entries()].sort((a, b) => a[1][0] - b[1][0])[0];
+        if (!next || next[1][0] > end) break;
+        const [handle, [at, fn]] = next;
+        queue.delete(handle); now = at; fn(); await settle();
+      }
+      now = end; await settle();
+    },
+    get state() { return state; }, get calls() { return calls; },
+    get win() { return win; }, get doc() { return doc; }, get nav() { return nav; },
+    cleanup: () => cleanup()
+  };
+}
+
+const fresh = (sku) => (now) => ({ mode: "live", catalog: {
+  freshness: "fresh", as_of: new Date(now).toISOString(), valid_until: new Date(now + 60_000).toISOString(),
+  items: [{ sku, name: sku, dimensions: [], price: { amount_kopecks: 100, currency: "RUB", basis_unit: "м²", updated_at: new Date(now).toISOString() } }]
+}, products: [{ sku, kind: "lumber", category: "test", title: sku, species: null, dimensions: null,
+  lengthM: null, lengthLabel: null, grade: null, unit: "м²", specs: [] }] });
+
+test("catalog refresh replaces the old SKU before its price expiry", async () => {
+  const sim = simulate([fresh("sold-out-later"), fresh("still-in-stock")]);
+  try {
+    await sim.advance(51_999);
+    assert.equal(sim.calls, 1);
+    assert.equal(sim.state.catalog.items[0].sku, "sold-out-later");
+    await sim.advance(1);
+    assert.equal(sim.calls, 2);
+    assert.equal(sim.state.catalog.items[0].sku, "still-in-stock");
+    await sim.advance(9000);
+    assert.equal(sim.state.status, "fresh");
+  } finally { sim.cleanup(); }
+});
+
+test("expired listings are removed on failure and recover on the next valid result", async () => {
+  const sim = simulate([fresh("initial"), null, fresh("restored")]);
+  try {
+    await sim.advance(59_999);
+    assert.equal(sim.calls, 2);
+    assert.equal(sim.state.status, "fresh");
+    await sim.advance(1);
+    assert.equal(sim.state.status, "stale");
+    assert.equal(sim.state.catalog, null);
+    assert.equal(sim.state.products.length, 0);
+    await sim.advance(7_000);
+    assert.equal(sim.state.status, "fresh");
+    assert.equal(sim.state.catalog.items[0].sku, "restored");
+  } finally { sim.cleanup(); }
+});
+
+test("catalog never polls a hidden tab and resumes when visible again", async () => {
+  const sim = simulate([fresh("initial"), fresh("resumed")]);
+  try {
+    await sim.advance(1);
+    sim.doc.visibilityState = "hidden";
+    sim.doc.emit("visibilitychange");
+    await sim.advance(61_000);
+    assert.equal(sim.calls, 1);
+    assert.equal(sim.state.status, "stale");
+    sim.doc.visibilityState = "visible";
+    sim.doc.emit("visibilitychange");
+    sim.win.emit("focus");
+    await sim.advance(1);
+    assert.equal(sim.calls, 2);
+    assert.equal(sim.state.catalog.items[0].sku, "resumed");
+  } finally { sim.cleanup(); }
+});

@@ -55,10 +55,13 @@ export class PublicSiteApiError extends Error {
   }
 }
 
-type ApiConfig = {
+type SitePublicationConfig = {
   baseUrl: URL;
   publicId: string;
   origin: string;
+};
+
+type ApiConfig = SitePublicationConfig & {
   maxFeedAgeSeconds: number | null;
   stockToken: string | null;
 };
@@ -124,9 +127,6 @@ function apiConfig(resource: "catalog" | "validation"): ApiConfig {
     throw new PublicSiteApiError("integration_disabled");
   }
 
-  const rawBase = process.env.LIST_SITE_API_BASE_URL;
-  const publicId = text(process.env.LIST_SITE_PUBLIC_ID, 32);
-  const rawOrigin = process.env.LIST_SITE_ORIGIN;
   const maxFeedAgeSeconds = resource === "catalog"
     ? (/^\d{1,3}$/u.test(process.env.LIST_SITE_MAX_FEED_AGE_SECONDS ?? "")
       ? Number(process.env.LIST_SITE_MAX_FEED_AGE_SECONDS) : 0)
@@ -135,12 +135,20 @@ function apiConfig(resource: "catalog" | "validation"): ApiConfig {
   const validStockToken = stockToken !== null && /^[A-Za-z0-9_-]{43}$/u.test(stockToken)
     && Buffer.from(stockToken, "base64url").length === 32
     && Buffer.from(stockToken, "base64url").toString("base64url") === stockToken;
-  if (!rawBase || !publicId || !/^[A-Za-z0-9_-]{32}$/u.test(publicId) || !rawOrigin
-    || (resource === "catalog" && (maxFeedAgeSeconds === null || maxFeedAgeSeconds < 1 || maxFeedAgeSeconds > 300))
+  if ((resource === "catalog" && (maxFeedAgeSeconds === null || maxFeedAgeSeconds < 1 || maxFeedAgeSeconds > 300))
     || (resource === "validation" && !validStockToken)) {
     throw new PublicSiteApiError("integration_not_configured");
   }
+  return { ...getSitePublicationConfig(), maxFeedAgeSeconds, stockToken };
+}
 
+export function getSitePublicationConfig(): SitePublicationConfig {
+  const rawBase = process.env.LIST_SITE_API_BASE_URL;
+  const publicId = text(process.env.LIST_SITE_PUBLIC_ID, 32);
+  const rawOrigin = process.env.LIST_SITE_ORIGIN;
+  if (!rawBase || !publicId || !/^[A-Za-z0-9_-]{32}$/u.test(publicId) || !rawOrigin) {
+    throw new PublicSiteApiError("integration_not_configured");
+  }
   let baseUrl: URL;
   let siteOrigin: URL;
   try {
@@ -154,7 +162,7 @@ function apiConfig(resource: "catalog" | "validation"): ApiConfig {
     || siteOrigin.pathname !== "/" || siteOrigin.search || siteOrigin.hash || rawOrigin !== siteOrigin.origin) {
     throw new PublicSiteApiError("integration_not_configured");
   }
-  return { baseUrl, publicId, origin: siteOrigin.origin, maxFeedAgeSeconds, stockToken };
+  return { baseUrl, publicId, origin: siteOrigin.origin };
 }
 
 function endpoint(config: ApiConfig, resource: "catalog" | "stock-validation"): URL {

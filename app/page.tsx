@@ -1,35 +1,42 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getPublishedContent } from "../lib/site-content";
+
+export const dynamic = "force-dynamic";
 
 const directions = [
   {
+    key: "lumber",
     title: "Пиломатериалы",
     description: "Начнём с назначения, профиля и нужных размеров.",
     image: "/images/direction-lumber.jpg",
     href: "/catalog#lumber",
   },
   {
+    key: "facade",
     title: "Фасад и планкен",
     description: "Обсудим профиль, вид поверхности и отделку.",
     image: "/images/direction-facade.jpg",
     href: "/catalog#facade",
   },
   {
+    key: "finishing",
     title: "Отделка",
     description: "Шлифование, масло, цвет и брашировка — по согласованию.",
     image: "/images/direction-finishing.jpg",
     href: "/finishing",
   },
-];
+] as const;
 
-export default function Home() {
+export default async function Home() {
+  const { fields, images } = await getPublishedContent();
   return (
     <main className="site-home">
       <section className="editorial-hero page-shell">
         <div className="editorial-hero-copy">
-          <p className="eyebrow"><span className="eyebrow-mark" aria-hidden="true" />Лиственница · склад 41-й км</p>
-          <h1>Пиломатериал<br />под задачу.<br /><em>Длина — по<br />партии.</em></h1>
-          <p className="editorial-lede">Цены показываются только для точных вариантов с актуальной публикацией платформы. Остатки посетителям не раскрываются; проверка корзины не создаёт заказ или резерв.</p>
+          <p className="eyebrow"><span className="eyebrow-mark" aria-hidden="true" />{fields["home.eyebrow"] ?? "Лиственница · склад 41-й км"}</p>
+          <h1>{fields["home.title"] ?? <>Пиломатериал<br />под задачу.<br /><em>Длина — по<br />партии.</em></>}</h1>
+          <p className="editorial-lede">{fields["home.intro"] ?? "Цены показываются только для точных вариантов с актуальной публикацией платформы. Остатки посетителям не раскрываются; проверка корзины не создаёт заказ или резерв."}</p>
           <div className="editorial-actions">
             <Link className="button button-dark" href="/catalog">Выбрать материал</Link>
             <Link className="text-link text-link-dark" href="/request">Обсудить с менеджером</Link>
@@ -38,7 +45,7 @@ export default function Home() {
         </div>
 
         <figure className="editorial-hero-visual photo-frame">
-          <Image src="/images/hero-warehouse.png" alt="Иллюстративное изображение штабеля пиломатериалов" fill preload sizes="(max-width: 760px) 100vw, 52vw" />
+          <Image src={images["home.heroPhoto"] ?? "/images/hero-warehouse.png"} unoptimized={Boolean(images["home.heroPhoto"])} alt={fields["home.heroAlt"] ?? (images["home.heroPhoto"] ? "Фото пиломатериалов" : "Иллюстративное изображение штабеля пиломатериалов")} fill preload sizes="(max-width: 760px) 100vw, 52vw" />
           <figcaption className="editorial-image-caption">
             <span>Иллюстрация материала</span>
             <strong>Фактический вид склада и партии может отличаться</strong>
@@ -73,19 +80,22 @@ export default function Home() {
             <p>Это направления для запроса, не онлайн-каталог с подтверждёнными остатками.</p>
           </div>
           <div className="material-card-grid">
-            {directions.map((item) => (
-              <Link className="material-card" href={item.href} key={item.title}>
+            {directions.map((item) => {
+              const image = images[`home.${item.key}Photo`];
+              return (
+              <Link className="material-card" href={item.href} key={item.href}>
                 <figure className="material-card-image photo-frame">
-                  <Image src={item.image} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" />
+                  <Image src={image ?? item.image} unoptimized={Boolean(image)} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" />
                   <figcaption>Иллюстрация</figcaption>
                 </figure>
                 <div className="material-card-copy">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
+                  <h3>{fields[`home.${item.key}Title`] ?? item.title}</h3>
+                  <p>{fields[`home.${item.key}Description`] ?? item.description}</p>
                   <span className="material-card-link">Подробнее</span>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -93,15 +103,15 @@ export default function Home() {
       <section className="finish-feature-editorial page-shell section-space">
         <div className="finish-feature-editorial-copy">
           <p className="eyebrow">Материал и поверхность</p>
-          <h2>Отделку выбирают<br /><em>вместе с доской.</em></h2>
-          <p>Можно обсудить шлифование, масло, цвет и брашировку. Доступность, состав и стоимость конкретной обработки менеджер подтвердит отдельно.</p>
+          <h2>{fields["home.finishTitle"] ?? <>Отделку выбирают<br /><em>вместе с доской.</em></>}</h2>
+          <p>{fields["home.finishBody"] ?? "Можно обсудить шлифование, масло, цвет и брашировку. Доступность, состав и стоимость конкретной обработки менеджер подтвердит отдельно."}</p>
           <ul className="finish-options" aria-label="Варианты отделки для обсуждения">
             <li>Шлифование</li><li>Масло и цвет</li><li>Брашировка</li>
           </ul>
           <Link className="button button-outline" href="/finishing">Об отделке</Link>
         </div>
         <figure className="finish-feature-editorial-image photo-frame">
-          <Image src="/images/finishing-oil.png" alt="Иллюстрация нанесения покрытия на деревянную поверхность" fill sizes="(max-width: 760px) 100vw, 49vw" />
+          <Image src={images["home.finishPhoto"] ?? "/images/finishing-oil.png"} unoptimized={Boolean(images["home.finishPhoto"])} alt={images["home.finishPhoto"] ? "Фото отделки" : "Иллюстрация нанесения покрытия на деревянную поверхность"} fill sizes="(max-width: 760px) 100vw, 49vw" />
           <figcaption className="editorial-image-caption editorial-image-caption-light">
             <span>Иллюстрация обработки</span>
             <strong>Итог согласуется по выбранному материалу</strong>

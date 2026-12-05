@@ -13,6 +13,7 @@ const servicePath = path.join(source, "deploy", "listvennitsa-site.service");
 const guardPath = path.join(source, "deploy", "verify_runtime_env.py");
 const envKeys = [
   "LIST_SITE_RETAIL_FEED_ENABLED",
+  "LIST_SITE_CONTENT_FEED_ENABLED",
   "LIST_SITE_STOCK_VALIDATION_ENABLED",
   "LIST_SITE_API_CONTRACT_VERSION",
   "LIST_SITE_API_BASE_URL",

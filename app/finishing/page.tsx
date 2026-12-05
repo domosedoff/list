@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { getPublishedContent } from "../../lib/site-content";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: "Отделка дерева — Лиственница", description: "Обсудите шлифование, масляную обработку, цвет и брашировку деревянных изделий." };
 
@@ -10,18 +13,19 @@ const stages = [
   { number: "03", title: "Брашировка", text: "Если нужна выраженная текстура, уточним возможность и параметры обработки." },
 ];
 
-export default function FinishingPage() {
+export default async function FinishingPage() {
+  const { fields, images } = await getPublishedContent();
   return (
     <main>
       <section className="inner-hero page-shell finishing-hero">
         <div className="inner-hero-copy">
           <p className="eyebrow">Отделка · цвет · фактура</p>
-          <h1>Почувствовать<br /><em>рисунок дерева.</em></h1>
-          <p>Согласуем поверхность и цвет вместе с выбранной партией. Набор покрытий, срок и стоимость обработки подтверждаются отдельно.</p>
+          <h1>{fields["finishing.title"] ?? <>Почувствовать<br /><em>рисунок дерева.</em></>}</h1>
+          <p>{fields["finishing.intro"] ?? "Согласуем поверхность и цвет вместе с выбранной партией. Набор покрытий, срок и стоимость обработки подтверждаются отдельно."}</p>
           <Link className="button button-dark" href="/request?category=%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0">Обсудить отделку</Link>
         </div>
         <figure className="inner-hero-photo photo-frame">
-          <Image src="/images/finishing-oil.png" alt="Нанесение масла на поверхность доски" fill preload sizes="(max-width: 760px) 100vw, 53vw" />
+          <Image src={images["finishing.photo"] ?? "/images/finishing-oil.png"} unoptimized={Boolean(images["finishing.photo"])} alt={images["finishing.photo"] ? "Фото отделки" : "Нанесение масла на поверхность доски"} fill preload sizes="(max-width: 760px) 100vw, 53vw" />
           <figcaption className="photo-index">Иллюстрация отделки</figcaption>
         </figure>
       </section>
