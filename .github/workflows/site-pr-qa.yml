@@ -72,7 +72,7 @@ jobs:
             assert.equal(manifest.base.commit, "6ad880f752e4bcf9b5b95f7941685886af32c35a");
           }
           assert.equal(manifest.source_payload.file_count, 76);
-          assert.equal(manifest.source_payload.tree_sha256, candidateManifest
+          assert.equal(manifest.source_payload.aggregate_sha256 ?? manifest.source_payload.tree_sha256, candidateManifest
             ? "4c12f5561bfa57390fdd003ac8b6a836d49a6ae8503968c7a0dfbdf43181817c"
             : "09fb18e517bddacb0775cdba51cdcd7d33ddbcc18d3495cdc2b5d93bfeb2acd5");
           const context = path.resolve(process.env.SITE_DOCKER_CONTEXT);
