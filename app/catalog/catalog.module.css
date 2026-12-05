@@ -5,7 +5,7 @@
 
 .catalogToolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(160px, 1fr)) auto;
   align-items: end;
   gap: 14px;
 }
@@ -15,6 +15,7 @@
 }
 
 .searchField,
+.filterField,
 .selectorGrid label,
 .quantityRow label {
   display: grid;
@@ -25,6 +26,7 @@
 }
 
 .searchField input,
+.filterField select,
 .selectorGrid select,
 .productSelector select,
 .quantityRow input,
@@ -41,6 +43,7 @@
 }
 
 .searchField input:focus-visible,
+.filterField select:focus-visible,
 .selectorGrid select:focus-visible,
 .productSelector select:focus-visible,
 .quantityRow input:focus-visible,
@@ -158,6 +161,53 @@
   padding: 1px;
   border-top: 1px solid var(--line);
   background: var(--line);
+}
+
+.familyPanel {
+  padding: 1px;
+  border-top: 1px solid var(--line);
+  background: var(--line);
+}
+
+.familyProfiles {
+  display: grid;
+  gap: 1px;
+}
+
+.familyProfile {
+  min-width: 0;
+  background: var(--white);
+}
+
+.familyProfileHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--line);
+  background: #f3f0e7;
+}
+
+.familyProfileHeading h2 {
+  margin: 0;
+  color: var(--forest-deep);
+  font: 500 clamp(18px, 2.2vw, 24px)/1.15 var(--serif);
+}
+
+.familyProfileHeading small {
+  color: var(--ink-soft);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.noPublishedVariants {
+  margin: 0;
+  padding: 18px 20px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .profileGrid {
@@ -545,6 +595,17 @@
 
   .catalogToolbar {
     grid-template-columns: 1fr;
+  }
+
+  .familyProfileHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px 16px;
+  }
+
+  .familyProfileHeading small {
+    text-align: left;
   }
 
   .cartShortcut {

@@ -1,0 +1,44 @@
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 48ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.5s
+  Running TypeScript ...
+  Finished TypeScript in 3.2s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/12) ...
+  Generating static pages using 11 workers (3/12) 
+  Generating static pages using 11 workers (6/12) 
+  Generating static pages using 11 workers (9/12) 
+✓ Generating static pages using 11 workers (12/12) in 688ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+
+Redirects
+┌ source: /:path+/
+├ destination: /:path+
+└ permanent: true
+
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/site/catalog
+├ ƒ /api/site/intake
+├ ƒ /api/site/intake/receipt
+├ ƒ /api/site/stock-validation
+├ ○ /cart
+├ ○ /catalog
+├ ○ /consent
+├ ○ /contacts
+├ ○ /delivery
+├ ○ /finishing
+├ ○ /logo-options
+├ ○ /privacy
+└ ○ /request
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

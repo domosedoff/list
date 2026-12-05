@@ -1,0 +1,108 @@
+(node:17044) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ public source snapshot preserves 267 unique SKUs and contains no prices or inventory (10.7839ms)
+✔ only the approved wagonka punctuation variant is normalized for display (2.2891ms)
+✔ family grouping preserves exact source categories and SKU variants (4.9218ms)
+✖ material filter options preserve exact source spelling and do not split combined species (7.8896ms)
+✔ server passes a navigation-only DTO without any SKU or product facts (1.1882ms)
+✔ bound variant crosswalk retains every exact SKU, source category, dimension, length and unit (4.524ms)
+✔ only exact fresh feed variants populate their source profile; all other states clear rows (1.338ms)
+✔ homepage only links approved category pairs and source-backed selectors (6.4348ms)
+✔ stale/error catalog keeps only safe labels and suppresses cart/purchase actions (4.0984ms)
+✔ development preview fixture has exact identities but no price or inventory fields (1.3029ms)
+✔ product details keep no-photo state and synthetic fixture remains development-only (3.1728ms)
+✔ manifest Docker ignore and image build still exclude verification and dated candidate data (2.8011ms)
+(node:17044) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21672) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21672) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21672) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CodexHome/visualizations/2026/11/19/01a1f560-5f21-7580-9517-939722c5de76/listvennitsa-catalog-family-home-20261205/app/api/site/catalog/route.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to D:\CodexHome\visualizations\2026\11\19\01a1f560-5f21-7580-9517-939722c5de76\listvennitsa-catalog-family-home-20261205\package.json.
+✔ current 267-SKU catalog keeps exact identity, canonical feed UOM, and server-only availability (156.4279ms)
+✔ production cannot enable the local synthetic fixture even when its flag is set (1.9136ms)
+(node:21180) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21180) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21180) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CodexHome/visualizations/2026/11/19/01a1f560-5f21-7580-9517-939722c5de76/listvennitsa-catalog-family-home-20261205/app/api/site/catalog/route.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to D:\CodexHome\visualizations\2026\11\19\01a1f560-5f21-7580-9517-939722c5de76\listvennitsa-catalog-family-home-20261205\package.json.
+✔ an exact current timber SKU runs from synthetic retail catalog through the cart and private validator (128.8436ms)
+(node:21516) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21516) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21516) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CodexHome/visualizations/2026/11/19/01a1f560-5f21-7580-9517-939722c5de76/listvennitsa-catalog-family-home-20261205/lib/site-public-api.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to D:\CodexHome\visualizations\2026\11\19\01a1f560-5f21-7580-9517-939722c5de76\listvennitsa-catalog-family-home-20261205\package.json.
+✔ public retail catalog accepts only explicit retail DTO and strips it to the exact browser allowlist (106.8023ms)
+✔ expired or over-age retail snapshot returns an empty stale catalog; expiry clears rendered prices (1.7828ms)
+✔ catalog BFF returns only price DTO and generic stale/error responses (39.7457ms)
+✔ price lookup requires an exact SKU and full dimension tuple (1.9392ms)
+✔ stock line builder sends exact variant and preserves duplicate cart lines without merging (2.0342ms)
+✔ stock line builder accepts 100, rejects 101 atomically, and does not truncate invalid carts (2.7021ms)
+✔ cart lines stay in tab memory only and are copied defensively (2.7139ms)
+✔ browser BFF response is byte-shape identical for every accepted platform status (15.1426ms)
+✔ stock-validation route delegates through the same-origin BFF and returns no upstream status (2.4301ms)
+✔ validator timeout, stale, malformed or unexpected status is generic and never echoes upstream detail (12.0524ms)
+✔ missing or malformed server secret fails before reading the client body or calling the platform (2.8838ms)
+✔ validator config does not depend on public-feed freshness settings (1.4379ms)
+✔ origin, browser-supplied auth/URL, content type and rate limits fail closed (1.6593ms)
+✔ built-in validation limiter allows 25 requests and blocks the 26th in one window (16.0968ms)
+✔ line limit and 64 KiB body limit are exact, bounded and never partially forwarded (8.8961ms)
+✔ malformed client input is rejected without echo; platform line schema allows only exact fields (0.725ms)
+✔ client helper returns a uniform safe result and does not mutate the existing cart on failure (2.5725ms)
+✔ intake and receipt routes remain hard-disabled and never call upstream (1.7322ms)
+✔ no client module, API response, or test fixture emits token, stock quantity or upstream status (11.9659ms)
+(node:24464) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24464) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24464) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CodexHome/visualizations/2026/11/19/01a1f560-5f21-7580-9517-939722c5de76/listvennitsa-catalog-family-home-20261205/app/api/site/catalog/route.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to D:\CodexHome\visualizations\2026\11\19\01a1f560-5f21-7580-9517-939722c5de76\listvennitsa-catalog-family-home-20261205\package.json.
+✔ Compose and user service pass only the protected out-of-build runtime env file (13.6167ms)
+✔ runtime guard limits names and never prints runtime env values (6.0921ms)
+✔ without runtime env, retail and stock-validation routes fail closed before fetch or body read (79.6562ms)
+✔ private runtime variable names do not appear in client modules (7.8994ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 37
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 963.0666
+
+✖ failing tests:
+
+test at verification\catalog-family-home-r1\site-catalog-family-home.test.mjs:73:1
+✖ material filter options preserve exact source spelling and do not split combined species (7.8896ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   {
+  -     handling: 'Preserve exact source text in the snapshot, SKU crosswalk and material filter; do not normalize it for display or identity matching until the owner confirms copy wording.',
+  -     source_value: 'Листвинница',
+  -     state: 'unresolved'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file:///D:/CodexHome/visualizations/2026/11/19/01a1f560-5f21-7580-9517-939722c5de76/listvennitsa-catalog-family-home-20261205/verification/catalog-family-home-r1/site-catalog-family-home.test.mjs:79:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { source_value: 'Листвинница', state: 'unresolved', handling: 'Preserve exact source text in the snapshot, SKU crosswalk and material filter; do not normalize it for display or identity matching until the owner confirms copy wording.' } ],
+    operator: 'deepStrictEqual'
+  }
