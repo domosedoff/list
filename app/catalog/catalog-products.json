@@ -1,0 +1,4545 @@
+{
+  "warehouseCode": "MULTI",
+  "sourceVersion": "listvennitsa_warehouse_stocktake_2026-12-03_r1",
+  "generatedOn": "2026-12-03",
+  "productCount": 267,
+  "contains": [
+    "SKU",
+    "название",
+    "категория",
+    "порода",
+    "сечение",
+    "длина",
+    "сорт",
+    "единица учёта"
+  ],
+  "excludes": [
+    "цены",
+    "себестоимость",
+    "количества остатков",
+    "статус наличия",
+    "резервы",
+    "партии",
+    "внутренние ID базы",
+    "строки-источника"
+  ],
+  "products": [
+    {
+      "sku": "41KM-0004",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Fix · 3.2х60 1000шт",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [
+        "3.2х60 1000шт"
+      ]
+    },
+    {
+      "sku": "41KM-0005",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Rus · 3.2х60 200шт",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [
+        "3.2х60 200шт"
+      ]
+    },
+    {
+      "sku": "41KM-0006",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Fix · 3.2х45 1000шт",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [
+        "3.2х45 1000шт"
+      ]
+    },
+    {
+      "sku": "41KM-0007",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Rus · 3.2х45 500шт",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [
+        "3.2х45 500шт"
+      ]
+    },
+    {
+      "sku": "41KM-0008",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Змейк · 4х20  2кг уп",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [
+        "4х20  2кг уп"
+      ]
+    },
+    {
+      "sku": "41KM-0009",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Саморез Вагон · 2.5х 20 5000шт уп",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [
+        "2.5х 20 5000шт уп"
+      ]
+    },
+    {
+      "sku": "41KM-0010",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Крепеж · Змейка",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [
+        "Змейка"
+      ]
+    },
+    {
+      "sku": "41KM-0011",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Крепеж · Змейка усил.",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [
+        "Змейка усил."
+      ]
+    },
+    {
+      "sku": "41KM-0012",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Крепеж · Змейка мини",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "шт",
+      "specs": [
+        "Змейка мини"
+      ]
+    },
+    {
+      "sku": "41KM-0013",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Крепеж · Кляймер (150шт)",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "уп",
+      "specs": [
+        "Кляймер (150шт)"
+      ]
+    },
+    {
+      "sku": "41KM-0014",
+      "kind": "hardware",
+      "category": "Крепёж",
+      "title": "Крепеж · Кляймер (50шт)",
+      "species": null,
+      "dimensions": null,
+      "lengthM": null,
+      "lengthLabel": null,
+      "grade": null,
+      "unit": "уп",
+      "specs": [
+        "Кляймер (50шт)"
+      ]
+    },
+    {
+      "sku": "INV-1A49D27A9546CD5F",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Хвоя(ель,сосна) · Брусок",
+      "species": "Хвоя(ель,сосна)",
+      "dimensions": "50 × 50 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "50 × 50 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-05FB6BC817222D0C",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Хвоя(ель,сосна) · Брусок",
+      "species": "Хвоя(ель,сосна)",
+      "dimensions": "40 × 50 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "40 × 50 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-1FA9F187F32107B6",
+      "kind": "timber",
+      "category": "Рейка",
+      "title": "Хвоя(ель,сосна) · Рейка",
+      "species": "Хвоя(ель,сосна)",
+      "dimensions": "20 × 40 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 40 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-C0559907E4B27246",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Листвинница · Брусок",
+      "species": "Листвинница",
+      "dimensions": "45 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "45 × 90 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-11C03884945F0483",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Листвинница · Брусок",
+      "species": "Листвинница",
+      "dimensions": "45 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "45 × 90 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-92FEBEE7A5405EED",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Листвинница · Брусок",
+      "species": "Листвинница",
+      "dimensions": "45 × 90 мм",
+      "lengthM": 1,
+      "lengthLabel": "Длина 1 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "45 × 90 мм",
+        "Длина 1 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-CBF1AC77009866CF",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Листвинница · Брусок",
+      "species": "Листвинница",
+      "dimensions": "45 × 68 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "45 × 68 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-84BF625DE4FC61EA",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Листвинница · Брусок",
+      "species": "Листвинница",
+      "dimensions": "45 × 68 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "45 × 68 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-33F9073E97DD0FE2",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Листвинница · Брусок",
+      "species": "Листвинница",
+      "dimensions": "45 × 45 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "45 × 45 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-F4635708FA297893",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Листвинница · Брусок",
+      "species": "Листвинница",
+      "dimensions": "45 × 45 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "45 × 45 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0025",
+      "kind": "timber",
+      "category": "Рейка декоративная",
+      "title": "Листвинница · Рейка декоративная",
+      "species": "Листвинница",
+      "dimensions": "20 × 40 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 40 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0026",
+      "kind": "timber",
+      "category": "Рейка декоративная",
+      "title": "Листвинница · Рейка декоративная",
+      "species": "Листвинница",
+      "dimensions": "20 × 40 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 40 мм",
+        "Длина 3,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0027",
+      "kind": "timber",
+      "category": "Рейка декоративная",
+      "title": "Листвинница · Рейка декоративная",
+      "species": "Листвинница",
+      "dimensions": "20 × 45 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 45 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0028",
+      "kind": "timber",
+      "category": "Рейка декоративная",
+      "title": "Листвинница · Рейка декоративная",
+      "species": "Листвинница",
+      "dimensions": "20 × 45 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 45 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0029",
+      "kind": "timber",
+      "category": "Рейка декоративная",
+      "title": "Листвинница · Рейка декоративная",
+      "species": "Листвинница",
+      "dimensions": "20 × 45 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 45 мм",
+        "Длина 2 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-B48B75382BB00757",
+      "kind": "timber",
+      "category": "Рейка строительная",
+      "title": "Листвинница · Рейка строительная",
+      "species": "Листвинница",
+      "dimensions": "20 × 40 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "В",
+      "unit": null,
+      "specs": [
+        "20 × 40 мм",
+        "Длина 4 м",
+        "Сорт В"
+      ]
+    },
+    {
+      "sku": "INV-02CF2EBB46385C47",
+      "kind": "timber",
+      "category": "Брусок",
+      "title": "Хвоя(ель,сосна) · Брусок",
+      "species": "Хвоя(ель,сосна)",
+      "dimensions": "30 × 40 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "30 × 40 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0032",
+      "kind": "timber",
+      "category": "Паркет",
+      "title": "Листвинница · Паркет",
+      "species": "Листвинница",
+      "dimensions": "19 × 134 мм",
+      "lengthM": 0.938,
+      "lengthLabel": "Длина 0,938 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "19 × 134 мм",
+        "Длина 0,938 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0033",
+      "kind": "timber",
+      "category": "Паркет",
+      "title": "Листвинница · Паркет",
+      "species": "Листвинница",
+      "dimensions": "19 × 134 мм",
+      "lengthM": 0.938,
+      "lengthLabel": "Длина 0,938 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "19 × 134 мм",
+        "Длина 0,938 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-1BF63228F1E8F7A4",
+      "kind": "timber",
+      "category": "Паркет",
+      "title": "Листвинница · Паркет",
+      "species": "Листвинница",
+      "dimensions": "19 × 134 мм",
+      "lengthM": 0.938,
+      "lengthLabel": "Длина 0,938 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "19 × 134 мм",
+        "Длина 0,938 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0035",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "45 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "45 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0036",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "45 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "45 × 140 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-7C5BB454B9B36F16",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "45 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "45 × 140 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-93879AD5B5955537",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "45 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "45 × 140 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-0CE76E79D34ECE7B",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "40 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "40 × 140 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0040",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "34 × 145 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "34 × 145 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-B8F847977C036E31",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "34 × 145 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "34 × 145 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-D9AEE91376B3DB65",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "34 × 145 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Эконом",
+      "unit": null,
+      "specs": [
+        "34 × 145 мм",
+        "Длина 3 м",
+        "Сорт Эконом"
+      ]
+    },
+    {
+      "sku": "INV-F037DFA7091B2524",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "34 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "34 × 120 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-5AB2F267F2AD1048",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "34 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "34 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-26B17B91A5882AFE",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "34 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "34 × 90 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-B8EF1726D33C5CEB",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-90A0982A9E462198",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-6C28967606548B6E",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.8,
+      "lengthLabel": "Длина 2,8 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,8 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-F8C4B6DEBBF8B22B",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-5B684AF0355007BF",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0051",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0052",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0053",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.8,
+      "lengthLabel": "Длина 2,8 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,8 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0054",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0055",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0056",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0057",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0058",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-1726F347677FBDB2",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-2EF775A6FE287D00",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-3E51D286F125567B",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0062",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0063",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0064",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0065",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0066",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-706D33DF47F1D82F",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-AFC52ABAE07F1846",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "28 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0070",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0071",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0072",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0073",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0074",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0075",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 90 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-6C95A232DE6D79A4",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "24 × 142 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "Эконом",
+      "unit": null,
+      "specs": [
+        "24 × 142 мм",
+        "Длина 3,5 м",
+        "Сорт Эконом"
+      ]
+    },
+    {
+      "sku": "41KM-0077",
+      "kind": "timber",
+      "category": "Пол",
+      "title": "Листвинница · Пол",
+      "species": "Листвинница",
+      "dimensions": "27 × 134 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "27 × 134 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-54D52D81E0A522E3",
+      "kind": "timber",
+      "category": "Пол",
+      "title": "Листвинница · Пол",
+      "species": "Листвинница",
+      "dimensions": "27 × 134 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "27 × 134 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0079",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0080",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0081",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0082",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0083",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-02402763D27794B8",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-0B434C02476BCA18",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 1,
+      "lengthLabel": "Длина 1 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 1 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-0F6737630732740F",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-CB4AFD2E7641C9F5",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-F29C9BC714B74662",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "INV-4D6B2227F33FAFB8",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "INV-823DBCBB3C8A6EC7",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-3C6EA1EAFC271F18",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Эконом",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 4 м",
+        "Сорт Эконом"
+      ]
+    },
+    {
+      "sku": "41KM-0092",
+      "kind": "timber",
+      "category": "Доска (прямая)",
+      "title": "Листвинница · Доска (прямая)",
+      "species": "Листвинница",
+      "dimensions": "20 × 200 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 200 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-C7D346A23235AE73",
+      "kind": "timber",
+      "category": "Доска (прямая)",
+      "title": "Листвинница · Доска (прямая)",
+      "species": "Листвинница",
+      "dimensions": "20 × 170 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 170 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-2067959D9671A60B",
+      "kind": "timber",
+      "category": "Доска (прямая)",
+      "title": "Листвинница · Доска (прямая)",
+      "species": "Листвинница",
+      "dimensions": "20 × 170 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Эконом",
+      "unit": null,
+      "specs": [
+        "20 × 170 мм",
+        "Длина 3 м",
+        "Сорт Эконом"
+      ]
+    },
+    {
+      "sku": "41KM-0095",
+      "kind": "timber",
+      "category": "Доска (прямая)",
+      "title": "Листвинница · Доска (прямая)",
+      "species": "Листвинница",
+      "dimensions": "20 × 170 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Д",
+      "unit": null,
+      "specs": [
+        "20 × 170 мм",
+        "Длина 4 м",
+        "Сорт Д"
+      ]
+    },
+    {
+      "sku": "41KM-0098",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0099",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0100",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0101",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0102",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0103",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0104",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0105",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0106",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0107",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0108",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-0EB84977B171DE6F",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-7DD7DA0C7DFE59C1",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-45C55F4271F94A17",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-E28B7E4CF5B02F8F",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-6664F93113084582",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 1.5,
+      "lengthLabel": "Длина 1,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 1,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-1ECC220B3BF822A2",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Эконом",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт Эконом"
+      ]
+    },
+    {
+      "sku": "INV-C4172CC930544E88",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 1,
+      "lengthLabel": "Длина 1 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 1 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0116",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0117",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0118",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0119",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0120",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0121",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0122",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0123",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0124",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-D55B73A0C734B7BF",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-8FBC198603B41A48",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-16590FD7874AC2D6",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-FB3988180A8D4340",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 1.5,
+      "lengthLabel": "Длина 1,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 1,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-B48BFA5F492230B6",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 1,
+      "lengthLabel": "Длина 1 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 1 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0130",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 115 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 115 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0131",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0132",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0133",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0134",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0135",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0136",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0137",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0138",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-A1174D73C9CCE1F8",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-7C0B8499E1497157",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 2 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-8F65495BE6F943B8",
+      "kind": "timber",
+      "category": "Планкен (прямой)",
+      "title": "Листвинница · Планкен (прямой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 1,
+      "lengthLabel": "Длина 1 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 1 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-4B96E984DF5EAA74",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-496A498A3B4F700B",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.8,
+      "lengthLabel": "Длина 3,8 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,8 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-42E285B282FAAD67",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-0BBD71748AD85821",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-EB6A7865BF3CF0F8",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.8,
+      "lengthLabel": "Длина 2,8 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,8 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-75FD0C23BB60A3B8",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-38EE00099F8D95B9",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0151",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0152",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.8,
+      "lengthLabel": "Длина 3,8 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,8 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0153",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0154",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.8,
+      "lengthLabel": "Длина 2,8 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,8 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0155",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0156",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0157",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0158",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,5 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0159",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0160",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.8,
+      "lengthLabel": "Длина 2,8 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,8 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0161",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0162",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-8EC6B2D14005EA80",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-CC65B0103928BC7C",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-C7181E766E3CCB43",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-5132A85FBB903790",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 1,
+      "lengthLabel": "Длина 1 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 1 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0167",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0168",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0169",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0170",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0171",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0172",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0173",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0174",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0175",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0176",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0177",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0178",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-2701F2809820E87D",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-8653B3CF919B55E6",
+      "kind": "timber",
+      "category": "Планкен (косой)",
+      "title": "Листвинница · Планкен (косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 2 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-E573E3D114888185",
+      "kind": "timber",
+      "category": "Термопланкен(косой)",
+      "title": "Листвинница · Термопланкен(косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-1D0406C6205F28B7",
+      "kind": "timber",
+      "category": "Термопланкен(косой)",
+      "title": "Листвинница · Термопланкен(косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0183",
+      "kind": "timber",
+      "category": "Термопланкен(косой)",
+      "title": "Листвинница · Термопланкен(косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0184",
+      "kind": "timber",
+      "category": "Термопланкен(косой)",
+      "title": "Листвинница · Термопланкен(косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-BBF3430AB03DBC61",
+      "kind": "timber",
+      "category": "Термопланкен(косой)",
+      "title": "Листвинница · Термопланкен(косой)",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-2BA70759F7A695DC",
+      "kind": "timber",
+      "category": "Имитация",
+      "title": "Листвинница · Имитация",
+      "species": "Листвинница",
+      "dimensions": "20 × 138 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 138 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0188",
+      "kind": "timber",
+      "category": "Вагонка(штиль)",
+      "title": "Листвинница · Вагонка(штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0189",
+      "kind": "timber",
+      "category": "Вагонка(штиль)",
+      "title": "Листвинница · Вагонка(штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0190",
+      "kind": "timber",
+      "category": "Вагонка(штиль)",
+      "title": "Листвинница · Вагонка(штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0191",
+      "kind": "timber",
+      "category": "Вагонка(штиль)",
+      "title": "Листвинница · Вагонка(штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0192",
+      "kind": "timber",
+      "category": "Вагонка(штиль)",
+      "title": "Листвинница · Вагонка(штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0193",
+      "kind": "timber",
+      "category": "Вагонка(штиль)",
+      "title": "Листвинница · Вагонка(штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0194",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0195",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0196",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0197",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0198",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-6BFC80781203E0C3",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-41593F9DEBEF2DD0",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-BCB41DF665E50D85",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0202",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 4 м",
+        "Сорт Э"
+      ]
+    },
+    {
+      "sku": "41KM-0203",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 3 м",
+        "Сорт Э"
+      ]
+    },
+    {
+      "sku": "41KM-0204",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Э",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 2,5 м",
+        "Сорт Э"
+      ]
+    },
+    {
+      "sku": "41KM-0205",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0206",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0207",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0208",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0209",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-F7AB1B4666357678",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-633870465620A90E",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-7DCF9DFAC9B02DFC",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-CE94B8D00E9FF92A",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0214",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0215",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0216",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0217",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0218",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-3FCEC472DFEF474D",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Листвинница · Вагонка (штиль)",
+      "species": "Листвинница",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0220",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Кедр · Вагонка (штиль)",
+      "species": "Кедр",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0221",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Кедр · Вагонка (штиль)",
+      "species": "Кедр",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0222",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Кедр · Вагонка (штиль)",
+      "species": "Кедр",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0223",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Кедр · Вагонка (штиль)",
+      "species": "Кедр",
+      "dimensions": "14 × 80 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 80 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-A021BF0E087FC7DB",
+      "kind": "timber",
+      "category": "Имитация",
+      "title": "Ангарская сосна · Имитация",
+      "species": "Ангарская сосна",
+      "dimensions": "18 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "18 × 140 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-0A0DC54AB933D284",
+      "kind": "timber",
+      "category": "Имитация",
+      "title": "Ангарская сосна · Имитация",
+      "species": "Ангарская сосна",
+      "dimensions": "18 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "18 × 140 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0226",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0227",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0228",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0229",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0230",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0231",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0232",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0233",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0234",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0235",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "41KM-0236",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-272824773ECAFBDC",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-504050788459FABD",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-5AF9B805B8FFC6CF",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "41KM-0240",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0241",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 3 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "41KM-0242",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0243",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 2,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0244",
+      "kind": "timber",
+      "category": "Вагонка (штиль)",
+      "title": "Ангарская сосна · Вагонка (штиль)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 110 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 110 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0245",
+      "kind": "timber",
+      "category": "Крашеная 245(3001)",
+      "title": "Ангарская сосна · Крашеная 245(3001)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0246",
+      "kind": "timber",
+      "category": "Крашеная 245(3001)",
+      "title": "Ангарская сосна · Крашеная 245(3001)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "41KM-0247",
+      "kind": "timber",
+      "category": "Крашеная 245(3001)",
+      "title": "Ангарская сосна · Крашеная 245(3001)",
+      "species": "Ангарская сосна",
+      "dimensions": "14 × 138 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "14 × 138 мм",
+        "Длина 2 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "INV-BA8D2BF812463FE0",
+      "kind": "timber",
+      "category": "Вагонка(штиль)",
+      "title": "Кедр · Вагонка(штиль)",
+      "species": "Кедр",
+      "dimensions": "14 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "14 × 90 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-DBEA4B1B19670466",
+      "kind": "timber",
+      "category": "Термо косой",
+      "title": "Листвинница · Термо косой",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-E1A601D47A95ED82",
+      "kind": "timber",
+      "category": "Термо косой",
+      "title": "Листвинница · Термо косой",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-10709D9BCD2A8ACF",
+      "kind": "timber",
+      "category": "Термо косой",
+      "title": "Листвинница · Термо косой",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-27128856818EE8FE",
+      "kind": "timber",
+      "category": "Термо косой",
+      "title": "Листвинница · Термо косой",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-2C78A8511AD30947",
+      "kind": "timber",
+      "category": "Термо косой",
+      "title": "Листвинница · Термо косой",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3,5 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-E65CE17C8D7EDAF3",
+      "kind": "timber",
+      "category": "Термо косой",
+      "title": "Листвинница · Термо косой",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-D292D412C541F173",
+      "kind": "timber",
+      "category": "Термо косой",
+      "title": "Листвинница · Термо косой",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-0AD4C9957383F22F",
+      "kind": "timber",
+      "category": "Термо косой",
+      "title": "Листвинница · Термо косой",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-BFF30EF1A1DB6CBC",
+      "kind": "timber",
+      "category": "Термо косой",
+      "title": "Листвинница · Термо косой",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-53B73FF84D1DC75C",
+      "kind": "timber",
+      "category": "Термо косой",
+      "title": "Листвинница · Термо косой",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2.5,
+      "lengthLabel": "Длина 2,5 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2,5 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-E117DD23B697F30A",
+      "kind": "timber",
+      "category": "Термо косой",
+      "title": "Листвинница · Термо косой",
+      "species": "Листвинница",
+      "dimensions": "20 × 140 мм",
+      "lengthM": 2,
+      "lengthLabel": "Длина 2 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 140 мм",
+        "Длина 2 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-C698BB7565EB437A",
+      "kind": "timber",
+      "category": "Планкен",
+      "title": "Листвинница · Планкен",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "INV-B72A8182D60CD3A5",
+      "kind": "timber",
+      "category": "Планкен",
+      "title": "Листвинница · Планкен",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-6401B2EC5FE370B5",
+      "kind": "timber",
+      "category": "Планкен",
+      "title": "Листвинница · Планкен",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Экстра",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 4 м",
+        "Сорт Экстра"
+      ]
+    },
+    {
+      "sku": "INV-26CD6391F94EC09B",
+      "kind": "timber",
+      "category": "Планкен",
+      "title": "Листвинница · Планкен",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 4 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "INV-1E5FEB99EC0C4E63",
+      "kind": "timber",
+      "category": "Планкен",
+      "title": "Листвинница · Планкен",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 3 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "INV-BE0BC4821D10E817",
+      "kind": "timber",
+      "category": "Планкен",
+      "title": "Листвинница · Планкен",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-F14FBEEBC576C63F",
+      "kind": "timber",
+      "category": "Планкен",
+      "title": "Листвинница · Планкен",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-9E48E007F3657CEB",
+      "kind": "timber",
+      "category": "Планкен",
+      "title": "Листвинница · Планкен",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-E7A3B47B315A58A6",
+      "kind": "timber",
+      "category": "Планкен",
+      "title": "Листвинница · Планкен",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 1,
+      "lengthLabel": "Длина 1 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 1 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-F737BDF51923AE95",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 3,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "INV-96F5D9C6C11A7BB9",
+      "kind": "timber",
+      "category": "Палубная доска",
+      "title": "Листвинница · Палубная доска",
+      "species": "Листвинница",
+      "dimensions": "28 × 140 мм",
+      "lengthM": 2.8,
+      "lengthLabel": "Длина 2,8 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "28 × 140 мм",
+        "Длина 2,8 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-8790A831686A03E7",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 3.5,
+      "lengthLabel": "Длина 3,5 м",
+      "grade": "Прима",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 3,5 м",
+        "Сорт Прима"
+      ]
+    },
+    {
+      "sku": "INV-8465A131955E2E75",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 3 м",
+        "Сорт А"
+      ]
+    },
+    {
+      "sku": "INV-0E873B73681DB4CD",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 3.8,
+      "lengthLabel": "Длина 3,8 м",
+      "grade": "Эконом",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 3,8 м",
+        "Сорт Эконом"
+      ]
+    },
+    {
+      "sku": "INV-8243DDFC19B54AD6",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "20 × 120 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 120 мм",
+        "Длина 4 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-DE393613A3DAF777",
+      "kind": "timber",
+      "category": "Планкен",
+      "title": "Листвинница · Планкен",
+      "species": "Листвинница",
+      "dimensions": "20 × 90 мм",
+      "lengthM": 3,
+      "lengthLabel": "Длина 3 м",
+      "grade": "АВ",
+      "unit": null,
+      "specs": [
+        "20 × 90 мм",
+        "Длина 3 м",
+        "Сорт АВ"
+      ]
+    },
+    {
+      "sku": "INV-A49575A8447E31A4",
+      "kind": "timber",
+      "category": "Террасная доска",
+      "title": "Листвинница · Террасная доска",
+      "species": "Листвинница",
+      "dimensions": "27 × 142 мм",
+      "lengthM": 4,
+      "lengthLabel": "Длина 4 м",
+      "grade": "А",
+      "unit": null,
+      "specs": [
+        "27 × 142 мм",
+        "Длина 4 м",
+        "Сорт А"
+      ]
+    }
+  ]
+}
