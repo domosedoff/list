@@ -34,8 +34,15 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
-      - name: Run existing synthetic regression suite
-        run: node verification/r6-catalog-ux/run-tests.mjs
+      - name: Run source-bound synthetic regression suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f release-evidence/catalog-family-home-r1/RELEASE_MANIFEST.json ]]; then
+            node verification/catalog-family-home-r1/run-tests.mjs
+          else
+            node verification/r6-catalog-ux/run-tests.mjs
+          fi
 
       - name: Build Docker image from exact release payload
         id: image
@@ -46,17 +53,28 @@ jobs:
           SITE_DOCKER_CONTEXT="$context" node --input-type=module <<'NODE'
           import assert from "node:assert/strict";
           import { createHash } from "node:crypto";
-          import { copyFileSync, lstatSync, mkdirSync, readFileSync, realpathSync, rmSync } from "node:fs";
+          import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, rmSync } from "node:fs";
           import path from "node:path";
           const root = realpathSync(process.cwd());
-          const manifestPath = path.join(root, "release-evidence/r6-catalog-ux-r1/RELEASE_MANIFEST.json");
-          const expectedManifestSha = "36599c0f8e65cdb07de3145eec711b6295fafff2b05e7b35261781316cad2568";
+          const candidateManifestRelative = "release-evidence/catalog-family-home-r1/RELEASE_MANIFEST.json";
+          const candidateManifest = process.env.GITHUB_EVENT_NAME === "pull_request" && existsSync(path.join(root, candidateManifestRelative));
+          const manifestPath = path.join(root, candidateManifest ? candidateManifestRelative : "release-evidence/r6-catalog-ux-r1/RELEASE_MANIFEST.json");
+          const expectedManifestSha = candidateManifest
+            ? "cf58326fe588533eabe1f7db10839cd482676b76af959521831a13623ba4877c"
+            : "36599c0f8e65cdb07de3145eec711b6295fafff2b05e7b35261781316cad2568";
           const bytes = readFileSync(manifestPath);
           const manifestSha = createHash("sha256").update(bytes).digest("hex");
           assert.equal(manifestSha, expectedManifestSha, "release manifest hash changed");
           const manifest = JSON.parse(bytes.toString("utf8"));
+          if (candidateManifest) {
+            assert.equal(manifest.candidate, "listvennitsa-catalog-family-home-r1");
+            assert.equal(manifest.deployment_allowed, false);
+            assert.equal(manifest.base.commit, "6ad880f752e4bcf9b5b95f7941685886af32c35a");
+          }
           assert.equal(manifest.source_payload.file_count, 76);
-          assert.equal(manifest.source_payload.tree_sha256, "09fb18e517bddacb0775cdba51cdcd7d33ddbcc18d3495cdc2b5d93bfeb2acd5");
+          assert.equal(manifest.source_payload.aggregate_sha256 ?? manifest.source_payload.tree_sha256, candidateManifest
+            ? "4c12f5561bfa57390fdd003ac8b6a836d49a6ae8503968c7a0dfbdf43181817c"
+            : "09fb18e517bddacb0775cdba51cdcd7d33ddbcc18d3495cdc2b5d93bfeb2acd5");
           const context = path.resolve(process.env.SITE_DOCKER_CONTEXT);
           const runnerTemp = realpathSync(process.env.RUNNER_TEMP);
           assert.ok(context.startsWith(runnerTemp + path.sep), "Docker context must stay under runner temp");
@@ -72,7 +90,7 @@ jobs:
             assert.equal(stat.isFile(), true, `not a regular file: ${entry.path}`);
             assert.equal(stat.isSymbolicLink(), false, `symlink in manifest payload: ${entry.path}`);
             assert.ok(realpathSync(source).startsWith(root + path.sep), `source escaped checkout: ${entry.path}`);
-            assert.equal(stat.size, entry.size, `size mismatch: ${entry.path}`);
+            assert.equal(stat.size, entry.size_bytes ?? entry.size, `size mismatch: ${entry.path}`);
             assert.equal(createHash("sha256").update(readFileSync(source)).digest("hex"), entry.sha256, `hash mismatch: ${entry.path}`);
             const target = path.join(context, entry.path);
             mkdirSync(path.dirname(target), { recursive: true });
@@ -80,11 +98,18 @@ jobs:
           }
           console.log(`manifest ${manifestSha}; source payload ${files.length} files verified`);
           NODE
-          image="listvennitsa-site:20261204-r6-catalog-ux-r1"
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" && -f release-evidence/catalog-family-home-r1/RELEASE_MANIFEST.json ]]; then
+            image="listvennitsa-site:pr-${GITHUB_RUN_ID}"
+            manifest_sha="$(sha256sum release-evidence/catalog-family-home-r1/RELEASE_MANIFEST.json | cut -d' ' -f1)"
+          else
+            image="listvennitsa-site:20261204-r6-catalog-ux-r1"
+            manifest_sha="$(sha256sum release-evidence/r6-catalog-ux-r1/RELEASE_MANIFEST.json | cut -d' ' -f1)"
+          fi
           docker build --pull --file "$context/deploy/Dockerfile" --tag "$image" "$context"
           image_id="$(docker image inspect --format '{{.Id}}' "$image")"
           echo "image=$image" >> "$GITHUB_OUTPUT"
           echo "image_id=$image_id" >> "$GITHUB_OUTPUT"
+          echo "manifest_sha=$manifest_sha" >> "$GITHUB_OUTPUT"
           echo "context=$context" >> "$GITHUB_OUTPUT"
           echo "Docker image ID: $image_id"
 
@@ -107,6 +132,7 @@ jobs:
             sleep 1
           done
           [[ "$ready" == "1" ]]
+          docker exec "$container" node --input-type=module -e 'import { existsSync } from "node:fs"; const fixtureFiles = ["/app/lib/site-public-preview-fixture.ts", "/app/lib/site-public-preview-variants.json"]; if (fixtureFiles.some(existsSync)) process.exit(1); console.log("synthetic fixture source files absent from runtime image")'
           docker exec "$container" node --input-type=module -e 'const response = await fetch("http://127.0.0.1:3000/api/site/catalog"); const body = await response.json(); if (response.status !== 503 || JSON.stringify(body) !== JSON.stringify({error:"catalog_unavailable"})) process.exit(1); console.log("/catalog=200; feed-disabled API=503; network=none")'
 
       - name: Write QA receipt
@@ -117,9 +143,10 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           IMAGE_ID: ${{ steps.image.outputs.image_id }}
+          MANIFEST_SHA: ${{ steps.image.outputs.manifest_sha }}
         run: |
           set -euo pipefail
-          manifest_sha="$(sha256sum release-evidence/r6-catalog-ux-r1/RELEASE_MANIFEST.json | cut -d' ' -f1)"
+          manifest_sha="$MANIFEST_SHA"
           workflow_sha="$(sha256sum .github/workflows/site-pr-qa.yml | cut -d' ' -f1)"
           receipt="${RUNNER_TEMP}/site-pr-qa-receipt.json"
           PR_NUMBER="$PR_NUMBER" PR_HEAD_SHA="$PR_HEAD_SHA" IMAGE_ID="$IMAGE_ID" WORKFLOW_SHA="$workflow_sha" MANIFEST_SHA="$manifest_sha" node --input-type=module - "$receipt" <<'NODE'

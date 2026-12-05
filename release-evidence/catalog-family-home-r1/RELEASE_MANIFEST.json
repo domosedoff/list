@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "candidate": "listvennitsa-catalog-family-home-r1",
+  "status": "draft-pr-review-only",
+  "created_on": "2026-12-05",
+  "repository": "https://github.com/domosedoff/list",
+  "branch": "codex/listvennitsa-catalog-family-home-20261205",
+  "deployment_allowed": false,
+  "base": {
+    "branch": "main",
+    "commit": "6ad880f752e4bcf9b5b95f7941685886af32c35a",
+    "r6_release_manifest_sha256": "36599c0f8e65cdb07de3145eec711b6295fafff2b05e7b35261781316cad2568",
+    "r6_installed_site_manifest_sha256": "ea849ca74edfef808bc65c4b68e3ed699ef4c75331567398106862a3dd93eab2"
+  },
+  "source": {
+    "snapshot_manifest_sha256": "42c4a0a56c51f5bb7be5e84d8a44a30507dc56e70caf2c5f5bacac0869658362",
+    "safe_projection_sha256": "017e0da744a7c95c567c38725cf6b2ffea2e40ebfe48464a31157b0277a3329d",
+    "sku_count": 267,
+    "exact_source_category_count": 19,
+    "source_category_sku_dimension_length_unit_preserved": true,
+    "source_copy_decisions": [
+      {
+        "source_value": "Листвинница",
+        "state": "unresolved",
+        "raw_value_and_sku_identity_preserved": true
+      }
+    ]
+  },
+  "upstream_contracts": {
+    "platform_release_manifest_sha256": "cec27210872b9bfaf0d8f3b3dbb376145bf41c1b28be2f0f6e847550fcf7fc08",
+    "platform_api_contract_sha256": "d33442585f26a61d0be21e732fc08bf964cf1c9c4ac9b5bcbf77b67f9813a83e",
+    "platform_mapping_contract_sha256": "7c18eba6f9698df54522e58ea32a5604b3904ce3b6b8f14c165c5ec787e0fea7"
+  },
+  "source_payload": {
+    "file_count": 76,
+    "aggregate_sha256": "4c12f5561bfa57390fdd003ac8b6a836d49a6ae8503968c7a0dfbdf43181817c",
+    "files": [
+      {
+        "path": ".gitattributes",
+        "size_bytes": 8,
+        "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+      },
+      {
+        "path": ".gitignore",
+        "size_bytes": 80,
+        "sha256": "efd7d9d2729e979f0ea03aa2758bb187228fa3f35363d5db2fe57b91f1913f73"
+      },
+      {
+        "path": "app/api/site/catalog/route.ts",
+        "size_bytes": 2776,
+        "sha256": "0b29d0f295b1dd067c136706ba27b3541177d400a1b3843132302ed03ee927b9"
+      },
+      {
+        "path": "app/api/site/intake/receipt/route.ts",
+        "size_bytes": 335,
+        "sha256": "09cf97a1c7b74ba3c78a58a255fd5140889c6374091113143619b49c7c927fcf"
+      },
+      {
+        "path": "app/api/site/intake/route.ts",
+        "size_bytes": 336,
+        "sha256": "b941dc3f542988e57d7ab591102fa25e1ad9cc9f290310bb3ade5d3439d7b5b4"
+      },
+      {
+        "path": "app/api/site/stock-validation/route.ts",
+        "size_bytes": 232,
+        "sha256": "0b23c14bb580849c76e2d11e2c33053c1a9f1f2d0ab481fa09fee709d57075dc"
+      },
+      {
+        "path": "app/cart/cart-contents.tsx",
+        "size_bytes": 9674,
+        "sha256": "f00eea06206f250300974a62a355d0b9a115d9d4a52ef7eceb1d1a7b5648a64d"
+      },
+      {
+        "path": "app/cart/cart-quantity.ts",
+        "size_bytes": 1963,
+        "sha256": "cfacbe70cff11018f9779e18e0526f8a8ca9dd240faa1dc67d76e72fcbd448d7"
+      },
+      {
+        "path": "app/cart/page.tsx",
+        "size_bytes": 559,
+        "sha256": "d7fccd8a70520f71d7cd01947aec45efaff9520363228f780f0d947b5ccfbb85"
+      },
+      {
+        "path": "app/catalog/cart-storage.ts",
+        "size_bytes": 1766,
+        "sha256": "71e9c7b5cf42738649290bf8c26516cdaa3e5e65275145d3bf9d44258fc9f34b"
+      },
+      {
+        "path": "app/catalog/catalog-browser.tsx",
+        "size_bytes": 23339,
+        "sha256": "52d5db0dbf33c125c7e119c47a1877807813123ea99d9a8313892008acf91927"
+      },
+      {
+        "path": "app/catalog/catalog-products.json",
+        "size_bytes": 127592,
+        "sha256": "52d741121483352923d640f1989063e7a2d69f2e3ba0e736ab06801a4bc480dd"
+      },
+      {
+        "path": "app/catalog/catalog-taxonomy.ts",
+        "size_bytes": 7288,
+        "sha256": "8bebd25bab18f71ad654a8ed471e27edc66bc93f89e34da93631cdbfb6f723dc"
+      },
+      {
+        "path": "app/catalog/catalog.module.css",
+        "size_bytes": 14634,
+        "sha256": "3cb11435e71c5dcf5287ac16786a256309357c170c094c8a0f4ced72d2646506"
+      },
+      {
+        "path": "app/catalog/page.tsx",
+        "size_bytes": 855,
+        "sha256": "864f4777c313bbf368cbaca31fd499fba0f3d9d055043c112701ceea08d03505"
+      },
+      {
+        "path": "app/consent/page.tsx",
+        "size_bytes": 3774,
+        "sha256": "a2158e460b654b8a764b5062ee8cf3af7a5a1aea9c8570b4dcf7f5ff865d3e79"
+      },
+      {
+        "path": "app/contacts/page.tsx",
+        "size_bytes": 1601,
+        "sha256": "a3eb4eb141646c84b7a1cc42c6f9a5d1099089f9594c954eec219498ced3aa86"
+      },
+      {
+        "path": "app/delivery/page.tsx",
+        "size_bytes": 2281,
+        "sha256": "bd3295e07585d9a8c152ce00054f07203190e6b911278b901e4eb223b9b96dbd"
+      },
+      {
+        "path": "app/finishing/page.tsx",
+        "size_bytes": 3203,
+        "sha256": "048caee1a1f3f6536292c6d84cef7ada30550367f99444154a4cf6bb278ce963"
+      },
+      {
+        "path": "app/layout.tsx",
+        "size_bytes": 1741,
+        "sha256": "5b2699ec24d5fbf684392d3084c6abdf6ecb41992589bf152bca5ffc9cfbb797"
+      },
+      {
+        "path": "app/logo-options/page.tsx",
+        "size_bytes": 4050,
+        "sha256": "bcdacac08c86e320eb823495b285f1f511a61f033d3eb471f501bb4b6c2c593a"
+      },
+      {
+        "path": "app/page.tsx",
+        "size_bytes": 6710,
+        "sha256": "f7b4f07406b6b7901e62e41ff81914666272f5b5b91e5bb6ea283aef4fe1ef5a"
+      },
+      {
+        "path": "app/privacy/page.tsx",
+        "size_bytes": 7681,
+        "sha256": "2b4b0a458b3d2891c07248e01278ffc955726b3372a11afd7b7561812bdefd7b"
+      },
+      {
+        "path": "app/request/page.tsx",
+        "size_bytes": 1346,
+        "sha256": "022566d2c455a376597aede8ffee0c928a04cef566e627d9e0ae73b10527ab4f"
+      },
+      {
+        "path": "app/site-catalog.ts",
+        "size_bytes": 6571,
+        "sha256": "f4df73157078c6edfba3a9f6a92c8ad4a71b2d72914b1211ecf9b6de39674b0d"
+      },
+      {
+        "path": "app/site-interactions.tsx",
+        "size_bytes": 6911,
+        "sha256": "baec81cbeb1fb3b8f7f7a03ce8929f5545d9c07ce1f525977c092aa24d6bd5b9"
+      },
+      {
+        "path": "app/site-settings.ts",
+        "size_bytes": 57,
+        "sha256": "933263f2a72c437b41ea9a5b0decca36b1915a26a018b5268a230bac4f25a0c2"
+      },
+      {
+        "path": "deploy/Dockerfile",
+        "size_bytes": 653,
+        "sha256": "f7dfd5d619582778dbbefa15a1f8440e42809806936b5ef12f4a1a0065d3020a"
+      },
+      {
+        "path": "deploy/compose.yaml",
+        "size_bytes": 1249,
+        "sha256": "9770a971247050485a4cfa11867fa702b2b1824614378482aed292a4081543eb"
+      },
+      {
+        "path": "deploy/listvennitsa-site.service",
+        "size_bytes": 637,
+        "sha256": "9c27dcc5fb4159eef45b733cdf5edd6eddc2b6b2f3bab83264de9734045a8ae5"
+      },
+      {
+        "path": "deploy/verify_runtime_env.py",
+        "size_bytes": 4048,
+        "sha256": "5595247370fbbb56afeb3c450aa93ed49731a990691a971c967efccf0dd7228d"
+      },
+      {
+        "path": "lib/site-checkout.ts",
+        "size_bytes": 7361,
+        "sha256": "08f4215790c31a5f4b53fe8de1a2175edba84a957510495195cae3b752a87877"
+      },
+      {
+        "path": "lib/site-freshness.ts",
+        "size_bytes": 2062,
+        "sha256": "d65b73e97402f2951e08c900863b2b3b89fec6746d09dacefbb14d42c2d27a0d"
+      },
+      {
+        "path": "lib/site-public-api.ts",
+        "size_bytes": 18406,
+        "sha256": "a805b50336b7eafb6563b585ad04f19da1f67492f4b3f6f30eb8e4e42590fff4"
+      },
+      {
+        "path": "lib/site-public-preview-fixture.ts",
+        "size_bytes": 1613,
+        "sha256": "951648fb053afec1fcc77e60600f3e7a5734b807fcc5a3f2369988f01d80ff6c"
+      },
+      {
+        "path": "lib/site-public-preview-variants.json",
+        "size_bytes": 95669,
+        "sha256": "ed95eebfe1c587a4c23760f6faf61d1b16e9ceafbf2e44c7871339f4c7082575"
+      },
+      {
+        "path": "next-env.d.ts",
+        "size_bytes": 288,
+        "sha256": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b"
+      },
+      {
+        "path": "next.config.ts",
+        "size_bytes": 140,
+        "sha256": "be6ff0ee69e1d71782224ecb5c1d61a813718c5bc5770e0a26fe9345ce997d3d"
+      },
+      {
+        "path": "package-lock.json",
+        "size_bytes": 33365,
+        "sha256": "cfd82c5ec6a9428341f6365ae4b7e6ac508c5d5c88063030be345b7f2729b64e"
+      },
+      {
+        "path": "package.json",
+        "size_bytes": 425,
+        "sha256": "1fe6488e65c1dae809ea0c3039c1eb160e0738960b5e9903bbb012a6ac0f1639"
+      },
+      {
+        "path": "public/images/direction-facade.jpg",
+        "size_bytes": 383187,
+        "sha256": "0ffade4726f31e71abe79ebab95dd2cf0562de02cb0c567e480891fc16b723ce"
+      },
+      {
+        "path": "public/images/direction-finishing.jpg",
+        "size_bytes": 338446,
+        "sha256": "4a396c46711484a8498049ae8c4801e70367c23d597d8313e5d2017e9acd4208"
+      },
+      {
+        "path": "public/images/direction-lumber.jpg",
+        "size_bytes": 332269,
+        "sha256": "efe58291dc4fc45634cad74decd1d5db8fb39a797f196f735b553c67688fbaf9"
+      },
+      {
+        "path": "public/images/finishing-oil.png",
+        "size_bytes": 2699588,
+        "sha256": "858503639dfd9e5eff8d0a4391e7f47f7f389fc22065f26144c27c831c92527c"
+      },
+      {
+        "path": "public/images/hardware-category-20261124.png",
+        "size_bytes": 2629888,
+        "sha256": "38adca050dc08baabd4d0e25c9f3b70fef8ac4acc412b850b33592df6cb1bc24"
+      },
+      {
+        "path": "public/images/hero-warehouse.png",
+        "size_bytes": 2875267,
+        "sha256": "b17376490fb4c3ad76c5fbba9d91cc0851e3b5ccd2fadb2c4032b49c62f9ee2e"
+      },
+      {
+        "path": "public/images/larch-background-20261122.webp",
+        "size_bytes": 116810,
+        "sha256": "330871b8abba2e7eafefe095103d76323cec3fb03986858499ab36808b1d52ef"
+      },
+      {
+        "path": "public/images/larch-bar-illustration-20261124.png",
+        "size_bytes": 2804684,
+        "sha256": "3109bf2f9027e30c1a6ea17611d7cad59e37712287e2cdecd53cab1092e9c349"
+      },
+      {
+        "path": "public/images/larch-needles-dark.svg",
+        "size_bytes": 670,
+        "sha256": "5a89eae016fa55c186e22f7261caef3262555b49c3de60a6ed689834f1072556"
+      },
+      {
+        "path": "public/images/larch-needles-paper.svg",
+        "size_bytes": 680,
+        "sha256": "3cc21921bf1a0198ee2f1293d104cec21341f9e910fda06943bbb872cbdfd24c"
+      },
+      {
+        "path": "public/images/lengths-and-batches.png",
+        "size_bytes": 2766494,
+        "sha256": "0ba9b872008545bdd41555e3744bc01b7df280e3afb371d1293885fed035b075"
+      },
+      {
+        "path": "public/images/logo-on-dark.svg",
+        "size_bytes": 912,
+        "sha256": "bee8663dcb39eaa11ae5e39910c6bf6e799972ac05caf9c58caf72fe4d42f44f"
+      },
+      {
+        "path": "public/images/logo-on-light.svg",
+        "size_bytes": 912,
+        "sha256": "740e71777c7151997c8bbf1536eb23a06d9579d406d9735950c5571f016dfec4"
+      },
+      {
+        "path": "public/images/logo-option-06-leaf.svg",
+        "size_bytes": 889,
+        "sha256": "9f4b100bb144667ac050c59904e938652cb67c519d2971a150fba5e8dae14589"
+      },
+      {
+        "path": "public/images/logo-option-07-needles.svg",
+        "size_bytes": 945,
+        "sha256": "f839c6a3afafa547213af315a595f6763aec310e7d38d410cc74bb3bcf19cd54"
+      },
+      {
+        "path": "public/images/logo-option-08-tree.svg",
+        "size_bytes": 923,
+        "sha256": "aa7e4477a6b1688f02ebe7ba6d341485fe7a4e520395d6026954ef1871039552"
+      },
+      {
+        "path": "public/images/logo-option-09-grove.svg",
+        "size_bytes": 1011,
+        "sha256": "1f8a2f05320903b26097f6da092017393104f8560cc30abf8048ca7e88736ef4"
+      },
+      {
+        "path": "public/images/logo-option-10-tree-mark.svg",
+        "size_bytes": 853,
+        "sha256": "9beb827248248d17466ca4d18715205132ddd738b19ea4044ce665099917ed1b"
+      },
+      {
+        "path": "public/images/pine-bar-illustration-20261124.png",
+        "size_bytes": 2286448,
+        "sha256": "be00b78490ddb07bade2ff2f0a1aabd981f5d08209770082f9a8714028661cd6"
+      },
+      {
+        "path": "public/images/profile-conifer-rail-20261124.png",
+        "size_bytes": 2774803,
+        "sha256": "9f34457722b66a0a363d2d011b391ca61af4d45ed7bffc09faff29edeeb50572"
+      },
+      {
+        "path": "public/images/profile-decorative-larch-rail-20261124.png",
+        "size_bytes": 2012348,
+        "sha256": "10076b37d5617b425463545a212b56f180ea6df79047f3c93d9807cb56e96ba2"
+      },
+      {
+        "path": "public/images/profile-flooring-larch-20261124.png",
+        "size_bytes": 2770297,
+        "sha256": "2d223954074d105997549c5f429b61fec61e1666b605aa8ec1b3743013286123"
+      },
+      {
+        "path": "public/images/profile-imitation-angara-pine-20261124.png",
+        "size_bytes": 2539893,
+        "sha256": "06932dc95356e29fc4c2ed9bd121de6b3b32e2c434926a5cfaf3c9bd14fe4307"
+      },
+      {
+        "path": "public/images/profile-imitation-larch-20261124.png",
+        "size_bytes": 2830712,
+        "sha256": "0619d1e725e3338f335b80bf046cdd11dbfeba8054834486c89ef7ccbfb26e89"
+      },
+      {
+        "path": "public/images/profile-parquet-larch-20261124.png",
+        "size_bytes": 3083087,
+        "sha256": "7e9029cdb1d01d9db4b7985091c87ab3eb026055cecf6d56a90596a34617ac43"
+      },
+      {
+        "path": "public/images/profile-planken-straight-larch-20261124.png",
+        "size_bytes": 2989198,
+        "sha256": "f399a7d2409c5487214c104c28eb95d4d1b74dae3c72be52d6eb7f2af81f195f"
+      },
+      {
+        "path": "public/images/profile-structural-angara-pine-rail-20261124.png",
+        "size_bytes": 2559555,
+        "sha256": "967515435bf1651877998e821eff64acb9bd643d2a3f022649f03f37144446af"
+      },
+      {
+        "path": "public/images/profile-structural-larch-rail-20261124.png",
+        "size_bytes": 2865616,
+        "sha256": "ba9b82783f173231eea91d0c84a9235e0f7e83d21632d668b4a71bd502ea276b"
+      },
+      {
+        "path": "public/images/profile-thermo-planken-larch-20261124.png",
+        "size_bytes": 2831539,
+        "sha256": "d9e699df6ac10d72a51dae139561e67693394eedee6c75f659ddf3d8e30d1927"
+      },
+      {
+        "path": "public/images/profile-wagon-angara-pine-20261124.png",
+        "size_bytes": 2643166,
+        "sha256": "3a294f26883fc7fc0dab27f36eccb424e43f32c126c420e23e15cd2cdc16d8a6"
+      },
+      {
+        "path": "public/images/profile-wagon-cedar-20261124.png",
+        "size_bytes": 2484017,
+        "sha256": "fb2b86856f9e3daa949bc843bf092d0549a3bf038ef8a254a20fd17bfcf9f9ae"
+      },
+      {
+        "path": "public/images/profile-wagon-larch-20261124.png",
+        "size_bytes": 3018314,
+        "sha256": "cf5eaff72aeeddbb6a53db2890ccf02ca5a335b1b95918373ea76e50756daebe"
+      },
+      {
+        "path": "public/images/tonles-logo-slogan-dark.png",
+        "size_bytes": 86210,
+        "sha256": "d2ce0aa9d1706297620a82dd5e2c30d80595fa42335852a4bda41b1acd2119d8"
+      },
+      {
+        "path": "public/images/tonles-logo-slogan-header.svg",
+        "size_bytes": 13563,
+        "sha256": "7ab86e2b14e18f415b363cfb127ba631afd9c178b46f5aa9a82aca6c11150ec9"
+      },
+      {
+        "path": "styles.css",
+        "size_bytes": 53650,
+        "sha256": "1ca60363a307153e1f8801209d44c5dd8c252416113b5f05f7de174b9e039d4c"
+      },
+      {
+        "path": "tsconfig.json",
+        "size_bytes": 703,
+        "sha256": "f47446784970207dcce348b1cdf7df77379f835859ffc4e0bae33eb98f629282"
+      }
+    ]
+  },
+  "source_delta": [
+    {
+      "path": "app/catalog/catalog-browser.tsx",
+      "size_bytes": 23339,
+      "sha256": "52d5db0dbf33c125c7e119c47a1877807813123ea99d9a8313892008acf91927",
+      "baseline_sha256": "22b6d09017508437ce3fd15a0f89625180cfb8fe835270f1d6de9e7bdc208d19"
+    },
+    {
+      "path": "app/catalog/catalog-taxonomy.ts",
+      "size_bytes": 7288,
+      "sha256": "8bebd25bab18f71ad654a8ed471e27edc66bc93f89e34da93631cdbfb6f723dc",
+      "baseline_sha256": "a5ff228caf8292524569347e24ca698dda61ed9abce49c9b0195e4e7a01e916e"
+    },
+    {
+      "path": "app/catalog/catalog.module.css",
+      "size_bytes": 14634,
+      "sha256": "3cb11435e71c5dcf5287ac16786a256309357c170c094c8a0f4ced72d2646506",
+      "baseline_sha256": "13424dd3e1a0bf1f0a0dc0d0e4b5e84a11c7385f323821995d6f9161e201d5e4"
+    },
+    {
+      "path": "app/catalog/page.tsx",
+      "size_bytes": 855,
+      "sha256": "864f4777c313bbf368cbaca31fd499fba0f3d9d055043c112701ceea08d03505",
+      "baseline_sha256": "d637b44d77dcbf9136c8168b17587655ecd53f11c57e481b476fe60ea4559dc7"
+    },
+    {
+      "path": "app/page.tsx",
+      "size_bytes": 6710,
+      "sha256": "f7b4f07406b6b7901e62e41ff81914666272f5b5b91e5bb6ea283aef4fe1ef5a",
+      "baseline_sha256": "4bffbaedc07ff62430081f618c63800036934ad29adbc14e19554de3a447ebbe"
+    },
+    {
+      "path": "styles.css",
+      "size_bytes": 53650,
+      "sha256": "1ca60363a307153e1f8801209d44c5dd8c252416113b5f05f7de174b9e039d4c",
+      "baseline_sha256": "3e9b0590bdd71fc82c0f52f9f303f4b44613fcc4fb8f19e5ec82ecac45fc0f54"
+    }
+  ],
+  "verification": {
+    "synthetic_tests": {
+      "command": "node verification/catalog-family-home-r1/run-tests.mjs",
+      "node_version": "v22.16.0",
+      "tests": 38,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "72d6e06b4162a0679cca7c2d372683886a7221fc904a93ae0e9b08194b059f4c"
+    },
+    "next_build": {
+      "command": "node D:\\CodexHome\\visualizations\\2026\\11\\19\\01a1f560-5f21-7580-9517-939722c5de76\\listvennitsa-r6-qa-20261124\\node_modules\\next\\dist\\bin\\next build D:\\CodexHome\\visualizations\\2026\\11\\19\\01a1f560-5f21-7580-9517-939722c5de76\\listvennitsa-r6-qa-20261124\\.local-catalog-family-home-r1-build --webpack --debug",
+      "node_version": "v22.16.0",
+      "next_version": "16.4.6",
+      "typescript_version": "5.9.3",
+      "exit_code": 0,
+      "output_log_sha256": "1cb0b2888465a12a3061db7a319d6ab3fe67f764d867b3049822038893c43580"
+    },
+    "local_browser": {
+      "result_artifact": "release-evidence/catalog-family-home-r1/LOCAL_BROWSER_QA.json",
+      "screenshot_capture_pixels": {
+        "width": 1264,
+        "height": 720
+      },
+      "requested_1440x900_verified": false,
+      "requested_390x844_verified": false,
+      "screenshot_file_exported": false
+    }
+  },
+  "integration_scope": {
+    "only_fresh_exact_public_feed_rows_create_active_variants_and_prices": true,
+    "missing_variant_hidden_without_local_fallback": true,
+    "stale_or_error_feed_keeps_safe_navigation_shell_and_clears_variants_prices_and_purchase_actions": true,
+    "browser_stock_quantity_or_status": false,
+    "unsupported_photo_or_application_claims_added": false,
+    "live_catalog_or_production_tested": false,
+    "production_or_platform_writes": false
+  },
+  "open_gates": [
+    "Desktop visual capture at exactly 1440x900",
+    "Mobile visual capture at exactly 390x844",
+    "Docker image / Compose acceptance on the approved runner",
+    "Independent main-developer review before merge or deployment"
+  ],
+  "review_artifacts": [
+    {
+      "path": "release-evidence/catalog-family-home-r1/CATEGORY_CROSSWALK.json",
+      "size_bytes": 4687,
+      "sha256": "984e55b0b3d2056142b0df28a1e77a3e168341aaae5da92686ff3c9d3b8f5f51"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/LOCAL_BROWSER_QA.json",
+      "size_bytes": 1774,
+      "sha256": "39629a2f4dd512ab67b8cacf4cd750535c079b4f641c2927b1bb30b6cfee4fd9"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/LOCAL_BROWSER_QA.md",
+      "size_bytes": 2716,
+      "sha256": "18fee5898b9274bb4f7e7db18b02e6c693efb503b69a25350a99381121286c3a"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/LOCAL_NEXT_BUILD.json",
+      "size_bytes": 957,
+      "sha256": "35f91cc577d74ffd34ed3abaeac0477669211c57adcab41af181f24d9c7130bf"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/LOCAL_NEXT_BUILD.log",
+      "size_bytes": 1072,
+      "sha256": "1cb0b2888465a12a3061db7a319d6ab3fe67f764d867b3049822038893c43580"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/LOCAL_PREVIEW.stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/LOCAL_PREVIEW.stdout.log",
+      "size_bytes": 165,
+      "sha256": "b77016e1c5d68d20b0459700393b627c1adb5f63bfaafb66a67a739831370f8f"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/LOCAL_TESTS.json",
+      "size_bytes": 355,
+      "sha256": "cef8c3510b73535b0ad5574a98e819e1cc3d8b9a9f6ccb2adc2a0871753436cb"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/LOCAL_TESTS.log",
+      "size_bytes": 7813,
+      "sha256": "72d6e06b4162a0679cca7c2d372683886a7221fc904a93ae0e9b08194b059f4c"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/LOCAL_TESTS_COPY_DECISION_FAIL.json",
+      "size_bytes": 374,
+      "sha256": "f28c8bbbf93077b7ab6130e32cc52802790822f0ae611e883c6bcc7df0338da7"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/LOCAL_TESTS_COPY_DECISION_FAIL.log",
+      "size_bytes": 9458,
+      "sha256": "35ce9fd046f0223ff7de77383804dbc728a7899b33fed0dbc152a1a9cc8e069e"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/LOCAL_VALIDATION_ATTEMPTS.md",
+      "size_bytes": 1508,
+      "sha256": "e37008e428278d5ff44a70145b5d3d11703af09e543d5649e386af8b8dbbb835"
+    },
+    {
+      "path": "release-evidence/catalog-family-home-r1/SKU_VARIANT_CROSSWALK.json",
+      "size_bytes": 115790,
+      "sha256": "be1f8cebac969232a9902c2d7db7dad3d6b8d078466b0e5565372932075c0d1e"
+    },
+    {
+      "path": "release-evidence/r6-catalog-ux-r1/RELEASE_MANIFEST.json",
+      "size_bytes": 21735,
+      "sha256": "36599c0f8e65cdb07de3145eec711b6295fafff2b05e7b35261781316cad2568"
+    },
+    {
+      "path": "verification/catalog-family-home-r1/generate-release-manifest.mjs",
+      "size_bytes": 9252,
+      "sha256": "11f66222c4f4eb22e12ca2ee09cbf33414c398e737967e258640061dab901f80"
+    },
+    {
+      "path": "verification/catalog-family-home-r1/generate-sku-crosswalk.mjs",
+      "size_bytes": 2135,
+      "sha256": "2d80ab70e791f11db76286cfb055438ed531e076d3cb6b37cc4baf023c0834ba"
+    },
+    {
+      "path": "verification/catalog-family-home-r1/materialize-build-context.mjs",
+      "size_bytes": 2794,
+      "sha256": "d649eb612b5c86db62f36a65d622e2e5dc6ef3d892e6545d73d006e843420a43"
+    },
+    {
+      "path": "verification/catalog-family-home-r1/run-next-build.mjs",
+      "size_bytes": 2053,
+      "sha256": "327fada97fb4370b2ebcbcca1396da8f45267f49fb2f501dee56e9123de24d20"
+    },
+    {
+      "path": "verification/catalog-family-home-r1/run-tests.mjs",
+      "size_bytes": 2372,
+      "sha256": "609a9d5acaae8c80db46daa0e899b13359ba0aa65f3ecec727053c2e0d512097"
+    },
+    {
+      "path": "verification/catalog-family-home-r1/site-catalog-family-home.test.mjs",
+      "size_bytes": 11214,
+      "sha256": "7e862d26fa7b3ad0f11cd471611e425f70ddb2ade5a8600ba46942a492585b05"
+    },
+    {
+      "path": "verification/catalog-family-home-r1/verify-release-manifest.mjs",
+      "size_bytes": 3383,
+      "sha256": "f3a7f59a460d67d3f4c97f308f741f6b02e99544c31e788e641531916f1d9488"
+    }
+  ]
+}
