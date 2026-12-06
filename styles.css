@@ -743,15 +743,16 @@ h1 em, h2 em { color: var(--clay); font-weight: 400; }
 }
 
 /* r4 storefront: existing branding, short hero, then live catalog entry points. */
-.r4-hero { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(16px, 4vw, 54px); border-radius: 24px; overflow: hidden; background: var(--forest-deep); color: var(--white); }
-.r4-hero-copy { padding: clamp(24px, 5vw, 72px); }
-.r4-hero-copy h1 { color: inherit; margin-block: 0 .3em; font-size: clamp(2.4rem, 5vw, 5rem); overflow-wrap: anywhere; }
+.r4-hero { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(12px, 2vw, 28px); border-radius: 24px; overflow: hidden; background: var(--forest-deep); color: var(--white); }
+.r4-hero-copy { padding: clamp(18px, 3.2vw, 44px); }
+.r4-hero-copy h1 { color: inherit; margin-block: 0 .3em; font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.05; overflow-wrap: anywhere; }
 .r4-hero-copy .eyebrow, .r4-hero-copy > p { color: #dce6d7; }
-.r4-hero-copy .button { margin-top: 14px; }
+.r4-hero-copy .button { margin-top: 4px; }
 .r4-hero-image, .r4-task figure, .r4-family figure { position: relative; margin: 0; min-height: 210px; }
 .r4-hero-image img, .r4-task img, .r4-family img { object-fit: cover; }
 .r4-hero-image figcaption, .r4-task figcaption, .r4-family figcaption { position: absolute; inset: auto 8px 8px auto; color: #fff; background: #14291f; border-radius: 6px; padding: 3px 7px; font-size: .75rem; }
 .r4-picker, .r4-families, .r4-tasks { margin-block: clamp(28px, 6vw, 70px); }
+.r4-hero + .r4-families { margin-top: clamp(18px, 2.8vw, 34px); }
 .r4-picker { border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px, 4vw, 36px); }
 .r4-picker form { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 12px; }
 .r4-picker label, .r4-picker select { display: block; width: 100%; min-width: 0; }
@@ -772,7 +773,7 @@ h1 em, h2 em { color: var(--clay); font-weight: 400; }
 }
 @media (max-width: 650px) {
   .r4-hero, .r4-picker form, .r4-tasks ul { grid-template-columns: 1fr; }
-  .r4-hero-image { min-height: 180px; }
+  .r4-hero-image { min-height: clamp(115px, 30vw, 170px); }
   .r4-family { display: grid; grid-template-columns: 1fr; }
   .r4-family figure { width: 100%; min-height: 95px; }
 }

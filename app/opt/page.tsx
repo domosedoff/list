@@ -46,9 +46,8 @@ export default async function WholesalePage({ searchParams }: {
     {published?.freshness !== "fresh" ? <p role="status">Не удалось загрузить актуальные цены. Попробуйте обновить страницу.</p>
       : <>
         <form className={styles.filters} method="get">
-          <label>Поиск по материалу, сорту или артикулу<input type="search" name="q" defaultValue={query} maxLength={120} /></label>
+          <label>Поиск по материалу, сорту или артикулу<input type="search" name="q" defaultValue={query} maxLength={120} enterKeyHint="search" /></label>
           <label>Категория<CategorySelect key={family} family={family} families={families} /></label>
-          <button type="submit">Найти</button>
         </form>
         <p role="status">Позиций: {filtered.length} из {rows.length}</p>
         {filtered.length > 0 ? <div className={styles.tableWrap} role="region" aria-label="Оптовые цены" tabIndex={0}>

@@ -451,7 +451,7 @@ export default function CatalogBrowser({ filters = {}, familyImages = {}, phone 
                       </div>}
                       {subtypes.filter(({ label }) => !currentSubtype || label === currentSubtype).map(({ label, profiles: variants }) => (
                         <div key={label} className={styles.subtypeGroup}>
-                          {label && <h3>{label}</h3>}
+                          {label && !currentSubtype && <h3>{label}</h3>}
                           {!label && category === "Планкен" && <p>Для этих позиций профиль уточнит менеджер.</p>}
                           <div className={styles.profileGrid}>
                             {variants.map((profile) => <ProductProfileCard key={profile.key} profile={profile} onAdd={addToCart}
