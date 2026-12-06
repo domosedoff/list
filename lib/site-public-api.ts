@@ -165,7 +165,7 @@ export function getSitePublicationConfig(): SitePublicationConfig {
   return { baseUrl, publicId, origin: siteOrigin.origin };
 }
 
-function endpoint(config: ApiConfig, resource: "catalog" | "stock-validation"): URL {
+function endpoint(config: ApiConfig, resource: "catalog" | "wholesale" | "stock-validation"): URL {
   return new URL(`/api/public/site/${encodeURIComponent(config.publicId)}/${resource}`, config.baseUrl);
 }
 
@@ -283,6 +283,15 @@ export async function getPublicSiteCatalog(now?: number): Promise<PublicSiteCata
   const payload = await catalogInFlight;
   // The platform takes its timestamp when it handles our request, not when we start it.
   return parsePublicRetailCatalog(payload, config.maxFeedAgeSeconds!, now ?? Date.now());
+}
+
+export async function getPublicWholesaleCatalog(): Promise<PublicSiteCatalog> {
+  const config = apiConfig("catalog");
+  const payload = await platformJson(endpoint(config, "wholesale"), {
+    method: "GET",
+    headers: { accept: "application/json", origin: config.origin },
+  }, MAX_CATALOG_RESPONSE_BYTES);
+  return parsePublicRetailCatalog(payload, config.maxFeedAgeSeconds!, Date.now());
 }
 
 function requestJson(body: unknown, status: number, headers: HeadersInit = {}): Response {
