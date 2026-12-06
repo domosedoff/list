@@ -783,3 +783,11 @@ h1 em, h2 em { color: var(--clay); font-weight: 400; }
   .r4-families ul { grid-template-columns: minmax(0, 1fr); }
   .r4-family { display: flex; align-items: stretch; }
 }
+
+.business-phone { font-weight: 750; white-space: nowrap; text-underline-offset: .22em; }
+.header-phone { display: inline-flex; min-height: 44px; align-items: center; margin-left: auto; font-size: 15px; color: var(--white); }
+.header-phone:hover { color: var(--moss); }
+.footer-phone { font-size: 14px; color: var(--ink); }
+@media (max-width: 760px) {
+  .header-phone { font-size: clamp(12px, 3.8vw, 15px); margin-right: 10px; }
+}
