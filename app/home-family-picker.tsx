@@ -1,6 +1,8 @@
 "use client";
 
 import { CatalogFamilyPhoto } from "./catalog/catalog-family-photo";
+import { OilProductCards } from "./catalog/oil-product-cards";
+import { oilPriceList } from "./catalog/oil-price-list";
 import type { CatalogFamilyImages } from "../lib/site-family-images";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
@@ -15,6 +17,7 @@ export default function HomeFamilyPicker({ pickerTitle, pickerIntro, catalogTitl
 }) {
   const feed = useSiteCatalog();
   const [material, setMaterial] = useState("");
+  const [showOil, setShowOil] = useState(false);
   const products = filterPublishedProducts(feed.products, feed.status, feed.mode, feed.items)
     .filter(({ category }) => isPublicCatalogCategory(category));
   const species = [...new Set(products.flatMap((product) => product.species ? [product.species] : []))].sort(sort);
@@ -23,6 +26,25 @@ export default function HomeFamilyPicker({ pickerTitle, pickerIntro, catalogTitl
     .map((product) => familyName(product.category)))].sort(sortCatalogFamilies) : families;
 
   return <>
+    <section className="page-shell r4-families" id="r4-families" aria-labelledby="r4-family-title">
+      <div className="r4-section-heading"><h2 id="r4-family-title">{catalogTitle}</h2>
+        <Link className="text-link text-link-dark" href="/catalog">Весь каталог →</Link>
+      </div>
+      <ul>{families.map((name) => {
+        const tile = <><span className="r4-family-label">{name} <span aria-hidden="true">{name === "Масло" ? (showOil ? "⌃" : "⌄") : "↗"}</span></span>
+          <CatalogFamilyPhoto family={name} images={familyImages} /></>;
+        return <li key={name}>{name === "Масло"
+          ? <button className="r4-family r4-family-toggle" type="button" aria-expanded={showOil} aria-controls="home-oil-cards"
+              onClick={() => setShowOil((open) => !open)}>{tile}</button>
+          : <Link className="r4-family" href={{ pathname: "/catalog", query: { family: name } }}>{tile}</Link>}</li>;
+      })}</ul>
+      <div id="home-oil-cards" hidden={!showOil}>
+        {showOil && <>
+          <OilProductCards rows={oilPriceList} />
+          <Link className="text-link text-link-dark" href={{ pathname: "/catalog", query: { family: "Масло" } }}>Открыть раздел «Масло» в каталоге →</Link>
+        </>}
+      </div>
+    </section>
     <section className="page-shell r4-picker" aria-labelledby="r4-picker-title">
       <h2 id="r4-picker-title">{pickerTitle}</h2><p>{pickerIntro}</p>
       <form action="/catalog" method="get">
@@ -37,16 +59,5 @@ export default function HomeFamilyPicker({ pickerTitle, pickerIntro, catalogTitl
       </form>
     </section>
     {children}
-    <section className="page-shell r4-families" id="r4-families" aria-labelledby="r4-family-title">
-      <div className="r4-section-heading"><h2 id="r4-family-title">{catalogTitle}</h2>
-        <Link className="text-link text-link-dark" href="/catalog">Весь каталог →</Link>
-      </div>
-      <ul>{families.map((name) => {
-        return <li key={name}><Link className="r4-family" href={{ pathname: "/catalog", query: { family: name } }}>
-          <div>{name} <span aria-hidden="true">↗</span></div>
-          <CatalogFamilyPhoto family={name} images={familyImages} />
-        </Link></li>;
-      })}</ul>
-    </section>
   </>;
 }

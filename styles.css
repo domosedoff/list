@@ -759,11 +759,13 @@ h1 em, h2 em { color: var(--clay); font-weight: 400; }
 .r4-section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
 .r4-tasks ul, .r4-families ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; }
 .r4-family, .r4-task { display: flex; justify-content: space-between; height: 100%; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); background: #fff; text-decoration: none; overflow: hidden; }
-.r4-family > div, .r4-task > div { padding: 16px; overflow-wrap: anywhere; }
+.r4-family-label, .r4-task > div { padding: 16px; overflow-wrap: anywhere; }
 .r4-task h3 { font-size: 1.18rem; margin-bottom: .4em; }
 .r4-task p { margin-bottom: .65em; }
 .r4-task figure, .r4-family figure { width: 43%; flex: none; min-height: 125px; }
-.r4-family:hover, .r4-task:hover { border-color: #53694f; background: #f5f7f0; }
+.r4-family-toggle { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+#home-oil-cards:not([hidden]) { margin-top: 16px; }
+.r4-family:hover, .r4-family-toggle[aria-expanded="true"], .r4-task:hover { border-color: #53694f; background: #f5f7f0; }
 .r4-family:focus-visible, .r4-task:focus-visible { outline-offset: 3px; }
 @media (max-width: 900px) {
   .r4-tasks ul, .r4-families ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }

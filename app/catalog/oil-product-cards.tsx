@@ -16,7 +16,7 @@ function FinishCard({ rows, brush = false }: { rows: readonly OilPriceRow[]; bru
   const titles = [...new Set(rows.map(({ title }) => title))];
 
   return (
-    <article className={`${styles.productCard} ${styles.finishProduct}${brush ? ` ${styles.brushProduct}` : ""}`}>
+    <article className={`${styles.productCard} ${styles.finishProduct}`}>
       <div className={styles.productConfiguration}>
         <div className={styles.productMeta}>
           <span className={styles.productKind}>{brush ? "Аксессуары" : "Gnature"}</span>
@@ -52,10 +52,15 @@ function FinishCard({ rows, brush = false }: { rows: readonly OilPriceRow[]; bru
         </div>
         <a className={styles.finishContact} href={businessPhone.href}>Уточнить наличие и заказать</a>
       </div>
-      {!brush && <figure className={`${styles.productPhoto} ${styles.finishIllustration}`}>
-        <Image src="/images/finishing-oil.png" alt="" width={400} height={300} sizes="(max-width: 700px) 90vw, 360px" />
+      <figure className={`${styles.productPhoto} ${styles.finishIllustration}`}>
+        {brush ? (
+          <svg aria-hidden="true" viewBox="0 0 160 160" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+            <path d="M56 77h48v24H56zM56 101h48v38H56zM69 111v28m11-28v28m11-28v28M71 77V35a9 9 0 0 1 18 0v42" />
+            <circle cx="80" cy="36" r="2" />
+          </svg>
+        ) : <Image src="/images/finishing-oil.png" alt="" width={400} height={300} sizes="(max-width: 700px) 90vw, 360px" />}
         <figcaption>Иллюстрация категории</figcaption>
-      </figure>}
+      </figure>
     </article>
   );
 }
