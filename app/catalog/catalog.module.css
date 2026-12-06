@@ -154,6 +154,19 @@
   transform: rotate(180deg);
 }
 
+.otherFamilies { grid-column: 1 / -1; margin: .75rem 0 0; }
+.subtypeFilter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.subtypeFilter button { padding: .5rem .75rem; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
+.subtypeFilter button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.subtypeGroup + .subtypeGroup { margin-top: 1.5rem; }
+.subtypeGroup > h3 { margin: 0 0 .75rem; }
+.oilCatalog > p { margin: 0 0 1rem; }
+.oilCard { padding: 1rem; border: 1px solid currentColor; border-radius: .75rem; }
+.oilCard h3 { margin: 0 0 .75rem; }
+.oilCard dl { margin: 0; }
+.oilCard dl div { display: flex; justify-content: space-between; gap: .75rem; padding: .25rem 0; }
+.oilCard dd { margin: 0; font-weight: 700; white-space: nowrap; }
+
 .categoryPanel {
   padding: 1px;
   border-top: 1px solid var(--line);

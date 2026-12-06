@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { readCart, saveCart, type CartLine } from "./cart-storage";
-import { catalogTasks, displayCategory, familyName, groupCatalogProfiles, matchesCatalogSelection, type CatalogTask } from "./catalog-taxonomy";
+import { catalogTasks, catalogSubtype, displayCategory, familyName, groupCatalogProfiles, groupCatalogSubtypes, matchesCatalogSelection, priorityFamilies, sortCatalogFamilies, type CatalogTask } from "./catalog-taxonomy";
+import { oilPriceList } from "./oil-price-list";
 import { useSiteCatalog, type SiteCatalogProduct } from "../site-catalog";
 import { filterPublishedProducts, findPublishedVariant, formatRetailPrice } from "../../lib/site-checkout";
 import type { PublicSiteCatalogItem } from "../../lib/site-public-api";
@@ -282,12 +283,14 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
   filters?: { task?: string; family?: string; material?: string };
   familyImages?: CatalogFamilyImages;
 }) {
-  const { task, family, material } = filters;
+  const { task, family: requestedFamily, material } = filters;
+  const family = requestedFamily && familyName(requestedFamily);
   const taskTitle = task && Object.prototype.hasOwnProperty.call(catalogTasks, task) ? catalogTasks[task as CatalogTask].title : null;
   const activeFilters = Boolean(taskTitle || family || material);
   const feed = useSiteCatalog();
   const [query, setQuery] = useState("");
   const [openCategory, setOpenCategory] = useState<string | null>(null);
+  const [subtypeFilter, setSubtypeFilter] = useState({ category: "", label: "" });
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartReady, setCartReady] = useState(false);
   const [lastAdded, setLastAdded] = useState("");
@@ -298,14 +301,26 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
     [feed.products, feed.status, feed.mode, feed.items, task, family, material],
   );
 
+  const oilRows = !taskTitle && !material && (!family || family === "Масло")
+    ? oilPriceList.filter(({ title, code, packages }) => !normalizedQuery
+      || normalize(["Масло Gnature", title, code, ...packages.map(([pack]) => pack)].join(" ")).includes(normalizedQuery))
+    : [];
   const categories = useMemo(() => {
     const byCategory = new Map<string, ProductProfile[]>();
+    if (!activeFilters && !normalizedQuery) {
+      for (const name of priorityFamilies) byCategory.set(name, []);
+    } else if (family && (priorityFamilies as readonly string[]).includes(family) && !normalizedQuery && !taskTitle && !material) {
+      byCategory.set(family, []);
+    }
+    if (oilRows.length) byCategory.set("Масло", []);
     for (const profile of groupCatalogProfiles(visibleProducts)) {
       const matchesQuery = !normalizedQuery || profile.variants.some((product) => normalize([
         product.sku,
         product.title,
         product.category,
         displayCategory(product.category),
+        familyName(product.category),
+        catalogSubtype(product.category),
         product.species ?? "",
         product.dimensions ?? "",
         product.lengthLabel ?? "",
@@ -319,15 +334,16 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
       current.push(profile);
       byCategory.set(group, current);
     }
-    return [...byCategory.entries()].map(([category, items]) => ({ category, profiles: items }));
-  }, [normalizedQuery, visibleProducts]);
+    return [...byCategory.entries()].sort(([a], [b]) => sortCatalogFamilies(a, b))
+      .map(([category, items]) => ({ category, profiles: items }));
+  }, [activeFilters, family, material, normalizedQuery, oilRows.length, taskTitle, visibleProducts]);
 
   const categorySignature = categories.map(({ category }) => category).join("|");
   const variantCount = categories.reduce((total, category) => total + category.profiles.reduce((count, profile) => count + profile.variants.length, 0), 0);
   const categoryCount = categories.length;
 
   useEffect(() => {
-    setOpenCategory(normalizedQuery || activeFilters ? categories[0]?.category ?? null : null);
+    if (normalizedQuery || activeFilters) setOpenCategory(categories[0]?.category ?? null);
   }, [normalizedQuery, activeFilters, categorySignature]);
 
   useEffect(() => {
@@ -375,11 +391,18 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
       <div className={styles.catalogHeading}>
         <h1>{taskTitle ?? family ?? "Каталог"}</h1>
         <p className={styles.resultCount} aria-live="polite">
-          Категорий: <strong>{categoryCount}</strong> · точных вариантов: <strong>{variantCount}</strong>
+          Категорий: <strong>{categoryCount}</strong>
+          {feed.status === "fresh" && <> · вариантов из каталога: <strong>{variantCount}</strong></>}
         </p>
       </div>
       {activeFilters && <p><Link href="/catalog">Показать весь каталог</Link></p>}
-      <p className={styles.catalogIntro}>Выберите категорию и настройте точный вариант по породе, сечению, сорту и длине. Каждая комбинация сохраняет свой SKU.</p>
+      <p className={styles.catalogIntro}>Выберите категорию, затем профиль, породу, сорт и размер.</p>
+      {categories.length > 0 && feed.status !== "fresh" && family !== "Масло" && (
+        <p className={styles.catalogIntro} role="status">{feed.status === "loading"
+          ? "Загружаем актуальные цены и наличие…"
+          : <>Не удалось обновить цены и наличие. Попробуем снова автоматически. Уточнить товар: <a href={businessPhone.href}>{businessPhone.label}</a>.</>}
+        </p>
+      )}
 
       {categories.length > 0 ? (
         <div className={styles.categoryGroups}>
@@ -387,9 +410,15 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
             const isOpen = openCategory === category;
             const variantsInCategory = profiles.reduce((total, profile) => total + profile.variants.length, 0);
             const panelId = `catalog-category-${index}`;
+            const subtypes = groupCatalogSubtypes(profiles);
+            const options = subtypes.filter(({ label }) => label);
+            const currentSubtype = subtypeFilter.category === category && options.some(({ label }) => label === subtypeFilter.label) ? subtypeFilter.label : "";
+            const beginsOtherFamilies = !activeFilters && !normalizedQuery && index === priorityFamilies.length;
 
             return (
-              <section className={isOpen ? `${styles.categoryGroup} ${styles.categoryGroupOpen}` : styles.categoryGroup} key={category}>
+              <Fragment key={category}>
+              {beginsOtherFamilies && <h2 className={styles.otherFamilies}>Другие профили</h2>}
+              <section className={isOpen ? `${styles.categoryGroup} ${styles.categoryGroupOpen}` : styles.categoryGroup}>
                 <button
                   className={styles.categorySummary}
                   type="button"
@@ -401,23 +430,45 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
                   <span className={styles.categoryCopy}>
                     <span className={styles.categoryEyebrow}>Категория</span>
                     <span className={styles.categoryTitle}>{category}</span>
-                    <span className={styles.variantCount}>{variantsInCategory} точных вариантов</span>
+                    <span className={styles.variantCount}>{category === "Масло"
+                      ? "Gnature · цены по прайсу"
+                      : variantsInCategory > 0 ? `${variantsInCategory} точных вариантов` : "Посмотреть варианты"}</span>
                   </span>
                   <span className={`${styles.chevron}${isOpen ? ` ${styles.chevronOpen}` : ""}`} aria-hidden="true">⌄</span>
                 </button>
 
                 {isOpen && (
                   <div className={styles.categoryPanel} id={panelId}>
-                    <div className={styles.profileGrid}>
-                      {profiles.map((profile) => {
-                        return <ProductProfileCard key={profile.key} profile={profile} onAdd={addToCart}
-                          feedItems={feed.items}
-                          feedStatus={feed.status} />;
-                      })}
-                    </div>
+                    {category === "Масло" ? (
+                      <div className={styles.oilCatalog}>
+                        <p>Цены указаны за упаковку по прайсу. Актуальное наличие и заказ уточнит менеджер: <a href={businessPhone.href}>{businessPhone.label}</a>.</p>
+                        <div className={styles.profileGrid}>{oilRows.map(({ title, code, packages }) => (
+                          <section className={styles.oilCard} key={title + code}>
+                            <h3>{title}{code ? ` Gnature ${code}` : ""}</h3>
+                            <dl>{packages.map(([pack, price]) => <div key={pack}><dt>{pack}</dt><dd>{formatQuantity(price)} ₽</dd></div>)}</dl>
+                          </section>
+                        ))}</div>
+                      </div>
+                    ) : profiles.length ? <>
+                      {options.length > 1 && <div role="group" aria-label="Выбор профиля" className={styles.subtypeFilter}>
+                        {[{ label: "" }, ...options].map(({ label }) => <button key={label} type="button" aria-pressed={currentSubtype === label}
+                          onClick={() => setSubtypeFilter({ category, label })}>{label || "Все варианты"}</button>)}
+                      </div>}
+                      {subtypes.filter(({ label }) => !currentSubtype || label === currentSubtype).map(({ label, profiles: variants }) => (
+                        <div key={label} className={styles.subtypeGroup}>
+                          {label && <h3>{label}</h3>}
+                          {!label && category === "Планкен" && <p>Для этих позиций профиль уточнит менеджер.</p>}
+                          <div className={styles.profileGrid}>
+                            {variants.map((profile) => <ProductProfileCard key={profile.key} profile={profile} onAdd={addToCart}
+                              feedItems={feed.items} feedStatus={feed.status} />)}
+                          </div>
+                        </div>
+                      ))}
+                    </> : <p className={styles.catalogIntro}>{feed.status === "fresh" ? "Сейчас нет опубликованных вариантов." : "Цены и наличие пока не получены."}</p>}
                   </div>
                 )}
               </section>
+              </Fragment>
             );
           })}
         </div>

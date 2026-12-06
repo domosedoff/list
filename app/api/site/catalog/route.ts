@@ -1,5 +1,5 @@
 import { getPublishedContent } from "../../../../lib/site-content";
-import { correctedLarchName } from "../../../catalog/catalog-taxonomy";
+import { correctedLarchName, isPublicCatalogCategory } from "../../../catalog/catalog-taxonomy";
 import { getPublicSiteCatalog } from "../../../../lib/site-public-api";
 import { findPublishedVariant } from "../../../../lib/site-checkout";
 import catalogData from "../../../catalog/catalog-products.json";
@@ -37,6 +37,7 @@ function publicCatalog(catalog: Awaited<ReturnType<typeof getPublicSiteCatalog>>
   }
 
   const pairs = catalogData.products.flatMap((product) => {
+    if (!isPublicCatalogCategory(product.category)) return [];
     const item = findPublishedVariant(catalog.items, product);
     return item ? [{ item, product }] : [];
   });

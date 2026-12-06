@@ -3,7 +3,8 @@ import products from "../../app/catalog/catalog-products.json";
 import { catalogFamilyPhotoKeys, catalogFamilyVisuals, selectCatalogFamilyImages } from "../../lib/site-family-images.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
-import { correctedLarchName, familyName, matchesCatalogSelection } from "../../app/catalog/catalog-taxonomy.ts";
+import { correctedLarchName, familyName, groupCatalogProfiles, groupCatalogSubtypes, isPublicCatalogCategory, matchesCatalogSelection, priorityFamilies, sortCatalogFamilies } from "../../app/catalog/catalog-taxonomy.ts";
+import { oilPriceList } from "../../app/catalog/oil-price-list.ts";
 import { GET } from "../../app/api/site/catalog/route.ts";
 import { PLATFORM_CONTRACT_ACK } from "../../lib/site-public-api.ts";
 import { parsePublishedContent } from "../../lib/site-content.ts";
@@ -21,6 +22,30 @@ test("R4 families group presentation only; task and old/new spelling filter the 
     assert.equal(matchesCatalogSelection(row, { task: "indoorFloor" }), false);
     for (const task of ["facade", "ceiling", "falseBeams"]) assert.equal(matchesCatalogSelection(row, { task }), false);
   }
+});
+
+test("public category order, subtype labels and legacy filters leave exact variant identities intact", () => {
+  const expected = ["Планкен", "Вагонка", "Палубная / террасная доска", "Брусок", "Паркет", "Крепёж", "Масло"];
+  const productRows = products.products.filter(({ category }) => isPublicCatalogCategory(category));
+  const names = [...new Set(["Рейка", ...priorityFamilies])].sort(sortCatalogFamilies);
+  assert.deepEqual(names, [...expected, "Рейка"]);
+  const selected = (family) => productRows.filter((item) => matchesCatalogSelection(item, { family }));
+  const groups = (family) => groupCatalogSubtypes(groupCatalogProfiles(selected(family)));
+  assert.deepEqual(groups("Планкен").map(({ label }) => label).filter(Boolean), ["Планкен прямой", "Планкен косой", "Термопланкен"]);
+  assert.deepEqual(groups("Палубная / террасная доска").map(({ label }) => label), ["Гладкая", "Вельвет"]);
+  assert.deepEqual(selected("Палубная доска"), selected("Террасная доска"));
+  for (const name of ["Планкен", "Палубная / террасная доска"]) {
+    assert.deepEqual(groups(name).flatMap(({ profiles }) => profiles.flatMap(({ variants }) => variants.map(({ sku }) => sku))).sort(),
+      selected(name).map(({ sku }) => sku).sort());
+  }
+  assert.deepEqual(selected("Крашеная 245(3001)"), []);
+});
+
+test("oil prices are per package and the zero-stock row is omitted", () => {
+  assert.equal(oilPriceList.length, 11);
+  assert.equal(oilPriceList.flatMap(({ packages }) => packages).length, 29);
+  assert.deepEqual(oilPriceList.find(({ code }) => code === "425").packages.at(-1), ["10 л", 21800]);
+  assert.equal(oilPriceList.find(({ code }) => code === "285").packages.some(([pack]) => pack === "2,5 л"), false);
 });
 
 test("published CMS carries only exact opaque image IDs and escaped-as-text R4 copy", () => {
@@ -56,7 +81,7 @@ test("catalog joins photos after unique fresh variant matching: identical SKU/di
   const baseline = await (await GET()).json();
   publishPhotos = true;
   const after = await (await GET()).json();
-  assert.equal(after.catalog.items.length, 266);
+  assert.equal(after.catalog.items.length, 263);
   assert.deepEqual(after.catalog, baseline.catalog);
   assert.deepEqual(after.products.map(({ photo, ...product }) => product), baseline.products);
   assert.deepEqual(after.products.filter((product) => product.photo).map(({ sku, photo }) => [sku, photo]),
@@ -66,10 +91,10 @@ test("catalog joins photos after unique fresh variant matching: identical SKU/di
 });
 
 test("all catalog families have safe illustrated fallbacks and optional CMS family media", () => {
-  const used = [...new Set(products.products.map((product) => familyName(product.category)))];
-  assert.equal(catalogFamilyPhotoKeys.length, 14);
-  assert.equal(new Set(catalogFamilyPhotoKeys).size, 14);
-  assert.deepEqual(used.sort(), Object.keys(catalogFamilyVisuals).sort());
+  const used = [...new Set([...priorityFamilies, ...products.products.filter(({ category }) => isPublicCatalogCategory(category)).map((product) => familyName(product.category))])];
+  assert.equal(catalogFamilyPhotoKeys.length, 15);
+  assert.equal(new Set(catalogFamilyPhotoKeys).size, 15);
+  for (const family of used) assert.ok(Object.hasOwn(catalogFamilyVisuals, family), family);
   for (const { illustration } of Object.values(catalogFamilyVisuals)) {
     assert.ok(existsSync(new URL(`../../public/images/${illustration}`, import.meta.url)), illustration);
   }

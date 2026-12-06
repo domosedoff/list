@@ -27,6 +27,7 @@ type FeedState = {
 };
 
 const initialState: FeedState = { status: "loading", mode: null, catalog: null, products: [] };
+const initialRetryDelays = [750, 1_750, 4_000];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -86,6 +87,9 @@ export function useSiteCatalog() {
     let refreshAt = 0;
     let lastStartedAt = -Infinity;
     let retriedSinceSuccess = false;
+    let firstLoadAt: number | undefined;
+    let initialFailures = 0;
+    let hasLoadedCatalog = false;
     // Use elapsed time, not the visitor's calendar clock. Wall elapsed also covers browsers
     // whose performance clock can pause during device sleep.
     const startedWall = Date.now();
@@ -134,11 +138,13 @@ export function useSiteCatalog() {
       if (disposed || inflight) return;
       clearRefresh();
       lastStartedAt = clock();
+      firstLoadAt ??= lastStartedAt;
       const controller = new AbortController();
       inflight = controller;
       const timeout = window.setTimeout(() => controller.abort(), 10_000);
       let nextRefresh = clock() + 15_000;
       let retrySoon = false;
+      let initialRetry = false;
       try {
         const response = await fetch("/api/site/catalog", { cache: "no-store", credentials: "same-origin", signal: controller.signal });
         const value: unknown = await response.json();
@@ -161,6 +167,7 @@ export function useSiteCatalog() {
           throw new Error("catalog_unavailable");
         }
         retriedSinceSuccess = false;
+        hasLoadedCatalog = true;
         cancelExpiry?.();
         currentDeadline = receivedAt + remaining;
         setFeed({ status: "fresh", mode, catalog, products });
@@ -175,9 +182,18 @@ export function useSiteCatalog() {
       } catch {
         if (!disposed) {
           expireCurrent();
-          retrySoon = !retriedSinceSuccess;
-          retriedSinceSuccess = true;
-          nextRefresh = clock() + (retrySoon ? 2_000 : 15_000);
+          const now = clock();
+          // Keep the initial loading state through short outages, but a slow
+          // upstream failure gets only one quick retry before showing an error.
+          const initialDelay = !hasLoadedCatalog
+            && (initialFailures === 0 || now - firstLoadAt < 8_000)
+            ? initialRetryDelays[initialFailures]
+            : undefined;
+          if (!hasLoadedCatalog) initialFailures += 1;
+          initialRetry = initialDelay !== undefined;
+          retrySoon = initialRetry || (hasLoadedCatalog && !retriedSinceSuccess);
+          if (hasLoadedCatalog) retriedSinceSuccess = true;
+          nextRefresh = now + (initialDelay ?? (retrySoon ? 2_000 : 15_000));
           if (!currentDeadline && !retrySoon) {
             setFeed((current) => current.status === "stale" ? current : { status: "error", mode: null, catalog: null, products: [] });
           }
@@ -186,7 +202,7 @@ export function useSiteCatalog() {
         window.clearTimeout(timeout);
         inflight = null;
         if (!disposed) {
-          refreshAt = Math.max(nextRefresh, lastStartedAt + (retrySoon ? 2_000 : 10_000));
+          refreshAt = initialRetry ? nextRefresh : Math.max(nextRefresh, lastStartedAt + (retrySoon ? 2_000 : 10_000));
           armRefresh();
         }
       }

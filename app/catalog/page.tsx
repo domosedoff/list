@@ -6,7 +6,7 @@ import styles from "./catalog.module.css";
 
 export const metadata: Metadata = {
   title: "Каталог пиломатериалов — Лиственница",
-  description: "Каталог пиломатериалов и крепежа с выбором точных размеров, сорта и длины.",
+  description: "Пиломатериалы, крепёж и масло. Выбор профиля, породы, сорта и размера.",
 };
 
 export const dynamic = "force-dynamic";

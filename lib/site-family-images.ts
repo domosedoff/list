@@ -6,7 +6,9 @@ export const catalogFamilyVisuals = {
   "Крашеная 245(3001)": { id: "painted-board", illustration: "family-painted.svg" },
   "Крепёж": { id: "hardware", illustration: "hardware-category-20261124.png" },
   "Палубная доска": { id: "deck-board", illustration: "family-boards.svg" },
-  "Паркетная доска": { id: "parquet", illustration: "profile-parquet-larch-20261124.png" },
+  "Палубная / террасная доска": { id: "terrace-board", illustration: "family-terrace.svg" },
+  "Паркет": { id: "parquet", illustration: "profile-parquet-larch-20261124.png" },
+  "Масло": { id: "oil", illustration: "finishing-oil.png" },
   "Планкен": { id: "planken", illustration: "profile-planken-straight-larch-20261124.png" },
   "Половая доска": { id: "floorboard", illustration: "profile-flooring-larch-20261124.png" },
   "Рейка": { id: "rail", illustration: "profile-decorative-larch-rail-20261124.png" },
@@ -18,8 +20,8 @@ export const catalogFamilyVisuals = {
 type FamilyVisual = typeof catalogFamilyVisuals[keyof typeof catalogFamilyVisuals];
 export type CatalogFamilyPhotoKey = `catalog.${FamilyVisual["id"]}.photo`;
 export type CatalogFamilyImages = Partial<Record<CatalogFamilyPhotoKey, string>>;
-export const catalogFamilyPhotoKeys = Object.values(catalogFamilyVisuals)
-  .map(({ id }): CatalogFamilyPhotoKey => `catalog.${id}.photo`);
+export const catalogFamilyPhotoKeys = [...new Set(Object.values(catalogFamilyVisuals)
+  .map(({ id }): CatalogFamilyPhotoKey => `catalog.${id}.photo`))];
 export const fallbackFamilyIllustration = "family-boards.svg";
 
 export function selectCatalogFamilyImages(images: CatalogFamilyImages): CatalogFamilyImages {

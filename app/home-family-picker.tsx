@@ -5,7 +5,7 @@ import type { CatalogFamilyImages } from "../lib/site-family-images";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { useSiteCatalog } from "./site-catalog";
-import { familyName } from "./catalog/catalog-taxonomy";
+import { familyName, isPublicCatalogCategory, priorityFamilies, sortCatalogFamilies } from "./catalog/catalog-taxonomy";
 import { filterPublishedProducts } from "../lib/site-checkout";
 
 const sort = (a: string, b: string) => a.localeCompare(b, "ru");
@@ -15,11 +15,12 @@ export default function HomeFamilyPicker({ pickerTitle, pickerIntro, catalogTitl
 }) {
   const feed = useSiteCatalog();
   const [material, setMaterial] = useState("");
-  const products = filterPublishedProducts(feed.products, feed.status, feed.mode, feed.items);
+  const products = filterPublishedProducts(feed.products, feed.status, feed.mode, feed.items)
+    .filter(({ category }) => isPublicCatalogCategory(category));
   const species = [...new Set(products.flatMap((product) => product.species ? [product.species] : []))].sort(sort);
-  const families = [...new Set(products.map((product) => familyName(product.category)))].sort(sort);
-  const pickedFamilies = [...new Set(products.filter((product) => !material || product.species === material)
-    .map((product) => familyName(product.category)))].sort(sort);
+  const families = [...new Set([...priorityFamilies, ...products.map((product) => familyName(product.category))])].sort(sortCatalogFamilies);
+  const pickedFamilies = material ? [...new Set(products.filter((product) => product.species === material)
+    .map((product) => familyName(product.category)))].sort(sortCatalogFamilies) : families;
 
   return <>
     <section className="page-shell r4-picker" aria-labelledby="r4-picker-title">
@@ -40,12 +41,12 @@ export default function HomeFamilyPicker({ pickerTitle, pickerIntro, catalogTitl
       <div className="r4-section-heading"><h2 id="r4-family-title">{catalogTitle}</h2>
         <Link className="text-link text-link-dark" href="/catalog">Весь каталог →</Link>
       </div>
-      {families.length ? <ul>{families.map((name) => {
+      <ul>{families.map((name) => {
         return <li key={name}><Link className="r4-family" href={{ pathname: "/catalog", query: { family: name } }}>
           <div>{name} <span aria-hidden="true">↗</span></div>
           <CatalogFamilyPhoto family={name} images={familyImages} />
         </Link></li>;
-      })}</ul> : <p role="status">{feed.status === "loading" ? "Загружаем актуальный каталог…" : "Сейчас нет доступных позиций для показа."}</p>}
+      })}</ul>
     </section>
   </>;
 }

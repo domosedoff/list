@@ -33,7 +33,8 @@ function simulate(responses, { wallSkew = 0, dateOffset = -1_000 } = {}) {
       calls += 1;
       assert.equal(url, "/api/site/catalog");
       const next = responses.shift();
-      if (!next) throw Error("test feed unavailable");
+      if (typeof next === "number") await new Promise((resolve) => win.setTimeout(resolve, next));
+      if (typeof next !== "function") throw Error("test feed unavailable");
       return { ok: true, headers: { get: (name) => name === "date" && dateOffset !== null ? new Date(now + dateOffset).toUTCString() : null }, json: async () => next(now) };
     }
   };
@@ -125,14 +126,49 @@ test("a short refresh failure keeps the current unexpired catalog visible", asyn
   } finally { sim.cleanup(); }
 });
 
-test("a temporary failure on first load retries before displaying an error", async () => {
-  const sim = simulate([null, fresh("restored")]);
+test("several brief failures on initial load retry without displaying an error", async () => {
+  const sim = simulate([null, null, null, fresh("restored")]);
   try {
-    await sim.advance(1999);
+    await sim.advance(749);
+    assert.equal(sim.calls, 1);
     assert.equal(sim.state.status, "loading");
     await sim.advance(1);
     assert.equal(sim.calls, 2);
+    await sim.advance(1_750);
+    assert.equal(sim.calls, 3);
+    await sim.advance(3_999);
+    assert.equal(sim.state.status, "loading");
+    assert.equal(sim.state.products.length, 0);
+    await sim.advance(1);
+    assert.equal(sim.calls, 4);
     assert.equal(sim.state.status, "fresh");
+  } finally { sim.cleanup(); }
+});
+
+test("a persistent initial failure displays an error and recovers at the normal interval", async () => {
+  const sim = simulate([null, null, null, null, fresh("restored")]);
+  try {
+    await sim.advance(6_500);
+    assert.equal(sim.calls, 4);
+    assert.equal(sim.state.status, "error");
+    assert.equal(sim.state.catalog, null);
+    await sim.advance(14_999);
+    assert.equal(sim.calls, 4);
+    await sim.advance(1);
+    assert.equal(sim.calls, 5);
+    assert.equal(sim.state.status, "fresh");
+  } finally { sim.cleanup(); }
+});
+
+test("a slow initial outage does not wait through all short retries", async () => {
+  const sim = simulate([8_000, null]);
+  try {
+    await sim.advance(8_749);
+    assert.equal(sim.calls, 1);
+    assert.equal(sim.state.status, "loading");
+    await sim.advance(1);
+    assert.equal(sim.calls, 2);
+    assert.equal(sim.state.status, "error");
   } finally { sim.cleanup(); }
 });
 
@@ -169,7 +205,7 @@ test("a stale refresh cannot prematurely erase a still-valid catalog", async () 
 test("no prices are accepted without a response timestamp", async () => {
   const sim = simulate([fresh("first"), fresh("second")], { dateOffset: null });
   try {
-    await sim.advance(2_000);
+    await sim.advance(6_500);
     assert.equal(sim.state.status, "error");
     assert.equal(sim.state.products.length, 0);
   } finally { sim.cleanup(); }
