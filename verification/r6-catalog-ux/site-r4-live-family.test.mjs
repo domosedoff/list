@@ -4,7 +4,7 @@ import { catalogFamilyPhotoKeys, catalogFamilyVisuals, selectCatalogFamilyImages
 import assert from "node:assert/strict";
 import test from "node:test";
 import { correctedLarchName, familyName, groupCatalogProfiles, groupCatalogSubtypes, isPublicCatalogCategory, matchesCatalogSelection, priorityFamilies, sortCatalogFamilies } from "../../app/catalog/catalog-taxonomy.ts";
-import { oilPriceList } from "../../app/catalog/oil-price-list.ts";
+import { oilPriceList, resolveOilSelection } from "../../app/catalog/oil-price-list.ts";
 import { GET } from "../../app/api/site/catalog/route.ts";
 import { PLATFORM_CONTRACT_ACK } from "../../lib/site-public-api.ts";
 import { parsePublishedContent } from "../../lib/site-content.ts";
@@ -46,6 +46,20 @@ test("oil prices are per package and the zero-stock row is omitted", () => {
   assert.equal(oilPriceList.flatMap(({ packages }) => packages).length, 29);
   assert.deepEqual(oilPriceList.find(({ code }) => code === "425").packages.at(-1), ["10 л", 21800]);
   assert.equal(oilPriceList.find(({ code }) => code === "285").packages.some(([pack]) => pack === "2,5 л"), false);
+});
+
+test("oil selectors keep a valid volume and fall back only to a real price-list variant", () => {
+  const rows = oilPriceList.filter(({ code }) => code);
+  const pick = (title, code, pack) => resolveOilSelection(rows, { title, code, pack });
+  const first = pick("", "", "");
+  assert.equal(first.row.code, "425");
+  assert.deepEqual(first.size, ["0,37 л", 1350]);
+  const facade = pick("Масло для фасада", "280", "10 л");
+  assert.deepEqual(facade.compounds.map(({ code }) => code), ["280", "285"]);
+  assert.deepEqual(facade.size, ["10 л", 26400]);
+  assert.deepEqual(pick(facade.row.title, "285", "10 л").size, ["10 л", 35700]);
+  assert.deepEqual(pick(facade.row.title, "285", "2,5 л").size, ["0,75 л", 3400]);
+  assert.deepEqual(resolveOilSelection(oilPriceList.filter(({ code }) => !code), { title: "", code: "", pack: "100 мм" }).size, ["100 мм", 1250]);
 });
 
 test("published CMS carries only exact opaque image IDs and escaped-as-text R4 copy", () => {

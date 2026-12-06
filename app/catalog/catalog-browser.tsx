@@ -5,6 +5,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { readCart, saveCart, type CartLine } from "./cart-storage";
 import { catalogTasks, catalogSubtype, displayCategory, familyName, groupCatalogProfiles, groupCatalogSubtypes, matchesCatalogSelection, priorityFamilies, sortCatalogFamilies, type CatalogTask } from "./catalog-taxonomy";
 import { oilPriceList } from "./oil-price-list";
+import { OilProductCards } from "./oil-product-cards";
 import { useSiteCatalog, type SiteCatalogProduct } from "../site-catalog";
 import { filterPublishedProducts, findPublishedVariant, formatRetailPrice } from "../../lib/site-checkout";
 import type { PublicSiteCatalogItem } from "../../lib/site-public-api";
@@ -440,15 +441,7 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
                 {isOpen && (
                   <div className={styles.categoryPanel} id={panelId}>
                     {category === "Масло" ? (
-                      <div className={styles.oilCatalog}>
-                        <p>Цены указаны за упаковку по прайсу. Актуальное наличие и заказ уточнит менеджер: <a href={businessPhone.href}>{businessPhone.label}</a>.</p>
-                        <div className={styles.profileGrid}>{oilRows.map(({ title, code, packages }) => (
-                          <section className={styles.oilCard} key={title + code}>
-                            <h3>{title}{code ? ` Gnature ${code}` : ""}</h3>
-                            <dl>{packages.map(([pack, price]) => <div key={pack}><dt>{pack}</dt><dd>{formatQuantity(price)} ₽</dd></div>)}</dl>
-                          </section>
-                        ))}</div>
-                      </div>
+                      <OilProductCards rows={oilRows} />
                     ) : profiles.length ? <>
                       {options.length > 1 && <div role="group" aria-label="Выбор профиля" className={styles.subtypeFilter}>
                         {[{ label: "" }, ...options].map(({ label }) => <button key={label} type="button" aria-pressed={currentSubtype === label}

@@ -12,3 +12,14 @@ export const oilPriceList = [
   { title: "Воск для бани", code: "290", packages: [["0,2 л", 1300]] },
   { title: "Кисть для масла", code: "", packages: [["70 мм", 1000], ["100 мм", 1250]] },
 ] as const;
+
+export type OilPriceRow = typeof oilPriceList[number];
+export type OilSelection = { title: string; code: string; pack: string };
+
+export function resolveOilSelection(rows: readonly OilPriceRow[], { title, code, pack }: OilSelection) {
+  const titleRows = rows.filter((row) => row.title === title);
+  const compounds = titleRows.length ? titleRows : rows.filter((row) => row.title === rows[0]?.title);
+  const row = compounds.find((option) => option.code === code) ?? compounds[0];
+  const size = row?.packages.find(([label]) => label === pack) ?? row?.packages[0];
+  return { row, size, compounds };
+}
