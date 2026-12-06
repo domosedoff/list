@@ -7,7 +7,8 @@ import { catalogTasks, displayCategory, familyName, groupCatalogProfiles, matche
 import { useSiteCatalog, type SiteCatalogProduct } from "../site-catalog";
 import { filterPublishedProducts, findPublishedVariant, formatRetailPrice } from "../../lib/site-checkout";
 import type { PublicSiteCatalogItem } from "../../lib/site-public-api";
-import { formatSnapshotAsOf } from "../../lib/site-freshness";
+import { CatalogFamilyPhoto } from "./catalog-family-photo";
+import type { CatalogFamilyImages } from "../../lib/site-family-images";
 import styles from "./catalog.module.css";
 
 type CatalogProduct = SiteCatalogProduct;
@@ -55,15 +56,11 @@ function ProductProfileCard({
   onAdd,
   feedItems,
   feedStatus,
-  snapshotAsOf,
-  synthetic,
 }: {
   profile: ProductProfile;
   onAdd: (line: Omit<CartLine, "id">) => void;
   feedItems: PublicSiteCatalogItem[];
   feedStatus: "loading" | "fresh" | "stale" | "error";
-  snapshotAsOf: string | null;
-  synthetic: boolean;
 }) {
   const variants = profile.variants;
   const [selectedSku, setSelectedSku] = useState(variants[0]?.sku ?? "");
@@ -93,8 +90,6 @@ function ProductProfileCard({
       .map((variant) => [variant.lengthM, variant.lengthLabel ?? `${variant.lengthM} м`]),
   )].sort(([left], [right]) => Number(left) - Number(right));
   const isTimber = selected.kind === "timber";
-  const asOfLabel = formatSnapshotAsOf(snapshotAsOf);
-  const priceUpdatedLabel = formatSnapshotAsOf(feedItem?.price.updated_at);
   const lengthM = selected.lengthM ?? 0;
   const widthMm = getWidthMm(selected.dimensions);
   const requested = Number(quantityInput.replace(",", "."));
@@ -179,21 +174,6 @@ function ProductProfileCard({
         <h3>{profile.category}</h3>
         <p className={styles.productName}>{selected.title}</p>
 
-      {feedStatus === "fresh" && feedItem ? (
-        <div className={styles.liveData} aria-label="Розничная цена из платформы">
-          <div><span>Розничная цена</span><strong>{formatRetailPrice(feedItem)}</strong></div>
-          {priceUpdatedLabel && <small>Цена обновлена <time dateTime={feedItem.price.updated_at}>{priceUpdatedLabel} МСК</time></small>}
-          {asOfLabel && snapshotAsOf && <small>Каталог платформы на <time dateTime={snapshotAsOf}>{asOfLabel} МСК</time></small>}
-          {synthetic && process.env.NODE_ENV === "development" && <small>Синтетическая цена локального теста</small>}
-        </div>
-      ) : feedStatus === "fresh" ? (
-        <p className={styles.feedHint}>Розничная цена для этого точного варианта пока не опубликована.</p>
-      ) : feedStatus === "stale" ? (
-        <p className={styles.feedHint}>Данные о цене устарели; цена временно не отображается.</p>
-      ) : feedStatus === "error" ? (
-        <p className={styles.feedHint}>Розничная цена временно недоступна.</p>
-      ) : null}
-
       {isTimber && (
         <div className={styles.selectorGrid}>
           {speciesOptions.length > 1 && (
@@ -216,23 +196,30 @@ function ProductProfileCard({
               {grades.map((grade) => <option key={grade || "unspecified"} value={grade}>{grade || "Не указан"}</option>)}
             </select>
           </label>
-          <label>
-            <span>Длина</span>
-            <select value={selected.lengthM ?? ""} onChange={(event) => chooseLength(event.target.value)} disabled={lengths.length < 2}>
-              {lengths.map(([length, label]) => <option key={length} value={length ?? ""}>{label}</option>)}
-            </select>
-          </label>
         </div>
       )}
 
+      <div className={styles.lengthPriceRow}>
       {profile.kind === "hardware" && (
-        <label className={styles.productSelector}>
-          <span>Позиция</span>
-          <select value={selected.sku} onChange={(event) => setSelectedSku(event.target.value)}>
-            {variants.map((variant) => <option key={variant.sku} value={variant.sku}>{variant.title}</option>)}
+          <label className={styles.productSelector}>
+            <span>Позиция</span>
+            <select value={selected.sku} onChange={(event) => setSelectedSku(event.target.value)}>
+              {variants.map((variant) => <option key={variant.sku} value={variant.sku}>{variant.title}</option>)}
+            </select>
+          </label>
+        )}
+        {isTimber && <label className={styles.productSelector}>
+          <span>Длина</span>
+          <select value={selected.lengthM ?? ""} onChange={(event) => chooseLength(event.target.value)} disabled={lengths.length < 2}>
+            {lengths.map(([length, label]) => <option key={length} value={length ?? ""}>{label}</option>)}
           </select>
-        </label>
-      )}
+        </label>}
+        <div className={styles.variantPrice} aria-live="polite">
+          <span>Цена</span>
+          {feedStatus === "fresh" && feedItem ? <strong>{formatRetailPrice(feedItem)}</strong>
+            : <small>{feedStatus === "loading" ? "Проверяем…" : "Недоступна"}</small>}
+        </div>
+      </div>
 
       <div className={styles.quantityRow}>
         <label>
@@ -279,8 +266,9 @@ function ProductProfileCard({
   );
 }
 
-export default function CatalogBrowser({ filters = {} }: {
+export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
   filters?: { task?: string; family?: string; material?: string };
+  familyImages?: CatalogFamilyImages;
 }) {
   const { task, family, material } = filters;
   const taskTitle = task && Object.hasOwn(catalogTasks, task) ? catalogTasks[task as CatalogTask].title : null;
@@ -361,7 +349,7 @@ export default function CatalogBrowser({ filters = {} }: {
         </label>
         <Link className={styles.cartShortcut} href="/cart" aria-live="polite">Корзина · {cart.length}</Link>
       </div>
-      {feed.mode === "synthetic" && (
+      {feed.mode === "synthetic" && process.env.NODE_ENV === "development" && (
         <p className={styles.syntheticBanner} role="status">ЛОКАЛЬНЫЙ ТЕСТ: показаны синтетические позиции и цены; CRM и ERP не изменяются.</p>
       )}
       {feed.status === "stale" && <p className={styles.feedBanner} role="status">Данные о ценах устарели. Цены временно не отображаются.</p>}
@@ -389,7 +377,7 @@ export default function CatalogBrowser({ filters = {} }: {
             const panelId = `catalog-category-${index}`;
 
             return (
-              <section className={styles.categoryGroup} key={category}>
+              <section className={isOpen ? `${styles.categoryGroup} ${styles.categoryGroupOpen}` : styles.categoryGroup} key={category}>
                 <button
                   className={styles.categorySummary}
                   type="button"
@@ -397,6 +385,7 @@ export default function CatalogBrowser({ filters = {} }: {
                   aria-controls={panelId}
                   onClick={() => setOpenCategory(isOpen ? null : category)}
                 >
+                  <CatalogFamilyPhoto family={category} images={familyImages} />
                   <span className={styles.categoryCopy}>
                     <span className={styles.categoryEyebrow}>Категория</span>
                     <span className={styles.categoryTitle}>{category}</span>
@@ -411,8 +400,7 @@ export default function CatalogBrowser({ filters = {} }: {
                       {profiles.map((profile) => {
                         return <ProductProfileCard key={profile.key} profile={profile} onAdd={addToCart}
                           feedItems={feed.items}
-                          feedStatus={feed.status} snapshotAsOf={feed.catalog?.as_of ?? null}
-                          synthetic={feed.mode === "synthetic"} />;
+                          feedStatus={feed.status} />;
                       })}
                     </div>
                   </div>

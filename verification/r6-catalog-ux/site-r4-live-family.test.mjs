@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import products from "../../app/catalog/catalog-products.json";
+import { catalogFamilyPhotoKeys, catalogFamilyVisuals, selectCatalogFamilyImages } from "../../lib/site-family-images.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { correctedLarchName, familyName, matchesCatalogSelection } from "../../app/catalog/catalog-taxonomy.ts";
@@ -60,4 +63,21 @@ test("catalog joins photos after unique fresh variant matching: identical SKU/di
     [[withPhoto.sku, `/api/site/content/${imageId}`]]);
   assert.equal(after.products.some(({ sku }) => sku === outOfFeed.sku), false);
   assert.doesNotMatch(JSON.stringify(after.products), /Листвинница/u);
+});
+
+test("all catalog families have safe illustrated fallbacks and optional CMS family media", () => {
+  const used = [...new Set(products.products.map((product) => familyName(product.category)))];
+  assert.equal(catalogFamilyPhotoKeys.length, 14);
+  assert.equal(new Set(catalogFamilyPhotoKeys).size, 14);
+  assert.deepEqual(used.sort(), Object.keys(catalogFamilyVisuals).sort());
+  for (const { illustration } of Object.values(catalogFamilyVisuals)) {
+    assert.ok(existsSync(new URL(`../../public/images/${illustration}`, import.meta.url)), illustration);
+  }
+  const image = parsePublishedContent({
+    ok: true, version: 2, fields: {}, images: { "catalog.terrace-board.photo": imageId, "catalog.unapproved.photo": imageId, "home.heroPhoto": imageId },
+  });
+  assert.deepEqual(selectCatalogFamilyImages(image.images), { "catalog.terrace-board.photo": `/api/site/content/${imageId}` });
+  assert.equal(parsePublishedContent({
+    ok: true, version: 2, fields: {}, images: { "catalog.terrace-board.photo": "https://example.com/photo" },
+  }), null);
 });

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import HomeFamilyPicker from "./home-family-picker";
 import { catalogTasks } from "./catalog/catalog-taxonomy";
+import { selectCatalogFamilyImages } from "../lib/site-family-images";
 import defaults from "../lib/site-content-defaults.json";
 import { getPublishedContent } from "../lib/site-content";
 
@@ -59,7 +60,7 @@ export default async function Home() {
       </section>
       <HomeFamilyPicker pickerTitle={fields["home.pickerTitle"] ?? defaults["home.pickerTitle"]}
         pickerIntro={fields["home.pickerIntro"] ?? defaults["home.pickerIntro"]}
-        catalogTitle={fields["home.catalogTitle"] ?? defaults["home.catalogTitle"]}>
+        catalogTitle={fields["home.catalogTitle"] ?? defaults["home.catalogTitle"]} familyImages={selectCatalogFamilyImages(images)}>
       <section className="page-shell r4-tasks" aria-labelledby="r4-task-title">
         <h2 id="r4-task-title">{fields["home.tasksTitle"] ?? defaults["home.tasksTitle"]}</h2>
         <ul>{tasks.map(({ key, field, image }) => {

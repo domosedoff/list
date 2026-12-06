@@ -79,7 +79,7 @@ test("catalog shows the no-photo state and synthetic fixture is development-only
   assert.doesNotMatch(component, /FINISH_OPTIONS|Покраска|брашировка|Масло/u);
   assert.doesNotMatch(component, /next\/image|PROFILE_IMAGES|CATEGORY_IMAGES/u);
   assert.match(route, /process\.env\.NODE_ENV === "development" && process\.env\.LIST_SITE_SYNTHETIC_FIXTURE === "all"/u);
-  assert.match(component, /synthetic && process\.env\.NODE_ENV === "development"/u);
+  assert.match(component, /feed\.mode === "synthetic" && process\.env\.NODE_ENV === "development"/u);
 });
 
 test("Docker context excludes nested candidates and prunes synthetic fixture files before runtime copy", () => {

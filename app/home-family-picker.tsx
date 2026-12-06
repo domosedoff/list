@@ -1,27 +1,17 @@
 "use client";
 
-import Image from "next/image";
+import { CatalogFamilyPhoto } from "./catalog/catalog-family-photo";
+import type { CatalogFamilyImages } from "../lib/site-family-images";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { useSiteCatalog } from "./site-catalog";
 import { familyName } from "./catalog/catalog-taxonomy";
 import { filterPublishedProducts } from "../lib/site-checkout";
 
-const familyIllustrations: Record<string, string> = {
-  "Брусок": "larch-bar-illustration-20261124.png",
-  "Вагонка": "profile-wagon-larch-20261124.png",
-  "Имитация бруса": "profile-imitation-larch-20261124.png",
-  "Крепёж": "hardware-category-20261124.png",
-  "Паркетная доска": "profile-parquet-larch-20261124.png",
-  "Планкен": "profile-planken-straight-larch-20261124.png",
-  "Половая доска": "profile-flooring-larch-20261124.png",
-  "Рейка": "profile-decorative-larch-rail-20261124.png",
-};
-
 const sort = (a: string, b: string) => a.localeCompare(b, "ru");
 
-export default function HomeFamilyPicker({ pickerTitle, pickerIntro, catalogTitle, children }: {
-  pickerTitle: string; pickerIntro: string; catalogTitle: string; children: ReactNode;
+export default function HomeFamilyPicker({ pickerTitle, pickerIntro, catalogTitle, familyImages, children }: {
+  pickerTitle: string; pickerIntro: string; catalogTitle: string; familyImages: CatalogFamilyImages; children: ReactNode;
 }) {
   const feed = useSiteCatalog();
   const [material, setMaterial] = useState("");
@@ -51,11 +41,9 @@ export default function HomeFamilyPicker({ pickerTitle, pickerIntro, catalogTitl
         <Link className="text-link text-link-dark" href="/catalog">Весь каталог →</Link>
       </div>
       {families.length ? <ul>{families.map((name) => {
-        const illustration = Object.hasOwn(familyIllustrations, name) ? familyIllustrations[name] : null;
         return <li key={name}><Link className="r4-family" href={{ pathname: "/catalog", query: { family: name } }}>
           <div>{name} <span aria-hidden="true">↗</span></div>
-          {illustration && <figure><Image src={`/images/${illustration}`} alt="" fill sizes="(max-width: 650px) 24vw, 18vw" />
-            <figcaption>Иллюстрация</figcaption></figure>}
+          <CatalogFamilyPhoto family={name} images={familyImages} />
         </Link></li>;
       })}</ul> : <p role="status">{feed.status === "loading" ? "Загружаем актуальный каталог…" : "Сейчас нет доступных позиций для показа."}</p>}
     </section>

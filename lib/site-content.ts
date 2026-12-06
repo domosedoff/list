@@ -1,4 +1,5 @@
 /** Server-side content adapter. This is separate from retail, stock validation, and checkout. */
+import { catalogFamilyPhotoKeys } from "./site-family-images";
 import { getSitePublicationConfig } from "./site-public-api";
 
 const fieldKeys = [
@@ -15,6 +16,7 @@ const fieldKeys = [
 const imageKeys = [
   "home.heroPhoto", "home.lumberPhoto", "home.facadePhoto",
   "home.finishingPhoto", "home.finishPhoto", "finishing.photo",
+  ...catalogFamilyPhotoKeys,
 ] as const;
 
 type FieldKey = typeof fieldKeys[number];
