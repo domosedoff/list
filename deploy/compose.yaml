@@ -22,6 +22,8 @@ services:
       traefik.http.routers.listvennitsa-site.entrypoints: websecure
       traefik.http.routers.listvennitsa-site.tls: "true"
       traefik.http.routers.listvennitsa-site.tls.certresolver: myresolver
+      traefik.http.routers.listvennitsa-site.middlewares: listvennitsa-noindex@docker
+      traefik.http.middlewares.listvennitsa-noindex.headers.customresponseheaders.X-Robots-Tag: noindex
       traefik.http.services.listvennitsa-site.loadbalancer.server.port: "3000"
     security_opt:
       - no-new-privileges:true
