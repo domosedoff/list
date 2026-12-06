@@ -10,7 +10,7 @@ const compile = (code) => stripTypeScriptTypes(code, { mode: "strip" })
   .replace(/^import .*?;\n/gmu, "")
   .replace(/^export /gmu, "");
 
-function simulate(responses) {
+function simulate(responses, { wallSkew = 0, dateOffset = -1_000 } = {}) {
   const start = Date.parse("2026-12-05T00:00:00Z");
   let now = start, state, cleanup, id = 0, calls = 0;
   const queue = new Map();
@@ -26,7 +26,7 @@ function simulate(responses) {
   const doc = { ...events(), visibilityState: "visible" };
   const nav = { onLine: true };
   const ctx = {
-    navigator: nav, document: doc, window: win, AbortController, Date: class extends Date { static now() { return now; } },
+    navigator: nav, document: doc, window: win, AbortController, Date: class extends Date { static now() { return now + wallSkew; } }, performance: { now: () => now - start },
     useState(initial) { state = initial; return [state, (next) => { state = typeof next === "function" ? next(state) : next; }]; },
     useEffect(effect) { cleanup = effect(); },
     fetch: async (url) => {
@@ -34,11 +34,11 @@ function simulate(responses) {
       assert.equal(url, "/api/site/catalog");
       const next = responses.shift();
       if (!next) throw Error("test feed unavailable");
-      return { ok: true, json: async () => next(now) };
+      return { ok: true, headers: { get: (name) => name === "date" && dateOffset !== null ? new Date(now + dateOffset).toUTCString() : null }, json: async () => next(now) };
     }
   };
   const settle = async () => { for (let j = 0; j < 8; j++) await Promise.resolve(); };
-  runInNewContext(compile(freshnessSource) + compile(viewSource) + "\nuseSiteCatalog();", ctx);
+  runInNewContext("Object.hasOwn = undefined;\n" + compile(freshnessSource) + compile(viewSource) + "\nuseSiteCatalog();", ctx);
   return {
     async advance(ms) {
       const end = now + ms;
@@ -133,5 +133,44 @@ test("a temporary failure on first load retries before displaying an error", asy
     await sim.advance(1);
     assert.equal(sim.calls, 2);
     assert.equal(sim.state.status, "fresh");
+  } finally { sim.cleanup(); }
+});
+
+test("opening and refreshing catalog uses server time even when the visitor clock is ten minutes off", async () => {
+  for (const wallSkew of [-600_000, 600_000]) {
+    const sim = simulate([fresh("first"), fresh("second")], { wallSkew, dateOffset: 0 });
+    try {
+      await sim.advance(0);
+      assert.equal(sim.state.status, "fresh");
+      assert.equal(sim.state.catalog.items[0].sku, "first");
+      await sim.advance(43_999);
+      assert.equal(sim.calls, 1);
+      await sim.advance(1);
+      assert.equal(sim.calls, 2);
+      assert.equal(sim.state.catalog.items[0].sku, "second");
+    } finally { sim.cleanup(); }
+  }
+});
+
+test("a stale refresh cannot prematurely erase a still-valid catalog", async () => {
+  const stale = (now) => ({ mode: "live", catalog: {
+    freshness: "stale", as_of: new Date(now - 90_000).toISOString(),
+    valid_until: new Date(now - 30_000).toISOString(), items: []
+  }, products: [] });
+  const sim = simulate([fresh("still-valid"), stale, fresh("restored")]);
+  try {
+    await sim.advance(45_000);
+    assert.equal(sim.state.catalog.items[0].sku, "still-valid");
+    await sim.advance(2_000);
+    assert.equal(sim.state.catalog.items[0].sku, "restored");
+  } finally { sim.cleanup(); }
+});
+
+test("no prices are accepted without a response timestamp", async () => {
+  const sim = simulate([fresh("first"), fresh("second")], { dateOffset: null });
+  try {
+    await sim.advance(2_000);
+    assert.equal(sim.state.status, "error");
+    assert.equal(sim.state.products.length, 0);
   } finally { sim.cleanup(); }
 });

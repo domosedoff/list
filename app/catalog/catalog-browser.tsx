@@ -11,6 +11,7 @@ import { CatalogFamilyPhoto } from "./catalog-family-photo";
 import type { CatalogFamilyImages } from "../../lib/site-family-images";
 import { photosForVariant } from "./variant-photos";
 import styles from "./catalog.module.css";
+import { businessPhone } from "../../lib/business-phone";
 
 type CatalogProduct = SiteCatalogProduct;
 type ProductProfile = {
@@ -282,7 +283,7 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
   familyImages?: CatalogFamilyImages;
 }) {
   const { task, family, material } = filters;
-  const taskTitle = task && Object.hasOwn(catalogTasks, task) ? catalogTasks[task as CatalogTask].title : null;
+  const taskTitle = task && Object.prototype.hasOwnProperty.call(catalogTasks, task) ? catalogTasks[task as CatalogTask].title : null;
   const activeFilters = Boolean(taskTitle || family || material);
   const feed = useSiteCatalog();
   const [query, setQuery] = useState("");
@@ -363,8 +364,8 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
       {feed.mode === "synthetic" && process.env.NODE_ENV === "development" && (
         <p className={styles.syntheticBanner} role="status">ЛОКАЛЬНЫЙ ТЕСТ: показаны синтетические позиции и цены; CRM и ERP не изменяются.</p>
       )}
-      {feed.status === "stale" && <p className={styles.feedBanner} role="status">Данные о ценах устарели. Цены временно не отображаются.</p>}
-      {feed.status === "error" && <p className={styles.feedBanner} role="status">Цены временно недоступны.</p>}
+
+
       {lastAdded && (
         <p className={styles.addStatus} role="status">
           Добавлено: <strong>{lastAdded}</strong> · <Link href="/cart">Открыть корзину</Link>
@@ -421,11 +422,11 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
           })}
         </div>
       ) : (
-        <p className={styles.emptyState}>
+        <p className={styles.emptyState} role="status">
           {feed.status === "loading"
             ? "Загружаем актуальный каталог…"
             : feed.status !== "fresh" || !feed.mode
-              ? "Каталог временно недоступен."
+              ? <>Не удалось обновить цены и наличие. Попробуем снова автоматически. Если нужно уточнить товар сейчас, позвоните: <a href={businessPhone.href}>{businessPhone.label}</a>.</>
               : taskTitle && !normalizedQuery ? "В этом направлении пока нет опубликованных позиций."
                 : normalizedQuery
                 ? "По запросу ничего не найдено. Попробуйте изменить запрос."

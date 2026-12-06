@@ -49,7 +49,7 @@ export const catalogTasks = {
 export type CatalogTask = keyof typeof catalogTasks;
 export function familyName(category: string): string {
   const display = displayCategory(category);
-  return Object.hasOwn(families, display) ? families[display] : display;
+  return Object.prototype.hasOwnProperty.call(families, display) ? families[display] : display;
 }
 
 export function correctedLarchName(value: string): string {
@@ -60,7 +60,7 @@ export function matchesCatalogSelection(
   product: CatalogProductIdentity & { species: string | null },
   filters: { task?: string; family?: string; material?: string },
 ): boolean {
-  const task = filters.task && Object.hasOwn(catalogTasks, filters.task) ? catalogTasks[filters.task as CatalogTask] : null;
+  const task = filters.task && Object.prototype.hasOwnProperty.call(catalogTasks, filters.task) ? catalogTasks[filters.task as CatalogTask] : null;
   return (!task || (task.categories as readonly string[]).includes(product.category))
     && (!filters.family || familyName(product.category) === filters.family)
     && (!filters.material || correctedLarchName(product.species ?? "") === correctedLarchName(filters.material));

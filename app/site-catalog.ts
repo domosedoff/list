@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { PublicSiteCatalog, PublicSiteCatalogItem } from "../lib/site-public-api";
-import { expireSnapshotState, remainingSnapshotLifetimeMs, scheduleSnapshotExpiry, snapshotRefreshAt, visibleSnapshotItems } from "../lib/site-freshness";
+import { expireSnapshotState, scheduleSnapshotExpiry, snapshotRefreshAt, visibleSnapshotItems } from "../lib/site-freshness";
 
 export type SiteCatalogProduct = {
   sku: string;
@@ -34,7 +34,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function exactKeys(value: Record<string, unknown>, keys: string[]): boolean {
   const actual = Object.keys(value);
-  return actual.length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+  return actual.length === keys.length && keys.every((key) => Object.prototype.hasOwnProperty.call(value, key));
 }
 
 function validBrowserCatalog(value: unknown): value is PublicSiteCatalog {
@@ -59,7 +59,7 @@ function validBrowserProducts(value: unknown): value is SiteCatalogProduct[] {
   if (!Array.isArray(value) || value.length > 1000) return false;
   return value.every((item) => isRecord(item) && exactKeys(item, [
     "sku", "kind", "category", "title", "species", "dimensions", "lengthM", "lengthLabel", "grade", "unit", "specs",
-    ...(Object.hasOwn(item, "photo") ? ["photo"] : []),
+    ...(Object.prototype.hasOwnProperty.call(item, "photo") ? ["photo"] : []),
   ])
     && (item.photo === undefined || (typeof item.photo === "string"
       && /^\/api\/site\/content\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(item.photo)))
@@ -86,6 +86,15 @@ export function useSiteCatalog() {
     let refreshAt = 0;
     let lastStartedAt = -Infinity;
     let retriedSinceSuccess = false;
+    // Use elapsed time, not the visitor's calendar clock. Wall elapsed also covers browsers
+    // whose performance clock can pause during device sleep.
+    const startedWall = Date.now();
+    const startedMonotonic = performance.now();
+    let elapsed = 0;
+    function clock() {
+      elapsed = Math.max(elapsed, performance.now() - startedMonotonic, Date.now() - startedWall);
+      return elapsed;
+    }
 
     function clearRefresh() {
       if (refreshTimer !== undefined) window.clearTimeout(refreshTimer);
@@ -93,12 +102,12 @@ export function useSiteCatalog() {
     }
 
     function expireCurrent() {
-      if (disposed || !currentDeadline || Date.now() < currentDeadline) return;
+      if (disposed || !currentDeadline || clock() < currentDeadline) return;
       const deadline = currentDeadline;
       currentDeadline = 0;
       setFeed((current) => {
         if (current.status !== "fresh") return current;
-        const expired = expireSnapshotState(current, deadline, Date.now(), current.mode);
+        const expired = expireSnapshotState(current, deadline, clock(), current.mode);
         return expired.status === "stale" ? { ...expired, products: [] } as FeedState : current;
       });
     }
@@ -106,7 +115,7 @@ export function useSiteCatalog() {
     function armRefresh() {
       clearRefresh();
       if (!disposed && document.visibilityState !== "hidden" && navigator.onLine !== false) {
-        refreshTimer = window.setTimeout(resume, Math.max(0, refreshAt - Date.now()));
+        refreshTimer = window.setTimeout(resume, Math.max(0, refreshAt - clock()));
       }
     }
 
@@ -117,18 +126,18 @@ export function useSiteCatalog() {
         return;
       }
       if (disposed || inflight) return;
-      if (Date.now() >= refreshAt) void load();
+      if (clock() >= refreshAt) void load();
       else armRefresh();
     }
 
     async function load() {
       if (disposed || inflight) return;
       clearRefresh();
-      lastStartedAt = Date.now();
+      lastStartedAt = clock();
       const controller = new AbortController();
       inflight = controller;
       const timeout = window.setTimeout(() => controller.abort(), 10_000);
-      let nextRefresh = Date.now() + 15_000;
+      let nextRefresh = clock() + 15_000;
       let retrySoon = false;
       try {
         const response = await fetch("/api/site/catalog", { cache: "no-store", credentials: "same-origin", signal: controller.signal });
@@ -143,34 +152,32 @@ export function useSiteCatalog() {
         const mode = value.mode as FeedState["mode"];
         const asOf = Date.parse(catalog.as_of ?? "");
         const validUntil = Date.parse(catalog.valid_until ?? "");
-        if (catalog.freshness === "stale" || (Number.isFinite(validUntil) && remainingSnapshotLifetimeMs(validUntil, Date.now()) <= 0)) {
-          cancelExpiry?.();
-          currentDeadline = 0;
-          setFeed({ status: "stale", mode, catalog: null, products: [] });
-          retriedSinceSuccess = false;
-          return;
-        }
-        if (!Number.isFinite(asOf) || !Number.isFinite(validUntil) || asOf > validUntil || catalog.items.some((item) => !item.sku)) {
+        const receivedAt = clock();
+        const serverDate = Date.parse(response.headers.get("date") ?? "");
+        // HTTP Date has whole-second precision. Discount a second and the full round trip.
+        const remaining = validUntil - serverDate - 1_000 - (receivedAt - lastStartedAt);
+        if (catalog.freshness !== "fresh" || !Number.isFinite(asOf) || !Number.isFinite(remaining)
+          || asOf >= validUntil || remaining <= 0 || catalog.items.some((item) => !item.sku)) {
           throw new Error("catalog_unavailable");
         }
         retriedSinceSuccess = false;
         cancelExpiry?.();
-        currentDeadline = validUntil;
+        currentDeadline = receivedAt + remaining;
         setFeed({ status: "fresh", mode, catalog, products });
         cancelExpiry = scheduleSnapshotExpiry(
-          validUntil,
-          () => Date.now(),
+          currentDeadline,
+          () => clock(),
           (callback, delayMs) => window.setTimeout(callback, delayMs),
           (handle) => window.clearTimeout(handle),
           expireCurrent,
         );
-        nextRefresh = snapshotRefreshAt(validUntil, Date.now());
+        nextRefresh = snapshotRefreshAt(currentDeadline, receivedAt);
       } catch {
         if (!disposed) {
           expireCurrent();
           retrySoon = !retriedSinceSuccess;
           retriedSinceSuccess = true;
-          nextRefresh = Date.now() + (retrySoon ? 2_000 : 15_000);
+          nextRefresh = clock() + (retrySoon ? 2_000 : 15_000);
           if (!currentDeadline && !retrySoon) {
             setFeed((current) => current.status === "stale" ? current : { status: "error", mode: null, catalog: null, products: [] });
           }
