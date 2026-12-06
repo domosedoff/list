@@ -9,6 +9,7 @@ import { filterPublishedProducts, findPublishedVariant, formatRetailPrice } from
 import type { PublicSiteCatalogItem } from "../../lib/site-public-api";
 import { CatalogFamilyPhoto } from "./catalog-family-photo";
 import type { CatalogFamilyImages } from "../../lib/site-family-images";
+import { photosForVariant } from "./variant-photos";
 import styles from "./catalog.module.css";
 
 type CatalogProduct = SiteCatalogProduct;
@@ -77,7 +78,7 @@ function ProductProfileCard({
   if (!selected) return null;
 
   const feedItem = findPublishedVariant(feedItems, selected);
-  const photo = feedItem ? selected.photo : undefined;
+  const photos = feedStatus === "fresh" && feedItem ? photosForVariant(selected, variants) : [];
 
   const speciesOptions = [...new Set(variants.map((variant) => variant.species ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru", { numeric: true }));
   const selectedSpecies = selected.species ?? "";
@@ -255,11 +256,21 @@ function ProductProfileCard({
 
         <button className={styles.addButton} type="button" disabled={!canAdd} onClick={addToCart}>Добавить в корзину</button>
       </div>
-      <aside className={styles.productPhoto} aria-label="Фотография точного варианта">
-        {photo ? <img key={photo} className={styles.skuPhoto} src={photo} alt={`Фото товара ${selected.sku}`} loading="lazy" /> : <>
+      <aside className={styles.productPhoto} aria-label="Фотографии выбранного товара">
+        {photos.length ? (
+          <div className={styles.variantGallery}>
+            {photos.map(({ src, exact }) => (
+              <figure className={styles.variantPhoto} key={src}>
+                <img className={styles.skuPhoto} src={src}
+                  alt={exact ? `Фото товара ${selected.sku}` : `Фото: ${selected.species}, сорт ${selected.grade}`} loading="lazy" />
+                <figcaption>{exact ? "Фото выбранного артикула" : "Фото породы и сорта, другой размер"}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : <>
           <span className={styles.photoMark} aria-hidden="true">＋</span>
           <strong>Фото пока нет</strong>
-          <p>Подтверждённое фото этой позиции ещё не добавлено.</p>
+          <p>Для выбранного варианта фото ещё не добавлено.</p>
         </>}
       </aside>
     </article>

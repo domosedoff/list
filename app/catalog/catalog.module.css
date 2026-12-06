@@ -847,9 +847,10 @@
   height: auto;
 }
 .categoryTitle { overflow-wrap: anywhere; }
-.profileGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.productCard { grid-template-columns: minmax(0, 1fr); }
-.productPhoto { min-height: 120px; }
+.variantGallery { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.variantPhoto { min-width: 0; margin: 0; }
+.variantPhoto:first-child { grid-column: 1 / -1; }
+.variantPhoto figcaption { color: var(--ink-soft); font-size: .78rem; }
 .lengthPriceRow {
   display: flex;
   gap: .9rem;
