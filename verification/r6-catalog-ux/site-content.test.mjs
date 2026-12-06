@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { getPublishedContent, handleSiteContentMedia, parsePublishedContent } from "../../lib/site-content.ts";
+import { resolveBusinessPhone } from "../../lib/business-phone.ts";
 import { GET } from "../../app/api/site/content/[assetId]/route.ts";
 
 const id = "dba4f6be-9ff9-4fa0-bf19-b328ef338ffb";
@@ -143,7 +144,7 @@ test("renderers use live content, built-in copy/image fallbacks, and keep origin
     page("page.tsx"), page("finishing/page.tsx"), page("delivery/page.tsx"), page("contacts/page.tsx"),
   ]);
   for (const source of [home, finishing, delivery, contacts]) {
-    assert.match(source, /await getPublishedContent\(\)/);
+    assert.match(source, /await getPageContent\(\)/);
     assert.match(source, /export const dynamic = "force-dynamic"/);
     assert.doesNotMatch(source, /dangerouslySetInnerHTML|kb\.complexmedia|LIST_SITE_PUBLIC_ID/);
     assert.match(source, /href="\/request/);
@@ -156,5 +157,19 @@ test("renderers use live content, built-in copy/image fallbacks, and keep origin
   assert.match(delivery, /fields\["delivery.title"\] \?\? <>Маршрут/);
   assert.match(delivery, /<DeliveryCalculator rate=\{deliveryRateRubPerKm\}/);
   assert.match(contacts, /fields\["contacts.title"\] \?\? <>Склад/);
-  assert.match(contacts, /<h2>Склад 41-й км<\/h2>/);
+  assert.match(contacts, /fields\["contacts.warehouse"\] \?\? defaults\["contacts.warehouse"\]/);
+  const template = JSON.parse(await readFile(new URL("../../lib/site-content-defaults.json", import.meta.url), "utf8"));
+  assert.equal(template["contacts.warehouse"], "Склад 41-й км");
+});
+
+
+test("publishes safe CMS contact, SEO, and media fields while retaining the default phone", () => {
+  const values = { "site.phone": "8 (999) 555-12-34", "seo.homeTitle": "<i>Текст</i>", "contacts.visit": "Будни, 9–18" };
+  const photos = { "site.headerLogo": id, "contacts.photo": id, "delivery.photo": id, "catalog.oilCard.photo": id };
+  const content = parsePublishedContent(publish(values, photos));
+  assert.deepEqual(content.fields, values);
+  for (const key of Object.keys(photos)) assert.equal(content.images[key], "/api/site/content/" + id);
+  assert.deepEqual(resolveBusinessPhone(content.fields["site.phone"]), { label: values["site.phone"], href: "tel:+79995551234" });
+  assert.equal(resolveBusinessPhone("javascript:79995551234").href, "tel:+79689614141");
+  assert.equal(resolveBusinessPhone(undefined).href, "tel:+79689614141");
 });

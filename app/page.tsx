@@ -4,7 +4,8 @@ import HomeFamilyPicker from "./home-family-picker";
 import { catalogTasks } from "./catalog/catalog-taxonomy";
 import { selectCatalogFamilyImages } from "../lib/site-family-images";
 import defaults from "../lib/site-content-defaults.json";
-import { getPublishedContent } from "../lib/site-content";
+import { getPageContent } from "../lib/site-content";
+import { resolveBusinessPhone } from "../lib/business-phone";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,7 @@ const tasks = [
 ] as const;
 
 export default async function Home() {
-  const { fields, images } = await getPublishedContent();
+  const { fields, images } = await getPageContent();
   const hero = images["home.heroPhoto"];
   return (
     <main className="site-home">
@@ -60,7 +61,8 @@ export default async function Home() {
       </section>
       <HomeFamilyPicker pickerTitle={fields["home.pickerTitle"] ?? defaults["home.pickerTitle"]}
         pickerIntro={fields["home.pickerIntro"] ?? defaults["home.pickerIntro"]}
-        catalogTitle={fields["home.catalogTitle"] ?? defaults["home.catalogTitle"]} familyImages={selectCatalogFamilyImages(images)}>
+        catalogTitle={fields["home.catalogTitle"] ?? defaults["home.catalogTitle"]} familyImages={selectCatalogFamilyImages(images)} phone={resolveBusinessPhone(fields["site.phone"])}
+        oilPhoto={images["catalog.oilCard.photo"]} brushPhoto={images["catalog.brushCard.photo"]}>
       <section className="page-shell r4-tasks" aria-labelledby="r4-task-title">
         <h2 id="r4-task-title">{fields["home.tasksTitle"] ?? defaults["home.tasksTitle"]}</h2>
         <ul>{tasks.map(({ key, field, image }) => {

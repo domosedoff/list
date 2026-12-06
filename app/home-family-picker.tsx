@@ -3,6 +3,7 @@
 import { CatalogFamilyPhoto } from "./catalog/catalog-family-photo";
 import { OilProductCards } from "./catalog/oil-product-cards";
 import { oilPriceList } from "./catalog/oil-price-list";
+import type { BusinessPhone } from "../lib/business-phone";
 import type { CatalogFamilyImages } from "../lib/site-family-images";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
@@ -12,8 +13,8 @@ import { filterPublishedProducts } from "../lib/site-checkout";
 
 const sort = (a: string, b: string) => a.localeCompare(b, "ru");
 
-export default function HomeFamilyPicker({ pickerTitle, pickerIntro, catalogTitle, familyImages, children }: {
-  pickerTitle: string; pickerIntro: string; catalogTitle: string; familyImages: CatalogFamilyImages; children: ReactNode;
+export default function HomeFamilyPicker({ pickerTitle, pickerIntro, catalogTitle, familyImages, phone, oilPhoto, brushPhoto, children }: {
+  pickerTitle: string; pickerIntro: string; catalogTitle: string; familyImages: CatalogFamilyImages; phone?: BusinessPhone; oilPhoto?: string; brushPhoto?: string; children: ReactNode;
 }) {
   const feed = useSiteCatalog();
   const [material, setMaterial] = useState("");
@@ -40,7 +41,7 @@ export default function HomeFamilyPicker({ pickerTitle, pickerIntro, catalogTitl
       })}</ul>
       <div id="home-oil-cards" hidden={!showOil}>
         {showOil && <>
-          <OilProductCards rows={oilPriceList} />
+          <OilProductCards rows={oilPriceList} phone={phone} oilPhoto={oilPhoto} brushPhoto={brushPhoto} />
           <Link className="text-link text-link-dark" href={{ pathname: "/catalog", query: { family: "Масло" } }}>Открыть раздел «Масло» в каталоге →</Link>
         </>}
       </div>

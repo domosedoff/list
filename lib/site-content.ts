@@ -1,8 +1,39 @@
 /** Server-side content adapter. This is separate from retail, stock validation, and checkout. */
+import { cache } from "react";
 import { catalogFamilyPhotoKeys } from "./site-family-images";
 import { getSitePublicationConfig } from "./site-public-api";
 
 const fieldKeys = [
+  "site.phone",
+  "site.footerText",
+  "site.requestButton",
+  "seo.homeTitle",
+  "seo.homeDescription",
+  "seo.catalogTitle",
+  "seo.catalogDescription",
+  "seo.contactsTitle",
+  "seo.contactsDescription",
+  "seo.deliveryTitle",
+  "seo.deliveryDescription",
+  "seo.finishingTitle",
+  "seo.finishingDescription",
+  "catalog.title",
+  "catalog.intro",
+  "contacts.eyebrow",
+  "contacts.warehouse",
+  "contacts.visit",
+  "delivery.eyebrow",
+  "delivery.detail",
+  "finishing.eyebrow",
+  "finishing.processTitle",
+  "finishing.processIntro",
+  "finishing.step1Title",
+  "finishing.step1Text",
+  "finishing.step2Title",
+  "finishing.step2Text",
+  "finishing.step3Title",
+  "finishing.step3Text",
+  "finishing.priceNote",
   "home.pickerTitle", "home.pickerIntro", "home.tasksTitle", "home.catalogTitle",
   "home.terraceTitle", "home.terraceBody", "home.indoorFloorTitle", "home.indoorFloorBody",
   "home.facadeTaskTitle", "home.facadeTaskBody", "home.ceilingTitle", "home.ceilingBody",
@@ -14,6 +45,12 @@ const fieldKeys = [
   "contacts.title", "contacts.intro",
 ] as const;
 const imageKeys = [
+  "site.headerLogo",
+  "site.footerLogo",
+  "delivery.photo",
+  "contacts.photo",
+  "catalog.oilCard.photo",
+  "catalog.brushCard.photo",
   "home.heroPhoto", "home.lumberPhoto", "home.facadePhoto",
   "home.finishingPhoto", "home.finishPhoto", "finishing.photo",
   ...catalogFamilyPhotoKeys,
@@ -173,3 +210,6 @@ export async function handleSiteContentMedia(assetId: string, fetcher: typeof fe
     ? new Response(image.bytes, { headers: { ...headers, "Content-Type": image.type, "Content-Length": String(image.bytes.length) } })
     : notFound();
 }
+
+// Share one CMS read between the layout, metadata and page during the same render.
+export const getPageContent = cache(() => getPublishedContent());

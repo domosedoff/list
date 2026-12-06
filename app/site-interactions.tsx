@@ -5,16 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { businessPhone } from "../lib/business-phone";
 
-export function SiteHeader() {
+export function SiteHeader({ phone = businessPhone, logo, requestLabel = "Запросить подбор" }: {
+  phone?: typeof businessPhone; logo?: string; requestLabel?: string;
+} = {}) {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand brand-header" href="/" aria-label="Лиственница — на главную" onClick={() => setOpen(false)}>
-          <Image className="brand-logo" src="/images/tonles-logo-slogan-header.svg" alt="" width={624} height={216} unoptimized />
+          <Image className="brand-logo" src={logo ?? "/images/tonles-logo-slogan-header.svg"} alt="" width={624} height={216} unoptimized />
         </Link>
-        <a className="business-phone header-phone" href={businessPhone.href}>{businessPhone.label}</a>
+        <a className="business-phone header-phone" href={phone.href}>{phone.label}</a>
         <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="main-nav" aria-label={open ? "Закрыть меню" : "Открыть меню"} onClick={() => setOpen(!open)}>
           <span></span><span></span>
         </button>
@@ -24,7 +26,7 @@ export function SiteHeader() {
           <Link href="/delivery" onClick={() => setOpen(false)}>Доставка</Link>
           <Link href="/contacts" onClick={() => setOpen(false)}>Контакты</Link>
           <Link href="/cart" onClick={() => setOpen(false)}>Корзина</Link>
-          <Link className="nav-cta" href="/request" onClick={() => setOpen(false)}>Запросить подбор</Link>
+          <Link className="nav-cta" href="/request" onClick={() => setOpen(false)}>{requestLabel}</Link>
         </nav>
       </div>
     </header>

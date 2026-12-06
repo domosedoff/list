@@ -280,9 +280,11 @@ function ProductProfileCard({
   );
 }
 
-export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
+export default function CatalogBrowser({ filters = {}, familyImages = {}, phone = businessPhone, title = "Каталог",
+  intro = "Выберите категорию, затем профиль, породу, сорт и размер.", oilPhoto, brushPhoto }: {
   filters?: { task?: string; family?: string; material?: string };
   familyImages?: CatalogFamilyImages;
+  phone?: typeof businessPhone; title?: string; intro?: string; oilPhoto?: string; brushPhoto?: string;
 }) {
   const { task, family: requestedFamily, material } = filters;
   const family = requestedFamily && familyName(requestedFamily);
@@ -390,18 +392,18 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
       )}
 
       <div className={styles.catalogHeading}>
-        <h1>{taskTitle ?? family ?? "Каталог"}</h1>
+        <h1>{taskTitle ?? family ?? title}</h1>
         <p className={styles.resultCount} aria-live="polite">
           Категорий: <strong>{categoryCount}</strong>
           {feed.status === "fresh" && <> · вариантов из каталога: <strong>{variantCount}</strong></>}
         </p>
       </div>
       {activeFilters && <p><Link href="/catalog">Показать весь каталог</Link></p>}
-      <p className={styles.catalogIntro}>Выберите категорию, затем профиль, породу, сорт и размер.</p>
+      <p className={styles.catalogIntro}>{intro}</p>
       {categories.length > 0 && feed.status !== "fresh" && family !== "Масло" && (
         <p className={styles.catalogIntro} role="status">{feed.status === "loading"
           ? "Загружаем актуальные цены и наличие…"
-          : <>Не удалось обновить цены и наличие. Попробуем снова автоматически. Уточнить товар: <a href={businessPhone.href}>{businessPhone.label}</a>.</>}
+          : <>Не удалось обновить цены и наличие. Попробуем снова автоматически. Уточнить товар: <a href={phone.href}>{phone.label}</a>.</>}
         </p>
       )}
 
@@ -441,7 +443,7 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
                 {isOpen && (
                   <div className={styles.categoryPanel} id={panelId}>
                     {category === "Масло" ? (
-                      <OilProductCards rows={oilRows} />
+                      <OilProductCards rows={oilRows} phone={phone} oilPhoto={oilPhoto} brushPhoto={brushPhoto} />
                     ) : profiles.length ? <>
                       {options.length > 1 && <div role="group" aria-label="Выбор профиля" className={styles.subtypeFilter}>
                         {[{ label: "" }, ...options].map(({ label }) => <button key={label} type="button" aria-pressed={currentSubtype === label}
@@ -470,7 +472,7 @@ export default function CatalogBrowser({ filters = {}, familyImages = {} }: {
           {feed.status === "loading"
             ? "Загружаем актуальный каталог…"
             : feed.status !== "fresh" || !feed.mode
-              ? <>Не удалось обновить цены и наличие. Попробуем снова автоматически. Если нужно уточнить товар сейчас, позвоните: <a href={businessPhone.href}>{businessPhone.label}</a>.</>
+              ? <>Не удалось обновить цены и наличие. Попробуем снова автоматически. Если нужно уточнить товар сейчас, позвоните: <a href={phone.href}>{phone.label}</a>.</>
               : taskTitle && !normalizedQuery ? "В этом направлении пока нет опубликованных позиций."
                 : normalizedQuery
                 ? "По запросу ничего не найдено. Попробуйте изменить запрос."
