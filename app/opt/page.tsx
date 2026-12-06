@@ -3,6 +3,7 @@ import { findPublishedVariant } from "../../lib/site-checkout";
 import { getPublicWholesaleCatalog } from "../../lib/site-public-api";
 import { correctedLarchName, displayCategory, familyName, isPublicCatalogCategory, sortCatalogFamilies } from "../catalog/catalog-taxonomy";
 import products from "../catalog/catalog-products.json";
+import CategorySelect from "./category-select";
 import styles from "./opt.module.css";
 
 export const dynamic = "force-dynamic";
@@ -46,9 +47,7 @@ export default async function WholesalePage({ searchParams }: {
       : <>
         <form className={styles.filters} method="get">
           <label>Поиск по материалу, сорту или артикулу<input type="search" name="q" defaultValue={query} maxLength={120} /></label>
-          <label>Категория<select name="family" defaultValue={family}><option value="">Все категории</option>
-            {families.map((name) => <option key={name}>{name}</option>)}
-          </select></label>
+          <label>Категория<CategorySelect key={family} family={family} families={families} /></label>
           <button type="submit">Найти</button>
         </form>
         <p role="status">Позиций: {filtered.length} из {rows.length}</p>
