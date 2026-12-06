@@ -741,3 +741,36 @@ h1 em, h2 em { color: var(--clay); font-weight: 400; }
   .cookie-notice { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; width: auto; grid-template-columns: 1fr; gap: 13px; padding: 15px; }
   .cookie-notice-actions { justify-content: space-between; }
 }
+
+/* r4 storefront: existing branding, short hero, then live catalog entry points. */
+.r4-hero { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(16px, 4vw, 54px); border-radius: 24px; overflow: hidden; background: var(--forest-deep); color: var(--white); }
+.r4-hero-copy { padding: clamp(24px, 5vw, 72px); }
+.r4-hero-copy h1 { color: inherit; margin-block: 0 .3em; font-size: clamp(2.4rem, 5vw, 5rem); overflow-wrap: anywhere; }
+.r4-hero-copy .eyebrow, .r4-hero-copy > p { color: #dce6d7; }
+.r4-hero-copy .button { margin-top: 14px; }
+.r4-hero-image, .r4-task figure, .r4-family figure { position: relative; margin: 0; min-height: 210px; }
+.r4-hero-image img, .r4-task img, .r4-family img { object-fit: cover; }
+.r4-hero-image figcaption, .r4-task figcaption, .r4-family figcaption { position: absolute; inset: auto 8px 8px auto; color: #fff; background: #14291f; border-radius: 6px; padding: 3px 7px; font-size: .75rem; }
+.r4-picker, .r4-families, .r4-tasks { margin-block: clamp(28px, 6vw, 70px); }
+.r4-picker { border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px, 4vw, 36px); }
+.r4-picker form { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 12px; }
+.r4-picker label, .r4-picker select { display: block; width: 100%; min-width: 0; }
+.r4-picker select { margin-top: 5px; min-height: 44px; background: #fff; color: #17271e; border: 1px solid #828e86; border-radius: 8px; padding-inline: 10px; font: inherit; }
+.r4-section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.r4-tasks ul, .r4-families ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; }
+.r4-family, .r4-task { display: flex; justify-content: space-between; height: 100%; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); background: #fff; text-decoration: none; overflow: hidden; }
+.r4-family > div, .r4-task > div { padding: 16px; overflow-wrap: anywhere; }
+.r4-task h3 { font-size: 1.18rem; margin-bottom: .4em; }
+.r4-task p { margin-bottom: .65em; }
+.r4-task figure, .r4-family figure { width: 43%; flex: none; min-height: 125px; }
+.r4-family:hover, .r4-task:hover { border-color: #53694f; background: #f5f7f0; }
+.r4-family:focus-visible, .r4-task:focus-visible { outline-offset: 3px; }
+@media (max-width: 900px) {
+  .r4-tasks ul, .r4-families ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .r4-hero, .r4-picker form, .r4-tasks ul { grid-template-columns: 1fr; }
+  .r4-hero-image { min-height: 180px; }
+  .r4-family { display: grid; grid-template-columns: 1fr; }
+  .r4-family figure { width: 100%; min-height: 95px; }
+}

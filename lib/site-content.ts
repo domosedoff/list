@@ -2,6 +2,10 @@
 import { getSitePublicationConfig } from "./site-public-api";
 
 const fieldKeys = [
+  "home.pickerTitle", "home.pickerIntro", "home.tasksTitle", "home.catalogTitle",
+  "home.terraceTitle", "home.terraceBody", "home.indoorFloorTitle", "home.indoorFloorBody",
+  "home.facadeTaskTitle", "home.facadeTaskBody", "home.ceilingTitle", "home.ceilingBody",
+  "home.falseBeamsTitle", "home.falseBeamsBody",
   "home.eyebrow", "home.title", "home.intro", "home.heroAlt",
   "home.lumberTitle", "home.lumberDescription", "home.facadeTitle", "home.facadeDescription",
   "home.finishingTitle", "home.finishingDescription", "home.finishTitle", "home.finishBody",
@@ -18,9 +22,10 @@ type ImageKey = typeof imageKeys[number];
 type SiteContent = {
   fields: Partial<Record<FieldKey, string>>;
   images: Partial<Record<ImageKey, string>>;
+  skuImages?: Record<string, string>;
 };
 
-const MAX_CONTENT_BYTES = 128 * 1024;
+const MAX_CONTENT_BYTES = 768 * 1024;
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 const TIMEOUT_MS = 2500;
 const ASSET_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
@@ -49,14 +54,22 @@ function sanitizeRecord<K extends string>(
 export function parsePublishedContent(raw: unknown): SiteContent | null {
   if (!record(raw) || raw.ok !== true || typeof raw.version !== "number" || !Number.isSafeInteger(raw.version)
     || raw.version < 1 || !record(raw.fields) || !record(raw.images)
-    || Object.keys(raw).some((key) => !["ok", "version", "fields", "images"].includes(key))) return null;
+    || Object.keys(raw).some((key) => !["ok", "version", "fields", "images", "skuImages"].includes(key))) return null;
   const fields = sanitizeRecord(raw.fields, fieldKeys, (value) => {
     if (typeof value !== "string" || value.length > 1200 || /[\u0000-\u0008\u000b-\u000c\u000e-\u001f\u007f]/u.test(value)) return null;
     return value.trim() || null;
   });
   const images = sanitizeRecord(raw.images, imageKeys,
     (value) => typeof value === "string" && ASSET_ID.test(value) ? `/api/site/content/${value}` : null);
-  return fields && images ? { fields, images } : null;
+  if (!fields || !images) return null;
+  if (raw.skuImages === undefined) return { fields, images };
+  if (!record(raw.skuImages) || Object.keys(raw.skuImages).length > 1000) return null;
+  const entries: [string, string][] = [];
+  for (const [sku, id] of Object.entries(raw.skuImages)) {
+    if (!/^[\p{L}\p{N}][\p{L}\p{N}._:/-]{0,119}$/u.test(sku) || typeof id !== "string" || !ASSET_ID.test(id)) return null;
+    entries.push([sku, `/api/site/content/${id}`]);
+  }
+  return { fields, images, skuImages: Object.fromEntries(entries) };
 }
 
 function mediaType(response: Response): string {

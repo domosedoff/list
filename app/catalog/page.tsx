@@ -7,11 +7,16 @@ export const metadata: Metadata = {
   description: "Каталог пиломатериалов и крепежа с выбором точных размеров, сорта и длины.",
 };
 
-export default function CatalogPage() {
+export const dynamic = "force-dynamic";
+
+export default async function CatalogPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const query = await searchParams;
+  const filter = (key: string) => typeof query[key] === "string" && query[key].length <= 120 ? query[key] : undefined;
+  const filters = { task: filter("task"), family: filter("family"), material: filter("material") };
   return (
     <main>
       <section className={`catalog-list page-shell ${styles.catalogPage}`} aria-label="Каталог товаров">
-        <CatalogBrowser />
+        <CatalogBrowser filters={filters} />
       </section>
     </main>
   );

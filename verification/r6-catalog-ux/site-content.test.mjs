@@ -86,7 +86,7 @@ test("disabled config, malformed/rejected/oversized body or network failure uses
   for (const respond of [
     () => new Response(null, { status: 404 }),
     () => new Response("<html>not JSON</html>", { headers: { "Content-Type": "application/json" } }),
-    () => new Response(new Uint8Array(128 * 1024 + 1), { headers: { "Content-Type": "application/json" } }),
+    () => new Response(new Uint8Array(768 * 1024 + 1), { headers: { "Content-Type": "application/json" } }),
     () => { throw new Error("offline"); },
   ]) assert.deepEqual(await getPublishedContent(async () => respond()), defaults);
 });
@@ -148,8 +148,8 @@ test("renderers use live content, built-in copy/image fallbacks, and keep origin
     assert.doesNotMatch(source, /dangerouslySetInnerHTML|kb\.complexmedia|LIST_SITE_PUBLIC_ID/);
     assert.match(source, /href="\/request/);
   }
-  assert.match(home, /fields\["home.title"\] \?\? <>Пиломатериал/);
-  assert.match(home, /images\["home.heroPhoto"\] \?\? "\/images\/hero-warehouse.png"/);
+  assert.match(home, /fields\["home.title"\] \?\? defaults\["home.title"\]/);
+  assert.match(home, /hero \?\? "\/images\/hero-warehouse.png"/);
   assert.match(home, /href: "\/catalog#lumber"/);
   assert.match(finishing, /fields\["finishing.title"\] \?\? <>Почувствовать/);
   assert.match(finishing, /images\["finishing.photo"\] \?\? "\/images\/finishing-oil.png"/);

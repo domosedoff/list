@@ -16,6 +16,7 @@ export type SiteCatalogProduct = {
   grade: string | null;
   unit: string | null;
   specs: string[];
+  photo?: string;
 };
 
 type FeedState = {
@@ -58,7 +59,10 @@ function validBrowserProducts(value: unknown): value is SiteCatalogProduct[] {
   if (!Array.isArray(value) || value.length > 1000) return false;
   return value.every((item) => isRecord(item) && exactKeys(item, [
     "sku", "kind", "category", "title", "species", "dimensions", "lengthM", "lengthLabel", "grade", "unit", "specs",
+    ...(Object.hasOwn(item, "photo") ? ["photo"] : []),
   ])
+    && (item.photo === undefined || (typeof item.photo === "string"
+      && /^\/api\/site\/content\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(item.photo)))
     && typeof item.sku === "string" && item.sku.length <= 120
     && typeof item.kind === "string" && typeof item.category === "string" && typeof item.title === "string"
     && (item.species === null || typeof item.species === "string")

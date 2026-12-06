@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { readCart, saveCart, type CartLine } from "./cart-storage";
-import { displayCategory, groupCatalogProfiles } from "./catalog-taxonomy";
+import { catalogTasks, displayCategory, familyName, groupCatalogProfiles, matchesCatalogSelection, type CatalogTask } from "./catalog-taxonomy";
 import { useSiteCatalog, type SiteCatalogProduct } from "../site-catalog";
 import { filterPublishedProducts, findPublishedVariant, formatRetailPrice } from "../../lib/site-checkout";
 import type { PublicSiteCatalogItem } from "../../lib/site-public-api";
@@ -80,6 +80,7 @@ function ProductProfileCard({
   if (!selected) return null;
 
   const feedItem = findPublishedVariant(feedItems, selected);
+  const photo = feedItem ? selected.photo : undefined;
 
   const speciesOptions = [...new Set(variants.map((variant) => variant.species ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru", { numeric: true }));
   const selectedSpecies = selected.species ?? "";
@@ -267,16 +268,23 @@ function ProductProfileCard({
 
         <button className={styles.addButton} type="button" disabled={!canAdd} onClick={addToCart}>Добавить в корзину</button>
       </div>
-      <aside className={styles.productPhoto} aria-label={`Фотография товара ${profile.category} отсутствует`}>
-        <span className={styles.photoMark} aria-hidden="true">＋</span>
-        <strong>Фото пока нет</strong>
-        <p>Подтверждённое фото этой позиции ещё не добавлено.</p>
+      <aside className={styles.productPhoto} aria-label="Фотография точного варианта">
+        {photo ? <img key={photo} className={styles.skuPhoto} src={photo} alt={`Фото товара ${selected.sku}`} loading="lazy" /> : <>
+          <span className={styles.photoMark} aria-hidden="true">＋</span>
+          <strong>Фото пока нет</strong>
+          <p>Подтверждённое фото этой позиции ещё не добавлено.</p>
+        </>}
       </aside>
     </article>
   );
 }
 
-export default function CatalogBrowser() {
+export default function CatalogBrowser({ filters = {} }: {
+  filters?: { task?: string; family?: string; material?: string };
+}) {
+  const { task, family, material } = filters;
+  const taskTitle = task && Object.hasOwn(catalogTasks, task) ? catalogTasks[task as CatalogTask].title : null;
+  const activeFilters = Boolean(taskTitle || family || material);
   const feed = useSiteCatalog();
   const [query, setQuery] = useState("");
   const [openCategory, setOpenCategory] = useState<string | null>(null);
@@ -285,8 +293,9 @@ export default function CatalogBrowser() {
   const [lastAdded, setLastAdded] = useState("");
   const normalizedQuery = normalize(query);
   const visibleProducts = useMemo(
-    () => filterPublishedProducts(feed.products, feed.status, feed.mode, feed.items),
-    [feed.products, feed.status, feed.mode, feed.items],
+    () => filterPublishedProducts(feed.products, feed.status, feed.mode, feed.items)
+      .filter((product) => matchesCatalogSelection(product, { task, family, material })),
+    [feed.products, feed.status, feed.mode, feed.items, task, family, material],
   );
 
   const categories = useMemo(() => {
@@ -305,9 +314,10 @@ export default function CatalogBrowser() {
         ...product.specs,
       ].join(" ")).includes(normalizedQuery));
       if (!matchesQuery) continue;
-      const current = byCategory.get(profile.category) ?? [];
+      const group = familyName(profile.category);
+      const current = byCategory.get(group) ?? [];
       current.push(profile);
-      byCategory.set(profile.category, current);
+      byCategory.set(group, current);
     }
     return [...byCategory.entries()].map(([category, items]) => ({ category, profiles: items }));
   }, [normalizedQuery, visibleProducts]);
@@ -317,8 +327,8 @@ export default function CatalogBrowser() {
   const categoryCount = categories.length;
 
   useEffect(() => {
-    setOpenCategory(normalizedQuery ? categories[0]?.category ?? null : null);
-  }, [normalizedQuery, categorySignature]);
+    setOpenCategory(normalizedQuery || activeFilters ? categories[0]?.category ?? null : null);
+  }, [normalizedQuery, activeFilters, categorySignature]);
 
   useEffect(() => {
     setCart(readCart());
@@ -363,11 +373,12 @@ export default function CatalogBrowser() {
       )}
 
       <div className={styles.catalogHeading}>
-        <h1>Категории</h1>
+        <h1>{taskTitle ?? family ?? "Каталог"}</h1>
         <p className={styles.resultCount} aria-live="polite">
           Категорий: <strong>{categoryCount}</strong> · точных вариантов: <strong>{variantCount}</strong>
         </p>
       </div>
+      {activeFilters && <p><Link href="/catalog">Показать весь каталог</Link></p>}
       <p className={styles.catalogIntro}>Выберите категорию и настройте точный вариант по породе, сечению, сорту и длине. Каждая комбинация сохраняет свой SKU.</p>
 
       {categories.length > 0 ? (
@@ -416,7 +427,8 @@ export default function CatalogBrowser() {
             ? "Загружаем актуальный каталог…"
             : feed.status !== "fresh" || !feed.mode
               ? "Каталог временно недоступен."
-              : normalizedQuery
+              : taskTitle && !normalizedQuery ? "В этом направлении пока нет опубликованных позиций."
+                : normalizedQuery
                 ? "По запросу ничего не найдено. Попробуйте изменить запрос."
                 : "Пока нет опубликованных позиций."}
         </p>

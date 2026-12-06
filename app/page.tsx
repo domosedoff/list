@@ -1,5 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import HomeFamilyPicker from "./home-family-picker";
+import { catalogTasks } from "./catalog/catalog-taxonomy";
+import defaults from "../lib/site-content-defaults.json";
 import { getPublishedContent } from "../lib/site-content";
 
 export const dynamic = "force-dynamic";
@@ -28,47 +31,50 @@ const directions = [
   },
 ] as const;
 
+const tasks = [
+  { key: "terrace", field: "terrace", image: "/images/direction-lumber.jpg" },
+  { key: "indoorFloor", field: "indoorFloor", image: "/images/profile-flooring-larch-20261124.png" },
+  { key: "facade", field: "facadeTask", image: "/images/direction-facade.jpg" },
+  { key: "ceiling", field: "ceiling", image: "/images/direction-finishing.jpg" },
+  { key: "falseBeams", field: "falseBeams", image: "/images/larch-bar-illustration-20261124.png" },
+] as const;
+
 export default async function Home() {
   const { fields, images } = await getPublishedContent();
+  const hero = images["home.heroPhoto"];
   return (
     <main className="site-home">
-      <section className="editorial-hero page-shell">
-        <div className="editorial-hero-copy">
-          <p className="eyebrow"><span className="eyebrow-mark" aria-hidden="true" />{fields["home.eyebrow"] ?? "Лиственница · склад 41-й км"}</p>
-          <h1>{fields["home.title"] ?? <>Пиломатериал<br />под задачу.<br /><em>Длина — по<br />партии.</em></>}</h1>
-          <p className="editorial-lede">{fields["home.intro"] ?? "Цены показываются только для точных вариантов с актуальной публикацией платформы. Остатки посетителям не раскрываются; проверка корзины не создаёт заказ или резерв."}</p>
-          <div className="editorial-actions">
-            <Link className="button button-dark" href="/catalog">Выбрать материал</Link>
-            <Link className="text-link text-link-dark" href="/request">Обсудить с менеджером</Link>
-          </div>
-          <p className="editorial-caveat"><span aria-hidden="true">◆</span> Запрос не подтверждает заказ и не резервирует остаток.</p>
+      <section className="page-shell r4-hero">
+        <div className="r4-hero-copy">
+          <p className="eyebrow">{fields["home.eyebrow"] ?? defaults["home.eyebrow"]}</p>
+          <h1>{fields["home.title"] ?? defaults["home.title"]}</h1>
+          <p>{fields["home.intro"] ?? defaults["home.intro"]}</p>
+          <Link className="button button-light" href="/catalog">Открыть каталог <span aria-hidden="true">↗</span></Link>
         </div>
-
-        <figure className="editorial-hero-visual photo-frame">
-          <Image src={images["home.heroPhoto"] ?? "/images/hero-warehouse.png"} unoptimized={Boolean(images["home.heroPhoto"])} alt={fields["home.heroAlt"] ?? (images["home.heroPhoto"] ? "Фото пиломатериалов" : "Иллюстративное изображение штабеля пиломатериалов")} fill preload sizes="(max-width: 760px) 100vw, 52vw" />
-          <figcaption className="editorial-image-caption">
-            <span>Иллюстрация материала</span>
-            <strong>Фактический вид склада и партии может отличаться</strong>
-          </figcaption>
+        <figure className="r4-hero-image">
+          <Image src={hero ?? "/images/hero-warehouse.png"} alt={fields["home.heroAlt"] ?? (hero ? "Фото пиломатериалов" : defaults["home.heroAlt"])}
+            fill preload unoptimized={Boolean(hero)} sizes="(max-width: 760px) 100vw, 50vw" />
+          {!hero && <figcaption>Иллюстрация</figcaption>}
         </figure>
-
-        <div className="editorial-hero-footer">
-          <span>ЛИСТВЕННИЦА / МОСКВА</span>
-          <span>МАТЕРИАЛ · ДЛИНА · ОТДЕЛКА</span>
-        </div>
+      </section>
+      <HomeFamilyPicker pickerTitle={fields["home.pickerTitle"] ?? defaults["home.pickerTitle"]}
+        pickerIntro={fields["home.pickerIntro"] ?? defaults["home.pickerIntro"]}
+        catalogTitle={fields["home.catalogTitle"] ?? defaults["home.catalogTitle"]}>
+      <section className="page-shell r4-tasks" aria-labelledby="r4-task-title">
+        <h2 id="r4-task-title">{fields["home.tasksTitle"] ?? defaults["home.tasksTitle"]}</h2>
+        <ul>{tasks.map(({ key, field, image }) => {
+          const task = catalogTasks[key];
+          return <li key={key}><Link href={{ pathname: "/catalog", query: { task: key } }} className="r4-task">
+            <div><h3>{fields[`home.${field}Title`] ?? defaults[`home.${field}Title`]}</h3>
+              <p>{fields[`home.${field}Body`] ?? defaults[`home.${field}Body`]}</p>
+              <span>{task.categories.length ? "Перейти в каталог →" : "Открыть направление →"}</span></div>
+            <figure><Image src={image} alt="" fill sizes="(max-width: 760px) 38vw, 15vw" />
+              <figcaption>Иллюстрация</figcaption></figure>
+          </Link></li>;
+        })}</ul>
       </section>
 
-      <section className="process-strip" aria-label="Как проходит подбор и оформление">
-        <div className="page-shell process-strip-inner">
-          <div className="process-strip-heading"><p className="eyebrow">Четыре шага</p><p>От задачи до согласованной доставки</p></div>
-          <ol className="process-strip-list">
-            <li><span>01</span><div><strong>Материал</strong><small>позиция и профиль</small></div></li>
-            <li><span>02</span><div><strong>Длина</strong><small>варианты в карточке товара</small></div></li>
-            <li><span>03</span><div><strong>Отделка</strong><small>цвет и фактура</small></div></li>
-            <li><span>04</span><div><strong>Доставка</strong><small>маршрут и стоимость</small></div></li>
-          </ol>
-        </div>
-      </section>
+      </HomeFamilyPicker>
 
       <section className="direction-editorial">
         <div className="page-shell direction-editorial-inner">
