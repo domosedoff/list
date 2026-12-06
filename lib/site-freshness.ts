@@ -75,6 +75,6 @@ export function scheduleSnapshotExpiry(
 
 /** Refresh a few seconds before expiry; refresh long-lived feeds at least once a minute while visible. */
 export function snapshotRefreshAt(validUntil: number, now: number): number {
-  return Math.max(now + 1_000, Math.min(validUntil - 8_000, now + 60_000));
+  return Math.max(now + 1_000, Math.min(validUntil - 15_000, now + 60_000));
 }
 

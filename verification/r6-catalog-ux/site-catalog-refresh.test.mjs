@@ -66,7 +66,7 @@ const fresh = (sku) => (now) => ({ mode: "live", catalog: {
 test("catalog refresh replaces the old SKU before its price expiry", async () => {
   const sim = simulate([fresh("sold-out-later"), fresh("still-in-stock")]);
   try {
-    await sim.advance(51_999);
+    await sim.advance(44_999);
     assert.equal(sim.calls, 1);
     assert.equal(sim.state.catalog.items[0].sku, "sold-out-later");
     await sim.advance(1);
@@ -78,16 +78,16 @@ test("catalog refresh replaces the old SKU before its price expiry", async () =>
 });
 
 test("expired listings are removed on failure and recover on the next valid result", async () => {
-  const sim = simulate([fresh("initial"), null, fresh("restored")]);
+  const sim = simulate([fresh("initial"), null, null, fresh("restored")]);
   try {
     await sim.advance(59_999);
-    assert.equal(sim.calls, 2);
+    assert.equal(sim.calls, 3);
     assert.equal(sim.state.status, "fresh");
     await sim.advance(1);
     assert.equal(sim.state.status, "stale");
     assert.equal(sim.state.catalog, null);
     assert.equal(sim.state.products.length, 0);
-    await sim.advance(7_000);
+    await sim.advance(2_000);
     assert.equal(sim.state.status, "fresh");
     assert.equal(sim.state.catalog.items[0].sku, "restored");
   } finally { sim.cleanup(); }
@@ -108,5 +108,30 @@ test("catalog never polls a hidden tab and resumes when visible again", async ()
     await sim.advance(1);
     assert.equal(sim.calls, 2);
     assert.equal(sim.state.catalog.items[0].sku, "resumed");
+  } finally { sim.cleanup(); }
+});
+
+test("a short refresh failure keeps the current unexpired catalog visible", async () => {
+  const sim = simulate([fresh("existing"), null, fresh("new")]);
+  try {
+    await sim.advance(46_999);
+    assert.equal(sim.calls, 2);
+    assert.equal(sim.state.status, "fresh");
+    assert.equal(sim.state.catalog.items[0].sku, "existing");
+    await sim.advance(1);
+    assert.equal(sim.calls, 3);
+    assert.equal(sim.state.status, "fresh");
+    assert.equal(sim.state.catalog.items[0].sku, "new");
+  } finally { sim.cleanup(); }
+});
+
+test("a temporary failure on first load retries before displaying an error", async () => {
+  const sim = simulate([null, fresh("restored")]);
+  try {
+    await sim.advance(1999);
+    assert.equal(sim.state.status, "loading");
+    await sim.advance(1);
+    assert.equal(sim.calls, 2);
+    assert.equal(sim.state.status, "fresh");
   } finally { sim.cleanup(); }
 });

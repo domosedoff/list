@@ -85,6 +85,7 @@ export function useSiteCatalog() {
     let currentDeadline = 0;
     let refreshAt = 0;
     let lastStartedAt = -Infinity;
+    let retriedSinceSuccess = false;
 
     function clearRefresh() {
       if (refreshTimer !== undefined) window.clearTimeout(refreshTimer);
@@ -102,9 +103,8 @@ export function useSiteCatalog() {
       });
     }
 
-    function scheduleRefresh(at: number) {
+    function armRefresh() {
       clearRefresh();
-      refreshAt = Math.max(at, lastStartedAt + 10_000);
       if (!disposed && document.visibilityState !== "hidden" && navigator.onLine !== false) {
         refreshTimer = window.setTimeout(resume, Math.max(0, refreshAt - Date.now()));
       }
@@ -118,7 +118,7 @@ export function useSiteCatalog() {
       }
       if (disposed || inflight) return;
       if (Date.now() >= refreshAt) void load();
-      else scheduleRefresh(refreshAt);
+      else armRefresh();
     }
 
     async function load() {
@@ -129,6 +129,7 @@ export function useSiteCatalog() {
       inflight = controller;
       const timeout = window.setTimeout(() => controller.abort(), 10_000);
       let nextRefresh = Date.now() + 15_000;
+      let retrySoon = false;
       try {
         const response = await fetch("/api/site/catalog", { cache: "no-store", credentials: "same-origin", signal: controller.signal });
         const value: unknown = await response.json();
@@ -146,11 +147,13 @@ export function useSiteCatalog() {
           cancelExpiry?.();
           currentDeadline = 0;
           setFeed({ status: "stale", mode, catalog: null, products: [] });
+          retriedSinceSuccess = false;
           return;
         }
         if (!Number.isFinite(asOf) || !Number.isFinite(validUntil) || asOf > validUntil || catalog.items.some((item) => !item.sku)) {
           throw new Error("catalog_unavailable");
         }
+        retriedSinceSuccess = false;
         cancelExpiry?.();
         currentDeadline = validUntil;
         setFeed({ status: "fresh", mode, catalog, products });
@@ -165,14 +168,20 @@ export function useSiteCatalog() {
       } catch {
         if (!disposed) {
           expireCurrent();
-          if (!currentDeadline) {
+          retrySoon = !retriedSinceSuccess;
+          retriedSinceSuccess = true;
+          nextRefresh = Date.now() + (retrySoon ? 2_000 : 15_000);
+          if (!currentDeadline && !retrySoon) {
             setFeed((current) => current.status === "stale" ? current : { status: "error", mode: null, catalog: null, products: [] });
           }
         }
       } finally {
         window.clearTimeout(timeout);
         inflight = null;
-        if (!disposed) scheduleRefresh(nextRefresh);
+        if (!disposed) {
+          refreshAt = Math.max(nextRefresh, lastStartedAt + (retrySoon ? 2_000 : 10_000));
+          armRefresh();
+        }
       }
     }
 

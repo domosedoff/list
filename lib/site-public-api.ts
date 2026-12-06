@@ -266,13 +266,23 @@ async function platformJson(url: URL, init: RequestInit, limit: number, fetcher:
   }
 }
 
-export async function getPublicSiteCatalog(now = Date.now()): Promise<PublicSiteCatalog> {
+// Share only an active catalog request. Never reuse an already served snapshot.
+let catalogInFlight: Promise<unknown> | null = null;
+
+export async function getPublicSiteCatalog(now?: number): Promise<PublicSiteCatalog> {
   const config = apiConfig("catalog");
-  const payload = await platformJson(endpoint(config, "catalog"), {
-    method: "GET",
-    headers: { accept: "application/json", origin: config.origin },
-  }, MAX_CATALOG_RESPONSE_BYTES);
-  return parsePublicRetailCatalog(payload, config.maxFeedAgeSeconds!, now);
+  if (!catalogInFlight) {
+    const query = platformJson(endpoint(config, "catalog"), {
+      method: "GET",
+      headers: { accept: "application/json", origin: config.origin },
+    }, MAX_CATALOG_RESPONSE_BYTES);
+    catalogInFlight = query;
+    const clear = () => { if (catalogInFlight === query) catalogInFlight = null; };
+    void query.then(clear, clear);
+  }
+  const payload = await catalogInFlight;
+  // The platform takes its timestamp when it handles our request, not when we start it.
+  return parsePublicRetailCatalog(payload, config.maxFeedAgeSeconds!, now ?? Date.now());
 }
 
 function requestJson(body: unknown, status: number, headers: HeadersInit = {}): Response {
