@@ -802,3 +802,13 @@ h1 em, h2 em { color: var(--clay); font-weight: 400; }
 .delivery-card label:not(.consent), .delivery-card label > span { color: #edf2eb; font-size: 13px; }
 .delivery-card .consent { display: flex; margin-top: 12px; }
 .delivery-card .button { margin: 10px 0; }
+
+.contacts-page-rework { min-height: 0; align-items: start; gap: clamp(24px, 5vw, 68px); }
+.contacts-page-rework .contacts-heading { padding-left: 0; }
+.contacts-page-rework .contacts-heading h1 { font-size: clamp(40px, 6vw, 82px); }
+.contacts-page-rework .contacts-heading > p:not(.eyebrow) { max-width: 46ch; }
+.contacts-panels { min-width: 0; display: grid; gap: 1rem; }
+.contacts-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.contacts-map-panel { margin-block: 1rem; }
+.contacts-map { display: block; width: 100%; min-height: 300px; border: 0; border-radius: .6rem; }
+.contacts-feedback fieldset { display: grid; gap: .6rem; min-width: 0; padding: 0; margin: 0; border: 0; }

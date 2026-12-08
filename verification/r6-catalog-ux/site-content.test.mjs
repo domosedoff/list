@@ -156,7 +156,10 @@ test("renderers use live content, built-in copy/image fallbacks, and keep origin
   assert.match(finishing, /images\["finishing.photo"\] \?\? "\/images\/finishing-oil.png"/);
   assert.match(delivery, /fields\["delivery.title"\] \?\? <>Маршрут/);
   assert.match(delivery, /<AddressDelivery ready=/);
-  assert.match(contacts, /fields\["contacts.title"\] \?\? <>Склад/);
+  assert.match(contacts, /fields\["contacts.title"\]/);
+  assert.match(contacts, /Дерево, которое подходит вашему проекту/);
+  assert.match(contacts, /<PickupMap/);
+  assert.match(contacts, /<ContactFeedback/);
   assert.match(contacts, /fields\["contacts.warehouse"\] \?\? defaults\["contacts.warehouse"\]/);
   const template = JSON.parse(await readFile(new URL("../../lib/site-content-defaults.json", import.meta.url), "utf8"));
   assert.equal(template["contacts.warehouse"], "Склад 41-й км");
