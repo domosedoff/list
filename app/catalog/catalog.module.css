@@ -887,6 +887,7 @@
 
 .finishPicker { min-width: 0; margin: 1rem 0; padding: .8rem; border: 1px solid rgba(100, 84, 65, .25); border-radius: .65rem; }
 .finishPicker legend { padding: 0 .35rem; font-weight: 650; }
+.finishPicker .calculationNote { margin: .45rem 0 0; }
 .finishChoices { display: flex; flex-wrap: wrap; gap: .45rem .85rem; }
 .finishOption { display: inline-flex; gap: .3rem; align-items: center; }
 .finishOption input { width: auto; margin: 0; }
