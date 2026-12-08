@@ -6,7 +6,7 @@ import defaults from "../../lib/site-content-defaults.json";
 import { resolveBusinessPhone } from "../../lib/business-phone";
 import { deliveryOrigin } from "../site-settings";
 import { ContactFeedback, PickupMap } from "./contact-controls";
-import { contactPolicyVersion } from "./contact-version";
+import { contactConfiguration } from "./contact-version";
 
 export const dynamic = "force-dynamic";
 
@@ -51,7 +51,7 @@ export default async function ContactsPage() {
           <div className="contacts-card">
             <p className="eyebrow">Обратная связь</p>
             <h2>Обсудим ваш проект?</h2>
-            <ContactFeedback version={contactPolicyVersion()} phone={businessPhone} />
+            <ContactFeedback config={contactConfiguration()} phone={businessPhone} />
           </div>
         </div>
       </section>
