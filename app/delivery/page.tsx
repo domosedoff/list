@@ -3,8 +3,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getPageContent } from "../../lib/site-content";
 import defaults from "../../lib/site-content-defaults.json";
-import { DeliveryCalculator } from "../site-interactions";
-import { deliveryRateRubPerKm } from "../site-settings";
+import { AddressDelivery } from "../cart/address-delivery";
+import { deliveryReady } from "../../lib/site-delivery";
+import { deliveryRateRubPerKm, deliveryMinimumRub } from "../site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -30,8 +31,8 @@ export default async function DeliveryPage() {
         </figure>
       </section>
       <section className="delivery-detail page-shell section-space" id="delivery-calculation">
-        <div className="delivery-explainer"><p className="eyebrow">Как считаем</p><h2>Расстояние<br /><em>× ставка за км.</em></h2><p>{fields["delivery.detail"] ?? defaults["delivery.detail"]}</p><div className="delivery-formula"><span>ФОРМУЛА</span><strong>расстояние × ставка за км</strong></div><Link className="button button-dark" href="/request">Уточнить доставку</Link></div>
-        <DeliveryCalculator rate={deliveryRateRubPerKm} />
+        <div className="delivery-explainer"><p className="eyebrow">Как считаем</p><h2>Расстояние<br /><em>× ставка за км.</em></h2><p>{fields["delivery.detail"] ?? defaults["delivery.detail"]}</p><div className="delivery-formula"><span>ФОРМУЛА</span><strong>{deliveryRateRubPerKm} ₽/км · минимум {new Intl.NumberFormat("ru-RU").format(deliveryMinimumRub)} ₽</strong></div><Link className="button button-dark" href="/request">Уточнить доставку</Link></div>
+        <AddressDelivery ready={process.env.LIST_SITE_CHECKOUT_ENABLED === "true" && deliveryReady()} />
       </section>
     </main>
   );

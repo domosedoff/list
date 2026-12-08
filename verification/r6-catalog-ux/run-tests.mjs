@@ -12,6 +12,7 @@ const defaultTestFiles = [
   "verification/r6-catalog-ux/site-r28-positive-cart-flow.test.mjs",
   "verification/r6-catalog-ux/site-retail-validation.test.mjs",
   "verification/r6-catalog-ux/site-runtime-env.test.mjs",
+  "verification/r6-catalog-ux/site-delivery-checkout.test.mjs",
 ];
 const testFiles = process.argv.length > 2 ? process.argv.slice(2) : defaultTestFiles;
 const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("LIST_SITE_")));

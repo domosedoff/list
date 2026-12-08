@@ -52,23 +52,6 @@ export function CookieNotice() {
   );
 }
 
-export function DeliveryCalculator({ rate }: { rate: number | null }) {
-  const [distance, setDistance] = useState("");
-  const km = Number(distance);
-  const amount = rate && rate > 0 && km > 0 ? Math.round(km * rate) : null;
-  const formatted = amount === null ? "Уточнить у менеджера" : `${new Intl.NumberFormat("ru-RU").format(amount)} ₽`;
-
-  return (
-    <div className="delivery-card">
-      <div className="delivery-card-head"><span className="route-icon" aria-hidden="true">↗</span><div><strong>Предварительный расчёт</strong><small>От склада 41-й км до адреса доставки</small></div></div>
-      <label htmlFor="distance">Расстояние от склада, км</label>
-      <div className="distance-input-wrap"><input id="distance" name="distance" type="number" min="1" step="1" inputMode="numeric" placeholder="Например, 35" value={distance} onChange={(event) => setDistance(event.target.value)} /><span>км</span></div>
-      <div className={`delivery-result${amount !== null ? " has-estimate" : ""}`} aria-live="polite"><span>Стоимость</span><strong>{formatted}</strong></div>
-      <p className="delivery-disclaimer">Укажите расстояние — менеджер подтвердит маршрут и стоимость доставки.</p>
-    </div>
-  );
-}
-
 export function RequestForm() {
   const [status, setStatus] = useState("");
   const [category, setCategory] = useState("");

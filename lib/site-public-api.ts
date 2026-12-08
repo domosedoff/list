@@ -294,7 +294,7 @@ export async function getPublicWholesaleCatalog(): Promise<PublicSiteCatalog> {
   return parsePublicRetailCatalog(payload, config.maxFeedAgeSeconds!, Date.now());
 }
 
-function requestJson(body: unknown, status: number, headers: HeadersInit = {}): Response {
+export function requestJson(body: unknown, status: number, headers: HeadersInit = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -312,15 +312,15 @@ function requestFailure(status: number, error: "request_rejected" | "request_too
   return requestJson(error === "line_limit_exceeded" ? { error, max_lines: MAX_STOCK_VALIDATION_LINES } : { error }, status);
 }
 
-function assertSameOrigin(request: Request, expectedOrigin: string): boolean {
+export function assertSameOrigin(request: Request, expectedOrigin: string): boolean {
   const received = request.headers.get("origin");
   if (received !== expectedOrigin || request.headers.get("sec-fetch-site") === "cross-site") return false;
   return true;
 }
 
-async function readRequestBody(request: Request): Promise<unknown> {
+export async function readRequestBody(request: Request, limit = MAX_STOCK_VALIDATION_BODY_BYTES): Promise<unknown> {
   const contentLength = request.headers.get("content-length");
-  if (contentLength && /^\d+$/u.test(contentLength) && Number(contentLength) > MAX_STOCK_VALIDATION_BODY_BYTES) {
+  if (contentLength && /^\d+$/u.test(contentLength) && Number(contentLength) > limit) {
     throw new PublicSiteApiError("request_too_large", 413);
   }
   const reader = request.body?.getReader();
@@ -331,7 +331,7 @@ async function readRequestBody(request: Request): Promise<unknown> {
     const part = await reader.read();
     if (part.done) break;
     size += part.value.byteLength;
-    if (size > MAX_STOCK_VALIDATION_BODY_BYTES) {
+    if (size > limit) {
       await reader.cancel();
       throw new PublicSiteApiError("request_too_large", 413);
     }

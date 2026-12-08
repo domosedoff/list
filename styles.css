@@ -794,3 +794,11 @@ h1 em, h2 em { color: var(--clay); font-weight: 400; }
 @media (max-width: 760px) {
   .header-phone { font-size: clamp(12px, 3.8vw, 15px); margin-right: 10px; }
 }
+
+.site-checkout-form fieldset { display: grid; gap: 14px; min-width: 0; border: 0; padding: 0; margin: 0; }
+.site-checkout-form legend { margin-bottom: 12px; font-weight: 700; }
+.site-checkout-form input[type="radio"] { width: 14px; min-height: 14px; padding: 0; }
+.delivery-card label > input:not([type="checkbox"]) { display: block; width: 100%; padding: 11px 12px; margin-top: 6px; background: var(--white); color: var(--ink); }
+.delivery-card label:not(.consent), .delivery-card label > span { color: #edf2eb; font-size: 13px; }
+.delivery-card .consent { display: flex; margin-top: 12px; }
+.delivery-card .button { margin: 10px 0; }

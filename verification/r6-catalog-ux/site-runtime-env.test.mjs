@@ -21,6 +21,11 @@ const envKeys = [
   "LIST_SITE_ORIGIN",
   "LIST_SITE_MAX_FEED_AGE_SECONDS",
   "LIST_SITE_STOCK_VALIDATION_TOKEN",
+  "LIST_SITE_CHECKOUT_ENABLED",
+  "LIST_SITE_CONSENT_POLICY_VERSION",
+  "LIST_YANDEX_GEOCODER_KEY",
+  "LIST_YANDEX_ROUTER_KEY",
+  "LIST_DELIVERY_SIGNING_KEY",
 ];
 const savedEnv = new Map(envKeys.map((key) => [key, process.env[key]]));
 const savedNodeEnv = process.env.NODE_ENV;
@@ -67,7 +72,7 @@ test("Compose and user service pass only the protected out-of-build runtime env 
 
 test("runtime guard limits names and never prints runtime env values", () => {
   const guard = readFileSync(guardPath, "utf8");
-  const allowed = new Set([...guard.matchAll(/^\s+"(LIST_SITE_[A-Z0-9_]+)",?$/gmu)].map((match) => match[1]));
+  const allowed = new Set([...guard.matchAll(/^\s+"(LIST_[A-Z0-9_]+)",?$/gmu)].map((match) => match[1]));
   assert.deepEqual([...allowed].sort(), [...envKeys].sort());
   assert.match(guard, /site_runtime_env=absent; integrations_disabled/u);
   assert.match(guard, /site_runtime_env=unsafe/u);
@@ -106,6 +111,8 @@ test("private runtime variable names do not appear in client modules", () => {
   const clientFiles = [
     "app/catalog/catalog-browser.tsx",
     "app/cart/cart-contents.tsx",
+    "app/cart/address-delivery.tsx",
+    "app/cart/checkout-form.tsx",
     "app/site-catalog.ts",
     "lib/site-checkout.ts",
   ];
