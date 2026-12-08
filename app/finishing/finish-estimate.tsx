@@ -9,7 +9,7 @@ const fields = [
   ["area", "Площадь покрытия, м²", "0.01", ""],
   ["wood", "Материал, ₽/м² (по каталогу)", "0.01", ""],
   ["finish", "Отделка, ₽/м² (ориентир)", "0.01", "650"],
-  ["oil", "Расход покрытия, л/м² (ориентир)", "0.01", "0.12"],
+  ["oil", "Расход покрытия, л/м² (ориентир)", "0.01", "0.10"],
   ["km", "Километраж по дороге, в одну сторону", "0.1", ""],
 ] as const;
 
@@ -23,7 +23,7 @@ export default function FinishEstimate() {
   const area = value("area");
   const wood = value("wood");
   const finish = value("finish", "650");
-  const oil = value("oil", "0.12");
+  const oil = value("oil", "0.10");
   const km = value("km");
   const painted = wood !== null && finish !== null ? wood + finish : null;
   const goods = area && painted !== null ? area * painted : null;
@@ -44,7 +44,7 @@ export default function FinishEstimate() {
         Итого с доставкой: <strong>{total === null ? "—" : rubles.format(total)}</strong></p>
         <a className="text-link text-link-dark" href={"https://yandex.ru/maps/?rtt=auto&rtext=" + encodeURIComponent(deliveryOrigin + "~")} target="_blank" rel="noopener noreferrer">Открыть маршрут</a>
       </div>
-      <p>650 ₽/м² и 0,12 л/м² — изменяемые значения для расчёта, а не утверждённые расценка и норма. Расход зависит от состава, поверхности и числа слоёв. Доставка: {deliveryRateRubPerKm} ₽/км, минимум {decimal.format(deliveryMinimumRub)} ₽. Точную смету и срок готовности подтверждает менеджер после выбора профиля, покрытия и партии.</p>
+      <p>650 ₽/м² — пример для предварительной сметы, не расценка «Лиственницы». 0,10 л/м² — ориентир для двух слоёв масла-лазури Gnature 425 по данным производителя. Расход зависит от древесины и способа нанесения; его можно поменять. Доставка: {deliveryRateRubPerKm} ₽/км, минимум {decimal.format(deliveryMinimumRub)} ₽. Точную смету и срок готовности подтверждает менеджер после выбора профиля, покрытия и партии.</p>
     </section>
   );
 }

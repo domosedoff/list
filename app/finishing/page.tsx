@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { getPageContent } from "../../lib/site-content";
 import defaults from "../../lib/site-content-defaults.json";
 import FinishEstimate from "./finish-estimate";
-import { tones, toneBackground } from "./colors";
+import { gnaturePalette, tones, toneBackground } from "./colors";
 
 export const dynamic = "force-dynamic";
 
@@ -37,9 +37,9 @@ export default async function FinishingPage() {
       </section>
 
       <section className="finish-process page-shell section-space" id="palette">
-        <div className="section-heading"><div><p className="eyebrow">Палитра</p><h2>12 оттенков для дерева</h2></div><p className="section-intro">Визуализации оттенков, не фотографии выкрасов. Цвет и возможность нанесения на конкретный профиль согласуйте по образцу.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">Палитра</p><h2>12 оттенков Gnature</h2></div><p className="section-intro">Подборка из коллекции «Вокруг цвета. Фасады». Здесь показаны цифровые цвета; фото выкрасов на дереве смотрите в <a href={gnaturePalette} target="_blank" rel="noopener noreferrer">каталоге производителя</a>.</p></div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,13rem),1fr))",gap:"1.25rem"}}>
-          {tones.map(([slug,name],index) => <Link href={"/finishing/" + slug} key={slug} style={{display:"grid",gap:".45rem"}}><span aria-hidden="true" style={toneBackground(index)} /><strong>{name}</strong></Link>)}
+          {tones.map(([slug,name,hex]) => <Link href={"/finishing/" + slug} key={slug} style={{display:"grid",gap:".45rem"}}><span aria-hidden="true" style={toneBackground(hex)} /><strong>{name}</strong><small>{slug.toUpperCase().replace("-", " ")}</small></Link>)}
         </div>
       </section>
 
