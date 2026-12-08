@@ -31,7 +31,6 @@ export default async function FinishingPage() {
         </div>
         <figure className="inner-hero-photo photo-frame">
           <Image src={images["finishing.photo"] ?? "/images/finishing-oil.png"} unoptimized={Boolean(images["finishing.photo"])} alt={images["finishing.photo"] ? "Фото отделки" : "Нанесение масла на поверхность доски"} fill preload sizes="(max-width: 760px) 100vw, 53vw" />
-          <figcaption className="photo-index">Иллюстрация отделки</figcaption>
         </figure>
       </section>
 

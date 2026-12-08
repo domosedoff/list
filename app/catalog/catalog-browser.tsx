@@ -175,8 +175,7 @@ function ProductProfileCard({
           <span className={styles.productKind}>{selected.species || "Крепёж"}</span>
           <span className={styles.sku}>{selected.sku}</span>
         </div>
-        <h3>{profile.category}</h3>
-        <p className={styles.productName}>{selected.title}</p>
+        <h3>{selected.title}</h3>
 
       {isTimber && (
         <div className={styles.selectorGrid}>
@@ -451,7 +450,7 @@ export default function CatalogBrowser({ filters = {}, familyImages = {}, phone 
                       </div>}
                       {subtypes.filter(({ label }) => !currentSubtype || label === currentSubtype).map(({ label, profiles: variants }) => (
                         <div key={label} className={styles.subtypeGroup}>
-                          {label && !currentSubtype && <h3>{label}</h3>}
+                          {label && !currentSubtype && options.length <= 1 && label !== category && <h3>{label}</h3>}
                           {!label && category === "Планкен" && <p>Для этих позиций профиль уточнит менеджер.</p>}
                           <div className={styles.profileGrid}>
                             {variants.map((profile) => <ProductProfileCard key={profile.key} profile={profile} onAdd={addToCart}

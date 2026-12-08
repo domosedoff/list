@@ -59,7 +59,7 @@ function FinishCard({ rows, brush = false, phone, photo }: { rows: readonly OilP
             <circle cx="80" cy="36" r="2" />
           </svg>
         ) : <Image src="/images/finishing-oil.png" alt="" width={400} height={300} sizes="(max-width: 700px) 90vw, 360px" />}
-        <figcaption>{photo ? "Фото категории" : "Иллюстрация категории"}</figcaption>
+        {photo && <figcaption>Фото категории</figcaption>}
       </figure>
     </article>
   );

@@ -56,7 +56,6 @@ export default async function Home() {
         <figure className="r4-hero-image">
           <Image src={hero ?? "/images/hero-warehouse.png"} alt={fields["home.heroAlt"] ?? (hero ? "Фото пиломатериалов" : defaults["home.heroAlt"])}
             fill preload unoptimized={Boolean(hero)} sizes="(max-width: 760px) 100vw, 50vw" />
-          {!hero && <figcaption>Иллюстрация</figcaption>}
         </figure>
       </section>
       <HomeFamilyPicker pickerTitle={fields["home.pickerTitle"] ?? defaults["home.pickerTitle"]}
@@ -71,8 +70,7 @@ export default async function Home() {
             <div><h3>{fields[`home.${field}Title`] ?? defaults[`home.${field}Title`]}</h3>
               <p>{fields[`home.${field}Body`] ?? defaults[`home.${field}Body`]}</p>
               <span>{task.categories.length ? "Перейти в каталог →" : "Открыть направление →"}</span></div>
-            <figure><Image src={image} alt="" fill sizes="(max-width: 760px) 38vw, 15vw" />
-              <figcaption>Иллюстрация</figcaption></figure>
+            <figure><Image src={image} alt="" fill sizes="(max-width: 760px) 38vw, 15vw" /></figure>
           </Link></li>;
         })}</ul>
       </section>
@@ -95,7 +93,6 @@ export default async function Home() {
               <Link className="material-card" href={item.href} key={item.href}>
                 <figure className="material-card-image photo-frame">
                   <Image src={image ?? item.image} unoptimized={Boolean(image)} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" />
-                  <figcaption>Иллюстрация</figcaption>
                 </figure>
                 <div className="material-card-copy">
                   <h3>{fields[`home.${item.key}Title`] ?? item.title}</h3>
@@ -122,7 +119,6 @@ export default async function Home() {
         <figure className="finish-feature-editorial-image photo-frame">
           <Image src={images["home.finishPhoto"] ?? "/images/finishing-oil.png"} unoptimized={Boolean(images["home.finishPhoto"])} alt={images["home.finishPhoto"] ? "Фото отделки" : "Иллюстрация нанесения покрытия на деревянную поверхность"} fill sizes="(max-width: 760px) 100vw, 49vw" />
           <figcaption className="editorial-image-caption editorial-image-caption-light">
-            <span>Иллюстрация обработки</span>
             <strong>Итог согласуется по выбранному материалу</strong>
           </figcaption>
         </figure>
