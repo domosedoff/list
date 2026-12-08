@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import HomeFamilyPicker from "./home-family-picker";
-import { catalogTasks } from "./catalog/catalog-taxonomy";
 import { selectCatalogFamilyImages } from "../lib/site-family-images";
 import defaults from "../lib/site-content-defaults.json";
 import { getPageContent } from "../lib/site-content";
@@ -22,7 +21,7 @@ const directions = [
     title: "Фасад и планкен",
     description: "Обсудим профиль, вид поверхности и отделку.",
     image: "/images/direction-facade.jpg",
-    href: "/catalog#facade",
+    href: "/directions/facade",
   },
   {
     key: "finishing",
@@ -34,11 +33,11 @@ const directions = [
 ] as const;
 
 const tasks = [
-  { key: "terrace", field: "terrace", image: "/images/direction-lumber.jpg" },
-  { key: "indoorFloor", field: "indoorFloor", image: "/images/profile-flooring-larch-20261124.png" },
-  { key: "facade", field: "facadeTask", image: "/images/direction-facade.jpg" },
-  { key: "ceiling", field: "ceiling", image: "/images/direction-finishing.jpg" },
-  { key: "falseBeams", field: "falseBeams", image: "/images/larch-bar-illustration-20261124.png" },
+  { key: "terrace", field: "terrace", image: "/images/terrace/hero.jpg", href: "/terrasa.html" },
+  { key: "indoorFloor", field: "indoorFloor", href: "/directions/floor", image: "/images/profile-flooring-larch-20261124.png" },
+  { key: "facade", field: "facadeTask", href: "/directions/facade", image: "/images/direction-facade.jpg" },
+  { key: "ceiling", field: "ceiling", href: "/directions/ceiling", image: "/images/direction-finishing.jpg" },
+  { key: "falseBeams", field: "falseBeams", href: "/directions/false-beams", image: "/images/larch-bar-illustration-20261124.png" },
 ] as const;
 
 export default async function Home() {
@@ -64,12 +63,12 @@ export default async function Home() {
         oilPhoto={images["catalog.oilCard.photo"]} brushPhoto={images["catalog.brushCard.photo"]}>
       <section className="page-shell r4-tasks" aria-labelledby="r4-task-title">
         <h2 id="r4-task-title">{fields["home.tasksTitle"] ?? defaults["home.tasksTitle"]}</h2>
-        <ul>{tasks.map(({ key, field, image }) => {
-          const task = catalogTasks[key];
-          return <li key={key}><Link href={{ pathname: "/catalog", query: { task: key } }} className="r4-task">
+        <Link className="text-link text-link-dark" href="/guides">Как выбрать материал →</Link>
+        <ul>{tasks.map(({ key, field, image, href }) => {
+          return <li key={key}><Link href={href} className="r4-task">
             <div><h3>{fields[`home.${field}Title`] ?? defaults[`home.${field}Title`]}</h3>
               <p>{fields[`home.${field}Body`] ?? defaults[`home.${field}Body`]}</p>
-              <span>{task.categories.length ? "Перейти в каталог →" : "Открыть направление →"}</span></div>
+              <span>Открыть направление →</span></div>
             <figure><Image src={image} alt="" fill sizes="(max-width: 760px) 38vw, 15vw" /></figure>
           </Link></li>;
         })}</ul>

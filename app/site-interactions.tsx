@@ -22,6 +22,7 @@ export function SiteHeader({ phone = businessPhone, logo, requestLabel = "Зап
         </button>
         <nav className={`main-nav${open ? " is-open" : ""}`} id="main-nav" aria-label="Основная навигация">
           <Link href="/catalog" onClick={() => setOpen(false)}>Каталог</Link>
+          <a href="/terrasa.html" onClick={() => setOpen(false)}>Терраса</a>
           <Link href="/finishing" onClick={() => setOpen(false)}>Отделка</Link>
           <Link href="/delivery" onClick={() => setOpen(false)}>Доставка</Link>
           <Link href="/contacts" onClick={() => setOpen(false)}>Контакты</Link>
