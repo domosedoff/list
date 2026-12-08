@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getPageContent } from "../../lib/site-content";
 import defaults from "../../lib/site-content-defaults.json";
+import FinishEstimate from "./finish-estimate";
+import { tones, toneBackground } from "./colors";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +35,20 @@ export default async function FinishingPage() {
           <Image src={images["finishing.photo"] ?? "/images/finishing-oil.png"} unoptimized={Boolean(images["finishing.photo"])} alt={images["finishing.photo"] ? "Фото отделки" : "Нанесение масла на поверхность доски"} fill preload sizes="(max-width: 760px) 100vw, 53vw" />
         </figure>
       </section>
+
+      <section className="finish-process page-shell section-space" id="palette">
+        <div className="section-heading"><div><p className="eyebrow">Палитра</p><h2>12 оттенков для дерева</h2></div><p className="section-intro">Визуализации оттенков, не фотографии выкрасов. Цвет и возможность нанесения на конкретный профиль согласуйте по образцу.</p></div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,13rem),1fr))",gap:"1.25rem"}}>
+          {tones.map(([slug,name],index) => <Link href={"/finishing/" + slug} key={slug} style={{display:"grid",gap:".45rem"}}><span aria-hidden="true" style={toneBackground(index)} /><strong>{name}</strong></Link>)}
+        </div>
+      </section>
+
+      <section className="finish-process page-shell section-space" id="workshop">
+        <div className="section-heading"><div><p className="eyebrow">Подготовка и покрытие</p><h2>Как готовят древесину к отделке</h2></div><p className="section-intro">Сначала смотрят на поверхность и рисунок волокон, затем подбирают покрытие и сравнивают оттенок на доске при разном освещении. Возможность обработки и срок согласуются на конкретную партию.</p></div>
+        <figure style={{margin:0}}><Image src="/images/finishing-workshop.webp" unoptimized alt="Визуализация участка подготовки и отделки древесины" width={1400} height={933} style={{width:"100%",height:"auto",borderRadius:".4rem"}} /><figcaption>Визуализация процесса, не фотография производства «Лиственницы».</figcaption></figure>
+      </section>
+
+      <FinishEstimate />
 
       <section className="finish-process page-shell section-space">
         <div className="section-heading"><div><p className="eyebrow">От выбора к результату</p><h2>{fields["finishing.processTitle"] ?? defaults["finishing.processTitle"]}</h2></div><p className="section-intro">{fields["finishing.processIntro"] ?? defaults["finishing.processIntro"]}</p></div>
