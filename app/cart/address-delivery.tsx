@@ -20,7 +20,7 @@ export function AddressDelivery({ ready, onChoice, disabled = false }:
     setBusy(true);setError("");setQuote(null);onChoice?.(null);
     try {
       const r=await fetch("/api/site/delivery",{method:"POST",headers:{"content-type":"application/json"},
-        body:JSON.stringify({address}),signal:AbortSignal.timeout(15000)});
+        body:JSON.stringify({address,addressShareAccepted:consent}),signal:AbortSignal.timeout(15000)});
       const data=await r.json();
       if(!r.ok||!data.quote) {
         setError(r.status===422?"Уточните населённый пункт, улицу и номер дома.":"Не удалось рассчитать маршрут. Попробуйте позже или уточните у менеджера.");
@@ -40,7 +40,7 @@ export function AddressDelivery({ ready, onChoice, disabled = false }:
     {ready && !manual && <>
       <label className="consent"><input type="checkbox" checked={consent} disabled={disabled || busy} onChange={e=>{
         setConsent(e.target.checked);if(!e.target.checked){setQuote(null);onChoice?.(null);}
-      }}/><span>Передать адрес в Яндекс Карты для расчёта маршрута</span></label>
+      }}/><span>Передать адрес в Яндекс Карты для расчёта маршрута. Имя и телефон не нужны.</span></label>
       <button className="button button-dark" type="button" disabled={busy||disabled||!consent||address.trim().length<8}
         onClick={()=>void calculate()}>{busy?"Считаем…":"Рассчитать доставку"}</button>
     </>}

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { deliveryAmount, estimateDelivery, verifyDelivery } from "../../lib/site-delivery.ts";
 import { POST as intake } from "../../app/api/site/intake/route.ts";
+import { POST as delivery } from "../../app/api/site/delivery/route.ts";
 
 const address="Москва, тестовая улица, дом 1";
 const secret="test-key-only-".repeat(4);
@@ -77,4 +78,49 @@ test("заявка отправляет проверенный адрес и п�
   assert.equal(saved.size,1);
   process.env.LIST_SITE_CHECKOUT_ENABLED="false";
   assert.equal((await submit()).status,503);
+});
+
+test("расчёт доставки работает отдельно от оформления заказа и требует разрешение на передачу адреса", async t => {
+  const values = {
+    LIST_SITE_DELIVERY_ENABLED: "true",
+    LIST_SITE_CHECKOUT_ENABLED: "false",
+    LIST_SITE_API_BASE_URL: "https://kb.complexmedia.ru",
+    LIST_SITE_PUBLIC_ID: "a".repeat(32),
+    LIST_SITE_ORIGIN: "https://list.example.test",
+    LIST_YANDEX_GEOCODER_KEY: keys.geocoder,
+    LIST_YANDEX_ROUTER_KEY: keys.router,
+    LIST_DELIVERY_SIGNING_KEY: secret,
+  };
+  const old = Object.fromEntries(Object.keys(values).map(k=>[k,process.env[k]]));
+  const before = globalThis.fetch;
+  Object.assign(process.env,values);
+  t.after(() => {
+    globalThis.fetch = before;
+    for(const [key,value] of Object.entries(old)) {
+      if(value===undefined) delete process.env[key]; else process.env[key]=value;
+    }
+  });
+  let calls = 0;
+  globalThis.fetch = async (url, opts) => {
+    calls++;
+    assert.equal(opts.cache,"no-store");
+    if (url.hostname === "geocode-maps.yandex.ru") return geocode();
+    assert.equal(url.hostname,"api.routing.yandex.net");
+    assert.equal(url.searchParams.get("mode"),"truck");
+    return routes();
+  };
+  const make = (origin=values.LIST_SITE_ORIGIN, allow=true) => new Request(values.LIST_SITE_ORIGIN+"/api/site/delivery", {
+    method:"POST", headers:{origin,"content-type":"application/json"},
+    body:JSON.stringify({address,addressShareAccepted:allow})
+  });
+  assert.equal((await delivery(make("https://other.example"))).status,403);
+  assert.equal((await delivery(make(undefined,false))).status,400);
+  assert.equal(calls,0);
+  const response = await delivery(make());
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).quote.rubles,3825);
+  assert.equal(calls,2);
+  assert.equal((await intake(make())).status,503);
+  process.env.LIST_SITE_DELIVERY_ENABLED = "false";
+  assert.equal((await delivery(make())).status,503);
 });

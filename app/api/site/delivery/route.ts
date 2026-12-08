@@ -1,5 +1,5 @@
 import { getSitePublicationConfig, assertSameOrigin, readRequestBody, requestJson } from "../../../../lib/site-public-api";
-import { deliveryReady, estimateDelivery } from "../../../../lib/site-delivery";
+import { deliveryQuotesEnabled, estimateDelivery } from "../../../../lib/site-delivery";
 
 export const dynamic = "force-dynamic";
 let minute = { id: -1, requests: 0 };
@@ -7,10 +7,11 @@ let day = { id: -1, requests: 0 };
 
 export async function POST(request: Request) {
   try {
-    if (process.env.LIST_SITE_CHECKOUT_ENABLED !== "true" || !deliveryReady()) return requestJson({ error: "delivery_unavailable" }, 503);
+    if (!deliveryQuotesEnabled()) return requestJson({ error: "delivery_unavailable" }, 503);
     if (!assertSameOrigin(request, getSitePublicationConfig().origin)) return requestJson({ error: "request_rejected" }, 403);
     if (request.headers.get("content-type")?.split(";",1)[0].trim() !== "application/json") return requestJson({ error: "request_rejected" }, 415);
-    const input = await readRequestBody(request, 1024) as { address?: unknown };
+    const input = await readRequestBody(request, 1024) as { address?: unknown; addressShareAccepted?: unknown };
+    if (input?.addressShareAccepted !== true) return requestJson({ error: "address_sharing_required" }, 400);
     const address = typeof input?.address === "string" ? input.address.trim() : "";
     if (address.length < 8 || address.length > 240) return requestJson({ error: "address_required" }, 400);
     const now = Date.now(), dayId = Math.floor(now / 86400000), minuteId = Math.floor(now / 60000);

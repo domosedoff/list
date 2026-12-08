@@ -29,6 +29,10 @@ export function deliveryReady() {
     && (process.env.LIST_DELIVERY_SIGNING_KEY?.length ?? 0) >= 32);
 }
 
+export function deliveryQuotesEnabled() {
+  return (process.env.LIST_SITE_DELIVERY_ENABLED === "true" || process.env.LIST_SITE_CHECKOUT_ENABLED === "true") && deliveryReady();
+}
+
 export async function estimateDelivery(input: string, keys: { geocoder: string; router: string; signing: string },
   fetcher = fetch, now = Date.now()): Promise<DeliveryQuote | null> {
   const geo = new URL("https://geocode-maps.yandex.ru/v1/");
