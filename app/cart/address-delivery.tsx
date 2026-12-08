@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { DeliveryQuote } from "../../lib/site-delivery";
+import { deliveryOrigin } from "../site-settings";
 
 export type DeliveryChoice = { fulfillment:"pickup" } | { fulfillment:"delivery"; quote:string; rubles:number } |
   { fulfillment:"manual_delivery"; address:string };
@@ -48,6 +49,7 @@ export function AddressDelivery({ ready, onChoice, disabled = false }:
     {quote && <div aria-live="polite">
       <p>{quote.address}</p><p><strong>{rubles(quote.rubles)}</strong> · {new Intl.NumberFormat("ru-RU",{maximumFractionDigits:3}).format(quote.meters/1000)} км по дороге</p>
       <small>Предварительно. Маршрут рассчитан Яндекс Картами; менеджер подтвердит условия доставки.</small>
+      <p><a href={"https://yandex.ru/maps/?rtt=auto&rtext=" + encodeURIComponent(deliveryOrigin + "~" + quote.address)} target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a></p>
       {onChoice && <div><button className="button button-dark" type="button" disabled={disabled} onClick={()=>{
         if(Date.now()>quote.expiresAt){setError("Срок расчёта истёк. Рассчитайте доставку ещё раз.");onChoice(null);return;}
         onChoice({fulfillment:"delivery",quote:quote.token,rubles:quote.rubles});
