@@ -120,6 +120,7 @@ export default function CartContents({ checkoutVersion, deliveryEnabled }: { che
                     <div>
                       <strong>{title}</strong>
                       <span>{[line.dimensions, line.length, line.grade && `Сорт ${line.grade}`, line.sku].filter(Boolean).join(" · ")}</span>
+                      {line.finishes.length > 0 && <span>Отделка под заказ: {line.finishes.join(", ")}{line.color ? " · " + line.color : ""}. Стоимость не включена.</span>}
                       <span>Запрос: {formatQuantity(line.quantity)} {line.unit}</span>
                       {item
                         ? <span>Розничная цена: {formatRetailPrice(item)}{updatedAt ? <> · обновлена <time dateTime={item.price.updated_at}>{updatedAt} МСК</time></> : null}</span>

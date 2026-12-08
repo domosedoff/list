@@ -147,7 +147,7 @@ test("renderers use live content, built-in copy/image fallbacks, and keep origin
     assert.match(source, /await getPageContent\(\)/);
     assert.match(source, /export const dynamic = "force-dynamic"/);
     assert.doesNotMatch(source, /dangerouslySetInnerHTML|kb\.complexmedia|LIST_SITE_PUBLIC_ID/);
-    assert.match(source, /href="\/request/);
+    assert.match(source, source === contacts ? /href="\/delivery"/ : /href="\/request/);
   }
   assert.match(home, /fields\["home.title"\] \?\? defaults\["home.title"\]/);
   assert.match(home, /hero \?\? "\/images\/hero-warehouse.png"/);

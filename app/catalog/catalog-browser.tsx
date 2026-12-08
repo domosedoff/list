@@ -14,6 +14,9 @@ import type { CatalogFamilyImages } from "../../lib/site-family-images";
 import { photosForVariant } from "./variant-photos";
 import styles from "./catalog.module.css";
 import { businessPhone } from "../../lib/business-phone";
+import { gnaturePalette, toneCode, tones, type Tone } from "../finishing/colors";
+import { ToneSample } from "../finishing/tone-sample";
+const finishOptions = ["Шлифовка", "Масло", "Брашировка", "Покраска"] as const;
 
 type CatalogProduct = SiteCatalogProduct;
 type ProductProfile = {
@@ -70,6 +73,12 @@ function ProductProfileCard({
   const [selectedSku, setSelectedSku] = useState(variants[0]?.sku ?? "");
   const [measurement, setMeasurement] = useState<"linear" | "area">("linear");
   const [quantityInput, setQuantityInput] = useState("1");
+  const [finishes, setFinishes] = useState<Array<(typeof finishOptions)[number]>>([]);
+  const [toneId, setToneId] = useState<Tone[0] | null>(null);
+  const family = familyName(profile.category);
+  const hasFinishes = profile.kind === "timber" && (family === "Планкен" || family === "Палубная / террасная доска");
+  const oilSelected = hasFinishes && finishes.includes("Масло");
+  const selectedTone = oilSelected ? tones.find(([id]) => id === toneId) : undefined;
   const selected = variants.find((variant) => variant.sku === selectedSku) ?? variants[0];
 
   useEffect(() => {
@@ -163,8 +172,8 @@ function ProductProfileCard({
       unit: unitLabel,
       boards,
       roundedQuantity: rounded,
-      finishes: [],
-      color: "",
+      finishes: hasFinishes ? finishes : [],
+      color: selectedTone ? toneCode(selectedTone[0]) + " · " + selectedTone[1] : "",
     });
   }
 
@@ -254,11 +263,38 @@ function ProductProfileCard({
         <p className={styles.calculationNote}>Для погонных метров менеджер отдельно подтвердит количество и доступность; сравнение с ERP в м² не выполняется.</p>
       )}
 
-      {isTimber && <p className={styles.calculationNote}>Подтверждённые варианты отделки для этой позиции пока не опубликованы.</p>}
+      {isTimber && !hasFinishes && <p className={styles.calculationNote}>Подтверждённые варианты отделки для этой позиции пока не опубликованы.</p>}
+      {hasFinishes && <fieldset className={styles.finishPicker}>
+        <legend>Отделка под заказ</legend>
+        <div className={styles.finishChoices}>
+          {finishOptions.map((option) => <label key={option} className={styles.finishOption}>
+            <input type="checkbox" checked={finishes.includes(option)} onChange={(event) => {
+              const checked = event.target.checked;
+              setFinishes((values) => finishOptions.filter((item) => item === option ? checked : values.includes(item)));
+              if (option === "Масло" && !checked) setToneId(null);
+            }} />
+            {option}
+          </label>)}
+        </div>
+        <p className={styles.calculationNote}>Цена в карточке — за материал без отделки. Возможность, цену и срок обработки подтвердит менеджер.</p>
+        {oilSelected && <>
+          <p>Выберите оттенок <a href={gnaturePalette} target="_blank" rel="noopener noreferrer">Gnature</a>:</p>
+          <div className={styles.toneChoices}>
+            {tones.map((tone) => <button key={tone[0]} type="button" className={styles.toneChoice}
+              aria-pressed={toneId === tone[0]} onClick={() => setToneId(tone[0])}>
+              <ToneSample tone={tone} /><span>{tone[1]}</span><small>{toneCode(tone[0])}</small>
+            </button>)}
+          </div>
+        </>}
+      </fieldset>}
 
         <button className={styles.addButton} type="button" disabled={!canAdd} onClick={addToCart}>Добавить в корзину</button>
       </div>
       <aside className={styles.productPhoto} aria-label="Фотографии выбранного товара">
+        {selectedTone && <figure className={styles.finishPreview}>
+          <ToneSample tone={selectedTone} hero />
+          <figcaption>{toneCode(selectedTone[0])} · {selectedTone[1]}. Фото выкраса Gnature; оттенок на этой доске проверьте по физическому образцу.</figcaption>
+        </figure>}
         {photos.length ? (
           <div className={styles.variantGallery}>
             {photos.map(({ src, exact }) => (

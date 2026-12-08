@@ -884,3 +884,15 @@
   .categoryGroups, .profileGrid { grid-template-columns: minmax(0, 1fr); }
   .categoryGroupOpen .categorySummary { grid-template-columns: minmax(78px, 1fr) minmax(0, 1.35fr) auto; }
 }
+
+.finishPicker { min-width: 0; margin: 1rem 0; padding: .8rem; border: 1px solid rgba(100, 84, 65, .25); border-radius: .65rem; }
+.finishPicker legend { padding: 0 .35rem; font-weight: 650; }
+.finishChoices { display: flex; flex-wrap: wrap; gap: .45rem .85rem; }
+.finishOption { display: inline-flex; gap: .3rem; align-items: center; }
+.finishOption input { width: auto; margin: 0; }
+.toneChoices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.7rem), 1fr)); gap: .4rem; }
+.toneChoice { min-width: 0; background: var(--paper); color: var(--ink); text-align: left; padding: .28rem; border: 1px solid rgba(100, 84, 65, .3); border-radius: .55rem; cursor: pointer; overflow-wrap: anywhere; }
+.toneChoice span, .toneChoice small { display: block; font-size: .73rem; }
+.toneChoice[aria-pressed="true"] { outline: 2px solid #576d4e; outline-offset: -2px; }
+.finishPreview { width: 100%; margin: 0 0 .75rem; }
+.finishPreview figcaption { color: var(--ink-soft); text-align: left; margin-top: .4rem; font-size: .82rem; }

@@ -76,7 +76,11 @@ test("catalog shows the no-photo state and synthetic fixture is development-only
   const route = readFileSync(new URL("../../app/api/site/catalog/route.ts", import.meta.url), "utf8");
   assert.match(component, /Фото пока нет/u);
   assert.match(component, /Подтверждённые варианты отделки для этой позиции пока не опубликованы/u);
-  assert.doesNotMatch(component, /FINISH_OPTIONS|Покраска|брашировка/u);
+  assert.match(component, /family === "Планкен" \|\| family === "Палубная \/ террасная доска"/u);
+  assert.match(component, /"Шлифовка", "Масло", "Брашировка", "Покраска"/u);
+  assert.match(component, /oilSelected = hasFinishes && finishes\.includes\("Масло"\)/u);
+  assert.match(component, /<ToneSample tone=\{selectedTone\} hero/u);
+  assert.match(component, /color: selectedTone \? toneCode\(/u);
   assert.doesNotMatch(component, /next\/image|PROFILE_IMAGES|CATEGORY_IMAGES/u);
   assert.match(route, /process\.env\.NODE_ENV === "development" && process\.env\.LIST_SITE_SYNTHETIC_FIXTURE === "all"/u);
   assert.match(component, /feed\.mode === "synthetic" && process\.env\.NODE_ENV === "development"/u);
