@@ -1,28 +1,42 @@
+import { Breadcrumbs } from "../breadcrumbs";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { DeliveryCalculator } from "../site-interactions";
-import { deliveryRateRubPerKm } from "../site-settings";
+import { getPageContent } from "../../lib/site-content";
+import defaults from "../../lib/site-content-defaults.json";
+import { AddressDelivery } from "../cart/address-delivery";
+import { deliveryReady } from "../../lib/site-delivery";
+import { warehouseEstimateEnabled } from "../../lib/site-warehouse-estimate";
+import { WarehouseEstimate } from "./warehouse-estimate";
 
-export const metadata: Metadata = { title: "Доставка — Лиственница", description: "Стоимость доставки со склада 41-й км рассчитывается по маршруту и подтверждается менеджером." };
+export const dynamic = "force-dynamic";
 
-export default function DeliveryPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const { fields } = await getPageContent();
+  return { title: fields["seo.deliveryTitle"] ?? defaults["seo.deliveryTitle"],
+    description: fields["seo.deliveryDescription"] ?? defaults["seo.deliveryDescription"] };
+}
+
+export default async function DeliveryPage() {
+  const { fields, images } = await getPageContent();
+  const useWarehouseEstimate = warehouseEstimateEnabled();
   return (
     <main>
+    <div className="page-shell"><Breadcrumbs items={[{ label: "Доставка" }]} /></div>
       <section className="inner-hero page-shell delivery-hero">
         <div className="inner-hero-copy">
-          <p className="eyebrow">Доставка со склада 41-й км</p>
-          <h1>Маршрут,<br /><em>который считаем.</em></h1>
-          <p>Стоимость доставки рассчитывается по расстоянию от склада. Перед оформлением менеджер подтвердит маршрут и итоговую сумму.</p>
-          <a className="text-link text-link-dark" href="#delivery-calculation">Как устроен расчёт</a>
+          <p className="eyebrow">{fields["delivery.eyebrow"] ?? defaults["delivery.eyebrow"]}</p>
+          <h1>{<>Доставка<br /><em>до объекта.</em></>}</h1>
+          <p>{"Укажите адрес и посмотрите предварительную стоимость доставки."}</p>
+          <a className="text-link text-link-dark" href="#delivery-calculation">Рассчитать доставку</a>
         </div>
         <figure className="inner-hero-photo photo-frame">
-          <Image src="/images/hero-warehouse.png" alt="Подготовленная партия пиломатериалов на складе" fill preload sizes="(max-width: 760px) 100vw, 53vw" />
+          <Image src={images["delivery.photo"] ?? "/images/hero-warehouse.png"} unoptimized={Boolean(images["delivery.photo"])} alt="Подготовленная партия пиломатериалов на складе" fill preload sizes="(max-width: 760px) 100vw, 53vw" />
         </figure>
       </section>
       <section className="delivery-detail page-shell section-space" id="delivery-calculation">
-        <div className="delivery-explainer"><p className="eyebrow">Как считаем</p><h2>Расстояние<br /><em>× ставка за км.</em></h2><p>Сначала подтверждаем маршрут от склада 41-й км. Итоговую стоимость менеджер сообщит до оформления заказа.</p><div className="delivery-formula"><span>ФОРМУЛА</span><strong>расстояние × ставка за км</strong></div><Link className="button button-dark" href="/request">Уточнить доставку</Link></div>
-        <DeliveryCalculator rate={deliveryRateRubPerKm} />
+        <div className="delivery-explainer"><p className="eyebrow">Перед заказом</p><h2>Стоимость<br /><em>доставки.</em></h2><p>Калькулятор показывает предварительную сумму. Менеджер уточнит объём заказа, подходящую машину и условия подъезда. Разгрузка в расчёт не входит.</p><Link className="button button-dark" href="/request">Уточнить доставку</Link></div>
+        {useWarehouseEstimate ? <WarehouseEstimate /> : <AddressDelivery ready={process.env.LIST_SITE_CHECKOUT_ENABLED === "true" && deliveryReady()} />}
       </section>
     </main>
   );

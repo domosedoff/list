@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {renderYandexGoods} from './yandex-goods.mjs';
+const photos='/api/site/content/12345678-1234-1234-1234-123456789abc';
+const now=Date.parse("2026-01-01T00:00:00Z");
+const start=new Date(now-1000).toISOString(), end=new Date(now+1000).toISOString();
+const make=(sku,over={})=>({sku,title:'S & <tag> "Ж"\u0001',description:'Тестовое описание & параметры',kind:'hardware',unit:'шт',categoryId:1,categoryName:'Крепеж & метизы',photo:photos,exactPhoto:true,...over});
+const products=[make('SKU-1'), make('SKU-2',{kind:'timber',unit:'м2'}), make('SKU-3',{exactPhoto:false}), make('SKU-4'),make('SKU-5'),make('SKU-5')];
+const items=products.map(p=>({sku:p.sku,price:{basis_unit:p.unit,currency:'RUB',amount_kopecks:12345}}));
+const catalog={freshness:'fresh',as_of:start,valid_until:end,items};
+const stock={ok:true,checked_at:start,valid_until:end,statusBySku:{'SKU-1':'fulfillable','SKU-2':'fulfillable','SKU-3':'fulfillable','SKU-4':'manager_confirmation_required','SKU-5':'fulfillable'}};
+const args={origin:'https://example.com',shop:'Лес & доски',company:'Тестовое ООО',catalog,stock,products,now};
+const xml=renderYandexGoods(args);
+assert.equal(renderYandexGoods({...args,catalog:{...catalog,freshness:'stale'}}),null);
+assert.equal(renderYandexGoods({...args,stock:{...stock,valid_until:start}}),null);
+assert.equal(renderYandexGoods({...args,products:products.slice(1)}),null);
+assert.equal(renderYandexGoods({...args,origin:'http://example.com'}),null);
+assert.equal((xml.match(/<offer /g)??[]).length,1);
+assert.ok(xml.includes("<url>https://example.com/catalog?sku=SKU-1</url>"));
+assert.match(xml, /<price>123\.45<\/price>/);
+const updated={...catalog,items:items.map(item=>item.sku==="SKU-1" ? {...item,price:{...item.price,amount_kopecks:9910}} : item)};
+assert.match(renderYandexGoods({...args,catalog:updated}), /<price>99\.10<\/price>/);
+assert.equal(renderYandexGoods({...args,stock:{...stock,statusBySku:{...stock.statusBySku,"SKU-1":"verification_required"}}}),null);
+process.stdout.write(xml);
+

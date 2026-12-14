@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
+import { isPublicCatalogCategory } from "../../app/catalog/catalog-taxonomy.ts";
 import { GET as getCatalog } from "../../app/api/site/catalog/route.ts";
 import { buildStockValidationRequest, filterPublishedProducts, findPublishedVariant } from "../../lib/site-checkout.ts";
 
@@ -30,7 +31,7 @@ function assertNoStockData(value) {
   }
 }
 
-test("current 267-SKU catalog keeps exact identity, canonical feed UOM, and server-only availability", async () => {
+test("public assortment hides only painted boards and keeps exact identity, canonical feed UOM, and server-only availability", async () => {
   const staticCatalog = JSON.parse(readFileSync(path.join(root, "app/catalog/catalog-products.json"), "utf8"));
   const timber = staticCatalog.products.find((product) => product.kind === "timber");
   assert.ok(timber, "current assortment contains timber variants");
@@ -46,16 +47,18 @@ test("current 267-SKU catalog keeps exact identity, canonical feed UOM, and serv
     const browser = await response.json();
     assert.equal(response.status, 200);
     assert.equal(browser.mode, "synthetic");
-    assert.equal(browser.products.length, 267);
-    assert.equal(new Set(browser.products.map((product) => product.sku)).size, 267);
-    assert.equal(browser.catalog.items.length, 267);
+    const hidden = staticCatalog.products.filter(({ category }) => !isPublicCatalogCategory(category)).map(({ sku }) => sku);
+    assert.equal(hidden.length, 3);
+    const expectedSkus = staticCatalog.products.map(({ sku }) => sku).filter((sku) => !hidden.includes(sku)).sort();
+    assert.deepEqual(browser.products.map(({ sku }) => sku).sort(), expectedSkus);
+    assert.deepEqual(browser.catalog.items.map(({ sku }) => sku).sort(), expectedSkus);
     const publicProduct = browser.products.find((product) => product.sku === timber.sku);
     assert.deepEqual(publicProduct, timber);
     assert.equal(Object.hasOwn(publicProduct, "image"), false);
     assertNoStockData(browser);
 
     const visibleProducts = filterPublishedProducts(browser.products, browser.catalog.freshness, browser.mode, browser.catalog.items);
-    assert.equal(visibleProducts.length, 267);
+    assert.equal(visibleProducts.length, 264);
 
     const staticOnly = filterPublishedProducts(staticCatalog.products, "fresh", "live", []);
     assert.deepEqual(staticOnly, [], "the static assortment is never a price/feed fallback");

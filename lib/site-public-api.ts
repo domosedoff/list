@@ -55,10 +55,13 @@ export class PublicSiteApiError extends Error {
   }
 }
 
-type ApiConfig = {
+type SitePublicationConfig = {
   baseUrl: URL;
   publicId: string;
   origin: string;
+};
+
+type ApiConfig = SitePublicationConfig & {
   maxFeedAgeSeconds: number | null;
   stockToken: string | null;
 };
@@ -124,9 +127,6 @@ function apiConfig(resource: "catalog" | "validation"): ApiConfig {
     throw new PublicSiteApiError("integration_disabled");
   }
 
-  const rawBase = process.env.LIST_SITE_API_BASE_URL;
-  const publicId = text(process.env.LIST_SITE_PUBLIC_ID, 32);
-  const rawOrigin = process.env.LIST_SITE_ORIGIN;
   const maxFeedAgeSeconds = resource === "catalog"
     ? (/^\d{1,3}$/u.test(process.env.LIST_SITE_MAX_FEED_AGE_SECONDS ?? "")
       ? Number(process.env.LIST_SITE_MAX_FEED_AGE_SECONDS) : 0)
@@ -135,12 +135,20 @@ function apiConfig(resource: "catalog" | "validation"): ApiConfig {
   const validStockToken = stockToken !== null && /^[A-Za-z0-9_-]{43}$/u.test(stockToken)
     && Buffer.from(stockToken, "base64url").length === 32
     && Buffer.from(stockToken, "base64url").toString("base64url") === stockToken;
-  if (!rawBase || !publicId || !/^[A-Za-z0-9_-]{32}$/u.test(publicId) || !rawOrigin
-    || (resource === "catalog" && (maxFeedAgeSeconds === null || maxFeedAgeSeconds < 1 || maxFeedAgeSeconds > 300))
+  if ((resource === "catalog" && (maxFeedAgeSeconds === null || maxFeedAgeSeconds < 1 || maxFeedAgeSeconds > 300))
     || (resource === "validation" && !validStockToken)) {
     throw new PublicSiteApiError("integration_not_configured");
   }
+  return { ...getSitePublicationConfig(), maxFeedAgeSeconds, stockToken };
+}
 
+export function getSitePublicationConfig(): SitePublicationConfig {
+  const rawBase = process.env.LIST_SITE_API_BASE_URL;
+  const publicId = text(process.env.LIST_SITE_PUBLIC_ID, 32);
+  const rawOrigin = process.env.LIST_SITE_ORIGIN;
+  if (!rawBase || !publicId || !/^[A-Za-z0-9_-]{32}$/u.test(publicId) || !rawOrigin) {
+    throw new PublicSiteApiError("integration_not_configured");
+  }
   let baseUrl: URL;
   let siteOrigin: URL;
   try {
@@ -154,10 +162,10 @@ function apiConfig(resource: "catalog" | "validation"): ApiConfig {
     || siteOrigin.pathname !== "/" || siteOrigin.search || siteOrigin.hash || rawOrigin !== siteOrigin.origin) {
     throw new PublicSiteApiError("integration_not_configured");
   }
-  return { baseUrl, publicId, origin: siteOrigin.origin, maxFeedAgeSeconds, stockToken };
+  return { baseUrl, publicId, origin: siteOrigin.origin };
 }
 
-function endpoint(config: ApiConfig, resource: "catalog" | "stock-validation"): URL {
+function endpoint(config: ApiConfig, resource: "catalog" | "wholesale" | "stock-validation" | "retail-discounts"): URL {
   return new URL(`/api/public/site/${encodeURIComponent(config.publicId)}/${resource}`, config.baseUrl);
 }
 
@@ -258,16 +266,58 @@ async function platformJson(url: URL, init: RequestInit, limit: number, fetcher:
   }
 }
 
-export async function getPublicSiteCatalog(now = Date.now()): Promise<PublicSiteCatalog> {
+// Share only an active catalog request. Never reuse an already served snapshot.
+let catalogInFlight: Promise<unknown> | null = null;
+
+export async function getPublicSiteCatalog(now?: number): Promise<PublicSiteCatalog> {
   const config = apiConfig("catalog");
-  const payload = await platformJson(endpoint(config, "catalog"), {
+  if (!catalogInFlight) {
+    const query = platformJson(endpoint(config, "catalog"), {
+      method: "GET",
+      headers: { accept: "application/json", origin: config.origin },
+    }, MAX_CATALOG_RESPONSE_BYTES);
+    catalogInFlight = query;
+    const clear = () => { if (catalogInFlight === query) catalogInFlight = null; };
+    void query.then(clear, clear);
+  }
+  const payload = await catalogInFlight;
+  // The platform takes its timestamp when it handles our request, not when we start it.
+  return parsePublicRetailCatalog(payload, config.maxFeedAgeSeconds!, now ?? Date.now());
+}
+
+export type RetailDiscountRule = { minimum: number; rate: number };
+
+export async function getPublicRetailDiscounts(): Promise<RetailDiscountRule[]> {
+  const config = apiConfig("catalog");
+  const payload = await platformJson(endpoint(config, "retail-discounts"), {
+    method: "GET",
+    headers: { accept: "application/json", origin: config.origin },
+  }, 8 * 1024);
+  if (!isRecord(payload) || !onlyKeys(payload, ["rules"]) || !Array.isArray(payload.rules) || payload.rules.length > 20) {
+    throw new PublicSiteApiError("invalid_upstream_response", 503);
+  }
+  let previous = 0;
+  return payload.rules.map(rule => {
+    if (!isRecord(rule) || !onlyKeys(rule, ["minimum", "rate"])
+      || typeof rule.minimum !== "number" || !Number.isSafeInteger(rule.minimum) || rule.minimum <= previous
+      || typeof rule.rate !== "number" || !Number.isInteger(rule.rate) || rule.rate <= 0 || rule.rate > 10_000) {
+      throw new PublicSiteApiError("invalid_upstream_response", 503);
+    }
+    previous = rule.minimum;
+    return { minimum: rule.minimum, rate: rule.rate };
+  });
+}
+
+export async function getPublicWholesaleCatalog(): Promise<PublicSiteCatalog> {
+  const config = apiConfig("catalog");
+  const payload = await platformJson(endpoint(config, "wholesale"), {
     method: "GET",
     headers: { accept: "application/json", origin: config.origin },
   }, MAX_CATALOG_RESPONSE_BYTES);
-  return parsePublicRetailCatalog(payload, config.maxFeedAgeSeconds!, now);
+  return parsePublicRetailCatalog(payload, config.maxFeedAgeSeconds!, Date.now());
 }
 
-function requestJson(body: unknown, status: number, headers: HeadersInit = {}): Response {
+export function requestJson(body: unknown, status: number, headers: HeadersInit = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -285,15 +335,15 @@ function requestFailure(status: number, error: "request_rejected" | "request_too
   return requestJson(error === "line_limit_exceeded" ? { error, max_lines: MAX_STOCK_VALIDATION_LINES } : { error }, status);
 }
 
-function assertSameOrigin(request: Request, expectedOrigin: string): boolean {
+export function assertSameOrigin(request: Request, expectedOrigin: string): boolean {
   const received = request.headers.get("origin");
   if (received !== expectedOrigin || request.headers.get("sec-fetch-site") === "cross-site") return false;
   return true;
 }
 
-async function readRequestBody(request: Request): Promise<unknown> {
+export async function readRequestBody(request: Request, limit = MAX_STOCK_VALIDATION_BODY_BYTES): Promise<unknown> {
   const contentLength = request.headers.get("content-length");
-  if (contentLength && /^\d+$/u.test(contentLength) && Number(contentLength) > MAX_STOCK_VALIDATION_BODY_BYTES) {
+  if (contentLength && /^\d+$/u.test(contentLength) && Number(contentLength) > limit) {
     throw new PublicSiteApiError("request_too_large", 413);
   }
   const reader = request.body?.getReader();
@@ -304,7 +354,7 @@ async function readRequestBody(request: Request): Promise<unknown> {
     const part = await reader.read();
     if (part.done) break;
     size += part.value.byteLength;
-    if (size > MAX_STOCK_VALIDATION_BODY_BYTES) {
+    if (size > limit) {
       await reader.cancel();
       throw new PublicSiteApiError("request_too_large", 413);
     }
@@ -411,6 +461,15 @@ export async function handleSiteStockValidation(request: Request, dependencies: 
   }
 
   try {
+    await checkStock(config, lines, dependencies.fetcher, dependencies.now);
+    return requestJson({ ok: true, next_step: "manager_confirmation" }, 200);
+  } catch {
+    return requestFailure(503, "validation_unavailable");
+  }
+}
+
+// Server-only: the public cart handler still redacts per-SKU responses.
+async function checkStock(config: ApiConfig, lines: StockValidationLine[], fetcher = fetch, now = Date.now) {
     const upstream = await platformJson(endpoint(config, "stock-validation"), {
       method: "POST",
       headers: {
@@ -420,12 +479,17 @@ export async function handleSiteStockValidation(request: Request, dependencies: 
         authorization: `Bearer ${config.stockToken}`,
       },
       body: JSON.stringify({ lines }),
-    }, MAX_VALIDATION_RESPONSE_BYTES, dependencies.fetcher);
-    if (!validValidationResponse(upstream, lines.length, (dependencies.now ?? Date.now)())) {
-      return requestFailure(503, "validation_unavailable");
+    }, MAX_VALIDATION_RESPONSE_BYTES, fetcher);
+    if (!validValidationResponse(upstream, lines.length, now())) {
+      throw new PublicSiteApiError("validation_unavailable");
     }
-    return requestJson({ ok: true, next_step: "manager_confirmation" }, 200);
-  } catch {
-    return requestFailure(503, "validation_unavailable");
-  }
+    return upstream as { ok: true; checked_at: string; valid_until: string; results: { line_index: number; status: string }[] };
+}
+
+export async function checkFeedStock(lines: StockValidationLine[]) {
+  const checked = await checkStock(apiConfig("validation"), parseStockValidationLines({ lines }));
+  return {
+    ok: true, checked_at: checked.checked_at, valid_until: checked.valid_until,
+    statusBySku: Object.fromEntries(checked.results.map(r => [lines[r.line_index].sku, r.status])),
+  };
 }

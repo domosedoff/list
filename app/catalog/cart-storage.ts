@@ -14,7 +14,15 @@ export type CartLine = {
   color: string;
 };
 
-let cartSnapshot: CartLine[] = [];
+const emptyCart: CartLine[] = [];
+let cartSnapshot = emptyCart;
+const listeners = new Set<() => void>();
+export const cartSnapshotForClient = () => cartSnapshot;
+export const cartSnapshotForServer = () => emptyCart;
+export function subscribeCart(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
 const LEGACY_CART_KEY = "listvennitsa-cart-v1";
 
 function cloneCart(cart: CartLine[]): CartLine[] {
@@ -51,6 +59,7 @@ export function readCart(): CartLine[] {
   return cloneCart(cartSnapshot);
 }
 
-export function saveCart(cart: CartLine[]) {
-  cartSnapshot = cloneCart(cart.filter(isCartLine));
+export function saveCart(cart: CartLine[] | ((current: CartLine[]) => CartLine[])) {
+  cartSnapshot = cloneCart((typeof cart === "function" ? cart(cartSnapshot) : cart).filter(isCartLine));
+  listeners.forEach(listener => listener());
 }

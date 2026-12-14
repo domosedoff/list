@@ -1,0 +1,7 @@
+.summary{display:grid;gap:.42rem;margin:1.1rem 0;padding:1rem;background:#f6f5f0;border-radius:.65rem}
+.summary dl{display:grid;gap:.4rem;margin:0}
+.summary dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem}
+.summary dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.summary del{color:#6d6a60;display:inline-block;margin-right:.45rem}
+.summary small{color:#59554d}
+.amount{font-variant-numeric:tabular-nums}

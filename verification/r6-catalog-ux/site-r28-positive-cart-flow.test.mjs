@@ -119,11 +119,12 @@ test("an exact current timber SKU runs from synthetic retail catalog through the
 
     const cardSource = readFileSync(path.join(root, "app/catalog/catalog-browser.tsx"), "utf8");
     assert.match(cardSource, /feedStatus === "fresh" && feedItem \?/u);
-    assert.match(cardSource, /aria-label="Розничная цена из платформы"/u);
+    assert.match(cardSource, /<span>Длина<\/span>[\s\S]*<span>Цена<\/span>/u);
+    assert.doesNotMatch(cardSource, /Цена обновлена|Каталог платформы на|Розничная цена/u);
     assert.match(cardSource, /formatRetailPrice\(feedItem\)/u);
     assert.match(cardSource, /sku: selected\.sku/u);
     assert.match(cardSource, /unit: unitLabel/u);
-    assert.match(cardSource, /synthetic && process\.env\.NODE_ENV === "development" && <small>Синтетическая цена локального теста<\/small>/u);
+    assert.match(cardSource, /ЛОКАЛЬНЫЙ ТЕСТ: показаны синтетические позиции и цены/u);
 
     const cartLine = {
       id: "r28-synthetic-cart-line",
