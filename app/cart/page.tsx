@@ -16,7 +16,7 @@ export default function CartPage() {
     <main>
       <section className={`catalog-list page-shell ${styles.catalogPage}`} aria-label="Корзина">
         <Breadcrumbs items={[{label:"Каталог",href:"/catalog"},{label:"Корзина"}]} />
-        <CartContents checkoutVersion={process.env.LIST_SITE_CHECKOUT_ENABLED === "true" ? process.env.LIST_SITE_CONSENT_POLICY_VERSION ?? null : null} deliveryEnabled={warehouseEstimateEnabled()} />
+        <CartContents checkoutVersion={process.env.LIST_SITE_CHECKOUT_ENABLED === "true" ? process.env.LIST_SITE_CONSENT_POLICY_VERSION ?? null : null} deliveryEnabled={warehouseEstimateEnabled()} pickupPilot={process.env.LIST_SITE_PICKUP_PILOT_ENABLED === "true"} />
       </section>
     </main>
   );

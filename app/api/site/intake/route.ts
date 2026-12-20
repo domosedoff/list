@@ -1,5 +1,6 @@
 import { getSitePublicationConfig, assertSameOrigin, readRequestBody, requestJson } from "../../../../lib/site-public-api";
 import { verifyDelivery } from "../../../../lib/site-delivery";
+import { isPickupPilotCart } from "../../../../lib/pickup-pilot";
 
 export const dynamic = "force-dynamic";
 function checkoutVersion() {
@@ -31,6 +32,9 @@ export async function POST(request: Request) {
       return true;
     });
     if (!allowed) return requestJson({ error: "request_rejected" }, 400);
+    if (process.env.LIST_SITE_PICKUP_PILOT_ENABLED === "true"
+      && (body.fulfillment !== "pickup" || !isPickupPilotCart(body.lines)))
+      return requestJson({ error: "pickup_pilot_only" }, 422);
     const headers = { origin: config.origin, "idempotency-key": key, "content-type": "application/json" };
     const intake = new URL("/api/public/site/" + config.publicId + "/intake",config.baseUrl);
     const common = { headers, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(8000) } as const;

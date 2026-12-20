@@ -8,6 +8,7 @@ import { buildStockValidationRequest, findPublishedVariant, requestStockValidati
 import { formatSnapshotAsOf } from "../../lib/site-freshness";
 import { cartQuantityAtMinimum, cartQuantityStep, changeCartQuantity } from "./cart-quantity";
 import CheckoutForm from "./checkout-form";
+import { isPickupPilotCart } from "../../lib/pickup-pilot";
 import { AddressDelivery, rubles, type DeliveryChoice } from "./address-delivery";
 import { calculateLinePricing, formatSiteMoney } from "../../lib/site-line-pricing";
 import { parseRetailDiscountRules, priceCart, type DiscountRule } from "../../lib/site-cart-pricing";
@@ -19,7 +20,7 @@ function formatQuantity(value: number): string {
   return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 3 }).format(value);
 }
 
-export default function CartContents({ checkoutVersion, deliveryEnabled }: { checkoutVersion: string | null; deliveryEnabled: boolean }) {
+export default function CartContents({ checkoutVersion, deliveryEnabled, pickupPilot = false }: { checkoutVersion: string | null; deliveryEnabled: boolean; pickupPilot?: boolean }) {
   const feed = useSiteCatalog();
   const productsBySku = useMemo(
     () => new Map<string, SiteVariant & SiteCatalogProduct>(feed.products.map((product) => [product.sku, product])),
@@ -158,8 +159,10 @@ export default function CartContents({ checkoutVersion, deliveryEnabled }: { che
               {feed.mode==="live" && rules===null && <small>Скидка уточняется. Показана цена материалов до скидки.</small>}
             </section>
             {duplicate && checkoutVersion && <p role="alert">Оставьте одну строку на артикул. Разные варианты отделки укажите в комментарии.</p>}
-            {checkoutVersion ? <CheckoutForm version={checkoutVersion} deliveryEnabled={deliveryEnabled}
-              lines={orderLines} goodsTotal={goodsTotal} onBusy={setChecking} onPlaced={code=>{saveCart([]);setReceipt(code);}}/> : <>
+            {checkoutVersion && pickupPilot && orderLines && !isPickupPilotCart(orderLines) &&
+              <p role="status">На сайте пока можно заказать для самовывоза по одной упаковке кляймеров 50 и 150 шт. Остальные товары оформляет менеджер.</p>}
+            {checkoutVersion ? <CheckoutForm version={checkoutVersion} deliveryEnabled={deliveryEnabled} pickupPilot={pickupPilot}
+              lines={pickupPilot && orderLines && !isPickupPilotCart(orderLines) ? null : orderLines} goodsTotal={goodsTotal} onBusy={setChecking} onPlaced={code=>{saveCart([]);setReceipt(code);}}/> : <>
               <AddressDelivery ready={deliveryEnabled} warehouse onEstimate={setDelivery} disabled={checking} />
               <p className={styles.cartNote}>Оформление через менеджера: <a href={businessPhone.href}>{businessPhone.label}</a>. Онлайн-оплаты и автоматического резерва пока нет.</p>
               {message && <p className={messageError ? styles.feedBanner : styles.addStatus} role={messageError ? "alert" : "status"}>{message}</p>}

@@ -6,8 +6,8 @@ import { AddressDelivery, rubles, type DeliveryChoice } from "./address-delivery
 
 type Line = {sku:string;quantity:string;unit:string;requested_options?:Record<string,string>};
 
-export default function CheckoutForm({version,deliveryEnabled,lines,goodsTotal,onPlaced,onBusy}:
-  {version:string;deliveryEnabled:boolean;lines:Line[]|null;goodsTotal:number|null;onPlaced:(receipt:string)=>void;onBusy:(busy:boolean)=>void}) {
+export default function CheckoutForm({version,deliveryEnabled,pickupPilot=false,lines,goodsTotal,onPlaced,onBusy}:
+  {version:string;deliveryEnabled:boolean;pickupPilot?:boolean;lines:Line[]|null;goodsTotal:number|null;onPlaced:(receipt:string)=>void;onBusy:(busy:boolean)=>void}) {
   const [mode,setMode]=useState("pickup");
   const [delivery,setDelivery]=useState<DeliveryChoice|null>(null);
   const [error,setError]=useState("");
@@ -30,6 +30,7 @@ export default function CheckoutForm({version,deliveryEnabled,lines,goodsTotal,o
         headers:{"content-type":"application/json","idempotency-key":attempt.current.key},signal:AbortSignal.timeout(12000)});
       const data=await r.json();
       if(r.ok&&typeof data.receipt==="string") onPlaced(data.receipt);
+      else if(data.error==="pickup_pilot_only") setError("Доступен только самовывоз: по одной упаковке кляймеров 50 и 150 шт.");
       else if(data.error==="quote_expired") setError("Срок расчёта истёк. Пересчитайте доставку перед отправкой.");
       else if(data.error==="cart_changed") setError("Не удалось подтвердить позиции. Проверьте варианты и количество в корзине.");
       else setError("Не удалось подтвердить отправку. Корзина сохранена. Повторите с теми же данными, чтобы не создать дубль.");
@@ -41,7 +42,7 @@ export default function CheckoutForm({version,deliveryEnabled,lines,goodsTotal,o
     <fieldset disabled={busy}>
       <legend>Получение</legend>
       <label className="consent"><input type="radio" name="fulfillment" checked={mode==="pickup"} onChange={()=>setMode("pickup")}/><span>Самовывоз · рынок 41-й км МКАД</span></label>
-      <label className="consent"><input type="radio" name="fulfillment" checked={mode==="delivery"} onChange={()=>{setMode("delivery");setDelivery(null);}}/><span>Доставка на объект</span></label>
+      {!pickupPilot && <label className="consent"><input type="radio" name="fulfillment" checked={mode==="delivery"} onChange={()=>{setMode("delivery");setDelivery(null);}}/><span>Доставка на объект</span></label>}
       {mode==="delivery" && <AddressDelivery ready={deliveryEnabled} warehouse onChoice={setDelivery} disabled={busy}/>}
       {mode==="delivery" && delivery?.fulfillment==="delivery" && <p role="status">Адрес доставки подтверждён.</p>}
       <div className="form-row">
@@ -55,7 +56,9 @@ export default function CheckoutForm({version,deliveryEnabled,lines,goodsTotal,o
       {mode==="delivery" && delivery?.fulfillment==="delivery" && <p>Доставка: {rubles(delivery.rubles)}</p>}
       {goodsTotal !== null && (mode==="pickup" || delivery?.fulfillment==="delivery") &&
         <p><strong>Предварительно всего: {rubles(goodsTotal + (mode==="delivery" && delivery?.fulfillment==="delivery" ? delivery.rubles : 0))}</strong></p>}
-      <p>Без онлайн-оплаты. Менеджер подтвердит наличие, сумму и условия отгрузки. Товар пока не резервируется.</p>
+      {pickupPilot
+        ? <p>Продавец: ООО «Лиственница». Оплата при самовывозе, без предоплаты на сайте. Дождитесь подтверждения менеджера; заявка сама по себе не резервирует товар.</p>
+        : <p>Без онлайн-оплаты. Менеджер подтвердит наличие, сумму и условия отгрузки. Товар пока не резервируется.</p>}
       {error && <p role="alert">{error}</p>}
       <button className="button button-dark" type="submit" disabled={!lines||busy}>{busy?"Отправляем…":"Передать заявку менеджеру"}</button>
     </fieldset>
