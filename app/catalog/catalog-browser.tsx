@@ -89,6 +89,8 @@ function ProductProfileCard({
 
   const feedItem = findPublishedVariant(feedItems, selected);
   const photos = feedStatus === "fresh" && feedItem ? photosForVariant(selected, variants) : [];
+  const klyaymerIllustration = !photos.length && feedStatus === "fresh" && feedItem
+    && (selected.sku === "41KM-0013" || selected.sku === "41KM-0014");
 
   const speciesOptions = [...new Set(variants.map((variant) => variant.species ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru", { numeric: true }));
   const selectedSpecies = selected.species ?? "";
@@ -292,7 +294,7 @@ function ProductProfileCard({
           <>✓ Добавлено в корзину · <Link href="/cart">Перейти в корзину</Link></>}
         </div>
       </div>
-      <aside className={styles.productPhoto} aria-label="Фотографии выбранного товара">
+      <aside className={styles.productPhoto} aria-label="Изображения выбранного товара">
         {selectedTone && <figure className={styles.finishPreview}>
           <ToneSample tone={selectedTone} hero />
           <figcaption>{toneCode(selectedTone[0])} · {selectedTone[1]}. Фото выкраса Gnature; оттенок на этой доске проверьте по физическому образцу.</figcaption>
@@ -307,6 +309,12 @@ function ProductProfileCard({
               </figure>
             ))}
           </div>
+        ) : klyaymerIllustration ? (
+          <figure className={styles.variantPhoto}>
+            <img className={styles.skuPhoto} src="/catalog-illustrations/klyaymer.webp"
+              alt="Иллюстрация кляймера для вагонки" loading="lazy" />
+            <figcaption>Иллюстрация. Внешний вид товара и упаковки может отличаться.</figcaption>
+          </figure>
         ) : <>
           <span className={styles.photoMark} aria-hidden="true">＋</span>
           <strong>Фото пока нет</strong>
