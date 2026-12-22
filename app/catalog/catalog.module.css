@@ -109,6 +109,32 @@
   text-align: left;
 }
 
+.categorySummaryWithImage {
+  grid-template-columns: minmax(0, 1fr) 112px 24px;
+}
+
+.categoryThumb {
+  display: grid;
+  gap: 3px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.categoryThumb > span {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #e9e2d4;
+}
+
+.categoryThumb img {
+  object-fit: cover;
+}
+
+.categoryThumb small {
+  font-size: 9px;
+}
+
 .categorySummary:hover .categoryTitle {
   color: var(--clay);
 }
@@ -180,6 +206,38 @@
   display: grid;
   align-content: start;
   gap: 14px;
+}
+
+.illustration {
+  min-width: 0;
+  margin: 0;
+  align-self: start;
+  border: 1px solid var(--line);
+  background: #f3f0e7;
+}
+
+.illustrationFrame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.illustrationFrame img {
+  object-fit: cover;
+}
+
+.illustration figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.illustration figcaption strong {
+  color: var(--forest-deep);
+  font-size: 14px;
 }
 
 .productPhoto {
@@ -561,6 +619,14 @@
     grid-template-columns: minmax(0, 1fr) 20px;
     gap: 12px;
     padding: 13px;
+  }
+
+  .categorySummaryWithImage {
+    grid-template-columns: minmax(0, 1fr) 68px 20px;
+  }
+
+  .categoryThumb small {
+    font-size: 8px;
   }
 
   .profileGrid {

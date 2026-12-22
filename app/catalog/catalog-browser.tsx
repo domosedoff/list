@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { catalogIllustration } from "./catalog-illustrations";
 import { useEffect, useMemo, useState } from "react";
 import { readCart, saveCart, type CartLine } from "./cart-storage";
 import { displayCategory, groupCatalogProfiles } from "./catalog-taxonomy";
@@ -92,6 +94,7 @@ function ProductProfileCard({
       .map((variant) => [variant.lengthM, variant.lengthLabel ?? `${variant.lengthM} м`]),
   )].sort(([left], [right]) => Number(left) - Number(right));
   const isTimber = selected.kind === "timber";
+  const illustration = catalogIllustration(selected.category, selected.species);
   const asOfLabel = formatSnapshotAsOf(snapshotAsOf);
   const priceUpdatedLabel = formatSnapshotAsOf(feedItem?.price.updated_at);
   const lengthM = selected.lengthM ?? 0;
@@ -267,11 +270,19 @@ function ProductProfileCard({
 
         <button className={styles.addButton} type="button" disabled={!canAdd} onClick={addToCart}>Добавить в корзину</button>
       </div>
-      <aside className={styles.productPhoto} aria-label={`Фотография товара ${profile.category} отсутствует`}>
-        <span className={styles.photoMark} aria-hidden="true">＋</span>
-        <strong>Фото пока нет</strong>
-        <p>Подтверждённое фото этой позиции ещё не добавлено.</p>
-      </aside>
+      {illustration ? (
+        <figure className={styles.illustration}>
+          <div className={styles.illustrationFrame}>
+            <Image src={illustration} alt={"Иллюстрация профиля " + profile.category} fill sizes="(max-width: 760px) 100vw, 45vw" />
+          </div>
+          <figcaption><strong>Иллюстрация профиля</strong><span>Внешний вид и цвет условны. Фото конкретной позиции уточняйте.</span></figcaption>
+        </figure>
+      ) : (
+        <aside className={styles.productPhoto} aria-label="Фото позиции отсутствует">
+          <span className={styles.photoMark} aria-hidden="true">＋</span>
+          <strong>Фото пока нет</strong>
+        </aside>
+      )}
     </article>
   );
 }
@@ -374,13 +385,15 @@ export default function CatalogBrowser() {
         <div className={styles.categoryGroups}>
           {categories.map(({ category, profiles }, index) => {
             const isOpen = openCategory === category;
+            const categoryImage = profiles.flatMap((profile) => profile.variants)
+              .map((variant) => catalogIllustration(variant.category, variant.species)).find(Boolean);
             const variantsInCategory = profiles.reduce((total, profile) => total + profile.variants.length, 0);
             const panelId = `catalog-category-${index}`;
 
             return (
               <section className={styles.categoryGroup} key={category}>
                 <button
-                  className={styles.categorySummary}
+                  className={styles.categorySummary + (categoryImage ? " " + styles.categorySummaryWithImage : "")}
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={panelId}
@@ -391,6 +404,10 @@ export default function CatalogBrowser() {
                     <span className={styles.categoryTitle}>{category}</span>
                     <span className={styles.variantCount}>{variantsInCategory} точных вариантов</span>
                   </span>
+                  {categoryImage && <span className={styles.categoryThumb} aria-hidden="true">
+                    <span><Image src={categoryImage} alt="" fill sizes="(max-width: 760px) 68px, 112px" /></span>
+                    <small>Иллюстрация</small>
+                  </span>}
                   <span className={`${styles.chevron}${isOpen ? ` ${styles.chevronOpen}` : ""}`} aria-hidden="true">⌄</span>
                 </button>
 

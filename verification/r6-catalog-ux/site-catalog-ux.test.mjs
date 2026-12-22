@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import productsData from "../../app/catalog/catalog-products.json" with { type: "json" };
 import previewVariants from "../../lib/site-public-preview-variants.json" with { type: "json" };
 import { displayCategory, groupCatalogProfiles } from "../../app/catalog/catalog-taxonomy.ts";
+import { catalogIllustration } from "../../app/catalog/catalog-illustrations.ts";
 
 const products = productsData.products;
 
@@ -71,15 +72,25 @@ test("development preview fixture covers exact identities but contains no invent
   }
 });
 
-test("catalog shows the no-photo state and synthetic fixture is development-only", () => {
+test("catalog illustrations are explicitly labelled, local, and match exact profile and species", () => {
   const component = readFileSync(new URL("../../app/catalog/catalog-browser.tsx", import.meta.url), "utf8");
   const route = readFileSync(new URL("../../app/api/site/catalog/route.ts", import.meta.url), "utf8");
   assert.match(component, /Фото пока нет/u);
+  assert.match(component, /Иллюстрация профиля/u);
+  assert.match(component, /Внешний вид и цвет условны/u);
+  assert.match(component, /catalogIllustration\(selected\.category, selected\.species\)/u);
   assert.match(component, /Подтверждённые варианты отделки для этой позиции пока не опубликованы/u);
-  assert.doesNotMatch(component, /FINISH_OPTIONS|Покраска|брашировка|Масло/u);
-  assert.doesNotMatch(component, /next\/image|PROFILE_IMAGES|CATEGORY_IMAGES/u);
+  assert.doesNotMatch(component, /FINISH_OPTIONS|Покраска|брашировка|Масло|PROFILE_IMAGES|CATEGORY_IMAGES/u);
   assert.match(route, /process\.env\.NODE_ENV === "development" && process\.env\.LIST_SITE_SYNTHETIC_FIXTURE === "all"/u);
   assert.match(component, /synthetic && process\.env\.NODE_ENV === "development"/u);
+  for (const product of products) {
+    const image = catalogIllustration(product.category, product.species);
+    assert.ok(image && /^\/images\/[a-z0-9/-]+\.(png|webp)$/u.test(image), product.sku);
+    assert.ok(existsSync(new URL("../../public" + image, import.meta.url)), image);
+  }
+  assert.notEqual(catalogIllustration("Брусок", "Листвинница"), catalogIllustration("Брусок", "Хвоя(ель,сосна)"));
+  assert.equal(catalogIllustration("Брусок", "неизвестная порода"), null);
+  assert.equal(catalogIllustration("неизвестный профиль", null), null);
 });
 
 test("Docker context excludes nested candidates and prunes synthetic fixture files before runtime copy", () => {
