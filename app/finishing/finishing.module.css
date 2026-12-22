@@ -1,0 +1,214 @@
+.heroActions, .noteActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+}
+
+.options, .planning, .priceNote {
+  scroll-margin-top: 100px;
+}
+
+.options {
+  padding-top: 20px;
+}
+
+.sectionIntro {
+  max-width: 660px;
+}
+
+.sectionIntro h2, .priceNote h2 {
+  margin: 0 0 14px;
+}
+
+.sectionIntro > p:not(:first-child), .priceNote > div:first-child > p:last-child {
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.finishGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.finishCard {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: #f8f5ed;
+}
+
+.diagramPanel {
+  padding: 22px;
+  background: #e9e2d4;
+  border-bottom: 1px solid var(--line);
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 150px;
+  fill: #d5bb94;
+  stroke: #846344;
+  stroke-width: 1.6;
+}
+
+.diagram path {
+  fill: none;
+}
+
+.diagramPanel span, .cardNumber, .result span {
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.diagramPanel span {
+  display: block;
+  margin-top: 8px;
+}
+
+.cardBody {
+  padding: 22px;
+}
+
+.cardNumber {
+  margin: 0 0 8px;
+  color: var(--clay);
+}
+
+.cardBody h3 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 2.5vw, 32px);
+}
+
+.cardBody p, .cardBody details, .calculator p, .noteActions p {
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.cardBody details {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.cardBody summary {
+  cursor: pointer;
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.cardBody details p {
+  margin-bottom: 0;
+}
+
+.planning, .priceNote {
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, .85fr);
+  gap: clamp(28px, 6vw, 80px);
+  align-items: start;
+}
+
+.checklist {
+  padding: 0;
+  margin: 22px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.checklist li {
+  display: grid;
+  gap: 4px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.checklist span {
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.calculator {
+  padding: clamp(20px, 3vw, 36px);
+  background: #e9e4d9;
+  border: 1px solid var(--line);
+}
+
+.calculator h3 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3vw, 36px);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.fields label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.fields input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: #fffdf7;
+  border: 1px solid #cfc5b5;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.result {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 0;
+  border-block: 1px solid #cfc5b5;
+}
+
+.result strong {
+  color: var(--forest);
+  font-size: clamp(22px, 3vw, 32px);
+}
+
+.calculator .calculatorNote, .noteActions p {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.priceNote {
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+
+.noteActions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+@media (max-width: 760px) {
+  .finishGrid, .planning, .priceNote {
+    grid-template-columns: 1fr;
+  }
+
+  .heroActions {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}
+
