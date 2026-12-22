@@ -39,34 +39,26 @@
   background: #f8f5ed;
 }
 
-.diagramPanel {
-  padding: 22px;
+.cardImage {
+  margin: 0;
   background: #e9e2d4;
   border-bottom: 1px solid var(--line);
 }
 
-.diagram {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 150px;
-  fill: #d5bb94;
-  stroke: #846344;
-  stroke-width: 1.6;
+.cardImage > div {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
 }
 
-.diagram path {
-  fill: none;
+.cardImage img {
+  object-fit: cover;
 }
 
-.diagramPanel span, .cardNumber, .result span {
+.cardImage figcaption {
+  padding: 8px 14px;
   color: var(--ink-soft);
   font-size: 11px;
-}
-
-.diagramPanel span {
-  display: block;
-  margin-top: 8px;
 }
 
 .cardBody {

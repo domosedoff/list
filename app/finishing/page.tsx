@@ -14,36 +14,24 @@ const finishes = [
     title: "Шлифовка",
     description: "Подготовка поверхности и выравнивание фактуры перед дальнейшей обработкой.",
     detail: "Уточните профиль, состояние поверхности и какие стороны доски нужно обработать.",
-    pattern: "smooth",
+    image: "/images/generated/finishing-sanding.webp",
+    alt: "Иллюстрация шлифовки деревянной доски",
   },
   {
     title: "Масло и цвет",
     description: "Покрытие меняет восприятие оттенка и рисунка древесины. Итог лучше согласовать по образцу.",
     detail: "Подготовьте образец желаемого оттенка. Состав и возможность его применения подтвердит менеджер.",
-    pattern: "oil",
+    image: "/images/generated/finishing-oil.webp",
+    alt: "Иллюстрация нанесения масла на древесину",
   },
   {
     title: "Брашировка",
     description: "Обработка для более выраженной текстуры древесины вдоль волокон.",
     detail: "Уточните желаемую фактуру и профиль. Возможность обработки зависит от выбранного материала.",
-    pattern: "brush",
+    image: "/images/generated/finishing-brushing.webp",
+    alt: "Иллюстрация брашировки деревянной доски",
   },
 ] as const;
-
-function SurfaceDiagram({ pattern }: { pattern: typeof finishes[number]["pattern"] }) {
-  const lines = pattern === "smooth"
-    ? ["M14 28 C80 25 150 30 266 26", "M14 49 C92 46 170 52 266 48", "M14 71 C100 67 174 74 266 69", "M14 94 C95 91 171 97 266 92"]
-    : pattern === "oil"
-      ? ["M14 25 C55 14 72 37 108 27 S180 15 214 25 S248 30 266 23", "M14 47 C54 36 79 59 116 47 S181 34 217 47 S249 52 266 44", "M14 73 C56 61 86 82 122 70 S190 61 225 72 S251 76 266 70", "M14 98 C58 87 93 105 130 95 S193 86 228 96 S250 102 266 94"]
-      : ["M14 24 C62 10 78 38 117 23 S179 12 217 24 S246 31 266 20", "M14 35 C55 21 79 47 119 33 S180 25 221 35 S248 42 266 32", "M14 51 C55 36 82 63 124 48 S183 41 223 51 S251 57 266 47", "M14 66 C54 52 83 78 128 64 S186 55 226 66 S252 73 266 62", "M14 82 C57 67 87 94 130 80 S190 71 228 82 S254 89 266 78", "M14 99 C57 84 91 109 134 96 S192 88 230 98 S254 105 266 94"];
-
-  return (
-    <svg className={styles.diagram} viewBox="0 0 280 120" aria-hidden="true">
-      <rect x="4" y="4" width="272" height="112" rx="3" />
-      {lines.map((line) => <path key={line} d={line} />)}
-    </svg>
-  );
-}
 
 export default function FinishingPage() {
   return (
@@ -73,10 +61,10 @@ export default function FinishingPage() {
         <div className={styles.finishGrid}>
           {finishes.map((finish, index) => (
             <article className={styles.finishCard} key={finish.title}>
-              <div className={styles.diagramPanel}>
-                <SurfaceDiagram pattern={finish.pattern} />
-                <span>Схема поверхности</span>
-              </div>
+              <figure className={styles.cardImage}>
+                <div><Image src={finish.image} alt={finish.alt} fill sizes="(max-width: 760px) 100vw, 33vw" /></div>
+                <figcaption>ИИ-иллюстрация обработки</figcaption>
+              </figure>
               <div className={styles.cardBody}>
                 <p className={styles.cardNumber}>0{index + 1}</p>
                 <h3>{finish.title}</h3>
