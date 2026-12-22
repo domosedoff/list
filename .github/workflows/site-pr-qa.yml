@@ -38,12 +38,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -f release-evidence/catalog-family-home-r1/RELEASE_MANIFEST.json ]]; then
+          if [[ -f release-evidence/catalog-refresh-r1/RELEASE_MANIFEST.json ]]; then
+            node verification/catalog-refresh-r1/verify-release-manifest.mjs
+            node verification/catalog-refresh-r1/run-tests.mjs
+          elif [[ -f release-evidence/catalog-family-home-r1/RELEASE_MANIFEST.json ]]; then
             node verification/catalog-family-home-r1/run-tests.mjs
           else
             node verification/r6-catalog-ux/run-tests.mjs
           fi
-
       - name: Build Docker image from exact release payload
         id: image
         shell: bash
@@ -56,32 +58,42 @@ jobs:
           import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, rmSync } from "node:fs";
           import path from "node:path";
           const root = realpathSync(process.cwd());
+          const refreshManifestRelative = "release-evidence/catalog-refresh-r1/RELEASE_MANIFEST.json";
           const candidateManifestRelative = "release-evidence/catalog-family-home-r1/RELEASE_MANIFEST.json";
+          const refreshManifest = existsSync(path.join(root, refreshManifestRelative));
           const candidateManifest = process.env.GITHUB_EVENT_NAME === "pull_request" && existsSync(path.join(root, candidateManifestRelative));
-          const manifestPath = path.join(root, candidateManifest ? candidateManifestRelative : "release-evidence/r6-catalog-ux-r1/RELEASE_MANIFEST.json");
-          const expectedManifestSha = candidateManifest
-            ? "cf58326fe588533eabe1f7db10839cd482676b76af959521831a13623ba4877c"
-            : "36599c0f8e65cdb07de3145eec711b6295fafff2b05e7b35261781316cad2568";
+          const manifestPath = path.join(root, refreshManifest ? refreshManifestRelative : candidateManifest ? candidateManifestRelative : "release-evidence/r6-catalog-ux-r1/RELEASE_MANIFEST.json");
+          const expectedManifestSha = refreshManifest
+            ? "339cc3e894cbad5b0bbc6e31ec0bb4361a30133494e3c4d4ea0d234a3e1e5f4c"
+            : candidateManifest
+              ? "cf58326fe588533eabe1f7db10839cd482676b76af959521831a13623ba4877c"
+              : "36599c0f8e65cdb07de3145eec711b6295fafff2b05e7b35261781316cad2568";
           const bytes = readFileSync(manifestPath);
           const manifestSha = createHash("sha256").update(bytes).digest("hex");
           assert.equal(manifestSha, expectedManifestSha, "release manifest hash changed");
           const manifest = JSON.parse(bytes.toString("utf8"));
-          if (candidateManifest) {
+          if (refreshManifest) {
+            assert.equal(manifest.candidate, "listvennitsa-catalog-refresh-r1");
+            assert.equal(manifest.deployment_allowed, false);
+            assert.equal(manifest.base.parent_commit, "6cae8d1f1760fad5611a67a40ddb3d54a30a0817");
+          } else if (candidateManifest) {
             assert.equal(manifest.candidate, "listvennitsa-catalog-family-home-r1");
             assert.equal(manifest.deployment_allowed, false);
             assert.equal(manifest.base.commit, "6ad880f752e4bcf9b5b95f7941685886af32c35a");
           }
-          assert.equal(manifest.source_payload.file_count, 76);
-          assert.equal(manifest.source_payload.aggregate_sha256 ?? manifest.source_payload.tree_sha256, candidateManifest
-            ? "4c12f5561bfa57390fdd003ac8b6a836d49a6ae8503968c7a0dfbdf43181817c"
-            : "09fb18e517bddacb0775cdba51cdcd7d33ddbcc18d3495cdc2b5d93bfeb2acd5");
+          assert.equal(manifest.source_payload.file_count, refreshManifest ? 77 : 76);
+          assert.equal(manifest.source_payload.aggregate_sha256 ?? manifest.source_payload.tree_sha256, refreshManifest
+            ? "42923550a5f511770081ca80baa458fbff43bdf1ccce4751ad15014408afe075"
+            : candidateManifest
+              ? "4c12f5561bfa57390fdd003ac8b6a836d49a6ae8503968c7a0dfbdf43181817c"
+              : "09fb18e517bddacb0775cdba51cdcd7d33ddbcc18d3495cdc2b5d93bfeb2acd5");
           const context = path.resolve(process.env.SITE_DOCKER_CONTEXT);
           const runnerTemp = realpathSync(process.env.RUNNER_TEMP);
           assert.ok(context.startsWith(runnerTemp + path.sep), "Docker context must stay under runner temp");
           rmSync(context, { recursive: true, force: true });
           mkdirSync(context, { recursive: true });
           const files = manifest.source_payload.files;
-          assert.equal(files.length, 76);
+          assert.equal(files.length, refreshManifest ? 77 : 76);
           for (const entry of files) {
             assert.equal(path.isAbsolute(entry.path), false);
             assert.equal(entry.path.split(/[\\/]/u).includes(".."), false);
@@ -98,7 +110,10 @@ jobs:
           }
           console.log(`manifest ${manifestSha}; source payload ${files.length} files verified`);
           NODE
-          if [[ "$GITHUB_EVENT_NAME" == "pull_request" && -f release-evidence/catalog-family-home-r1/RELEASE_MANIFEST.json ]]; then
+          if [[ -f release-evidence/catalog-refresh-r1/RELEASE_MANIFEST.json ]]; then
+            image="listvennitsa-site:catalog-refresh-r1-${GITHUB_RUN_ID}"
+            manifest_sha="$(sha256sum release-evidence/catalog-refresh-r1/RELEASE_MANIFEST.json | cut -d' ' -f1)"
+          elif [[ "$GITHUB_EVENT_NAME" == "pull_request" && -f release-evidence/catalog-family-home-r1/RELEASE_MANIFEST.json ]]; then
             image="listvennitsa-site:pr-${GITHUB_RUN_ID}"
             manifest_sha="$(sha256sum release-evidence/catalog-family-home-r1/RELEASE_MANIFEST.json | cut -d' ' -f1)"
           else
