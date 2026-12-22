@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import CatalogBrowser from "./catalog-browser";
+import catalogData from "./catalog-products.json";
+import { buildCatalogNavigation } from "./catalog-taxonomy";
 import styles from "./catalog.module.css";
 
 export const metadata: Metadata = {
@@ -8,10 +10,11 @@ export const metadata: Metadata = {
 };
 
 export default function CatalogPage() {
+  const navigation = buildCatalogNavigation(catalogData.products);
   return (
     <main>
       <section className={`catalog-list page-shell ${styles.catalogPage}`} aria-label="Каталог товаров">
-        <CatalogBrowser />
+        <CatalogBrowser navigation={navigation} />
       </section>
     </main>
   );

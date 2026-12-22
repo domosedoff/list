@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-05",
+  "candidate_base": "6ad880f752e4bcf9b5b95f7941685886af32c35a",
+  "r6_manifest_sha256": "36599c0f8e65cdb07de3145eec711b6295fafff2b05e7b35261781316cad2568",
+  "source_files_copied_and_verified": 76,
+  "preview": {
+    "url": "http://127.0.0.1:3431",
+    "bind_address": "127.0.0.1",
+    "synthetic_fixture": "all",
+    "other_list_site_variables_present": false,
+    "routes_http_200": ["/", "/catalog", "/api/site/catalog"],
+    "synthetic_catalog_items": 267,
+    "no_platform_or_business_writes": true
+  },
+  "browser": {
+    "surface": "ChatGPT in-app browser",
+    "captured_pixels": {"width": 1264, "height": 720},
+    "exact_desktop_1440x900_verified": false,
+    "exact_mobile_390x844_verified": false,
+    "viewport_override_available": false,
+    "screenshot_exported_to_file": false
+  },
+  "observations": {
+    "home_navigation_and_source_selectors_rendered": true,
+    "families_rendered": 14,
+    "exact_fresh_synthetic_feed_rows_rendered": 267,
+    "positive_exact_sku": "41KM-0004",
+    "synthetic_price_kopecks": 123450,
+    "synthetic_price_basis_unit": "шт",
+    "synthetic_price_label_visible": true,
+    "absent_sku_query": "41KM-0015",
+    "absent_sku_query_returns_no_rows": true,
+    "stock_quantity_or_status_visible": false,
+    "unsupported_product_photo_used": false,
+    "cookie_notice_overlaps_card_until_dismissed": true
+  },
+  "limitations": [
+    "Preview uses only the development synthetic fixture; the amount is not a live price.",
+    "The host browser exposed no viewport override, so the requested 1440x900 and 390x844 visual checks remain open.",
+    "The browser tool did not export screenshot bytes to a local artifact."
+  ],
+  "preview_server_stopped": true,
+  "port_3431_listener_count_after_stop": 0
+}

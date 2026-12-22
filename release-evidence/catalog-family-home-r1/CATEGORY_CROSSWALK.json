@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "candidate": "listvennitsa-catalog-family-home-r1",
+  "base_commit": "6ad880f752e4bcf9b5b95f7941685886af32c35a",
+  "source": {
+    "source_snapshot_manifest_sha256": "42c4a0a56c51f5bb7be5e84d8a44a30507dc56e70caf2c5f5bacac0869658362",
+    "safe_projection_sha256": "017e0da744a7c95c567c38725cf6b2ffea2e40ebfe48464a31157b0277a3329d",
+    "sku_count": 267,
+    "source_category_count": 19,
+    "projection_contains_price_stock_status_images_or_erp_ids": false
+  },
+  "invariants": {
+    "presentation_grouping_only": true,
+    "source_category_sku_dimensions_length_and_unit_preserved": true,
+    "active_variants_require_fresh_exact_public_feed_row": true,
+    "static_source_is_navigation_only_and_never_a_price_or_variant_fallback": true,
+    "missing_variant_is_hidden": true,
+    "stale_or_error_feed_clears_variant_rows_prices_and_catalog_actions": true,
+    "inventory_quantity_or_status_reaches_browser": false,
+    "images_or_cms_media_fields_added": false
+  },
+  "all_other_source_categories": "Remain separate families/profiles under their exact source category label; no semantic merge is inferred.",
+  "variant_crosswalk_path": "release-evidence/catalog-family-home-r1/SKU_VARIANT_CROSSWALK.json",
+  "families": [
+    {
+      "label": "Брусок",
+      "source_categories": ["Брусок"],
+      "material_values": "Use only each exact non-empty source species value; keep Хвоя(ель,сосна) intact."
+    },
+    {
+      "label": "Вагонка (штиль)",
+      "source_categories": ["Вагонка (штиль)", "Вагонка(штиль)"],
+      "profile_label": "Вагонка (штиль)",
+      "normalization_scope": "Display only; keep both source category links and every original SKU."
+    },
+    {
+      "label": "Планкен",
+      "profiles": [
+        {"source_category": "Планкен", "display_label": "Планкен — профиль не указан"},
+        {"source_category": "Планкен (прямой)", "display_label": "Планкен — прямой"},
+        {"source_category": "Планкен (косой)", "display_label": "Планкен — косой"}
+      ],
+      "generic_profile_inference": false
+    },
+    {
+      "label": "Рейка",
+      "profiles": [
+        {"source_category": "Рейка", "display_label": "Рейка — тип не указан"},
+        {"source_category": "Рейка декоративная", "display_label": "Рейка декоративная"},
+        {"source_category": "Рейка строительная", "display_label": "Рейка строительная"}
+      ]
+    },
+    {"label": "Термо косой", "source_categories": ["Термо косой"], "merge_with": null},
+    {"label": "Термопланкен(косой)", "source_categories": ["Термопланкен(косой)"], "merge_with": null},
+    {"label": "Палубная доска", "source_categories": ["Палубная доска"], "merge_with": null},
+    {"label": "Террасная доска", "source_categories": ["Террасная доска"], "merge_with": null}
+  ],
+  "homepage": {
+    "selectors": [
+      {"label": "Порода", "source": "Exact non-empty timber species values only."},
+      {"label": "Профиль / тип", "source": "Exact source category profiles; do not infer unknown profile or finish."}
+    ],
+    "category_navigation": [
+      {"label": "Терраса", "source_categories": ["Террасная доска", "Палубная доска"]},
+      {"label": "Пол внутри", "source_categories": ["Паркет", "Пол"]}
+    ],
+    "unsupported_tiles": ["Фасад", "Потолок"],
+    "finish_color_selector": false,
+    "paint_code_interpretation": false,
+    "falshebalka_visible_without_exact_published_row": false
+  },
+  "media": {
+    "approved_product_photos": 0,
+    "product_photo_state": "Фото пока нет",
+    "illustrative_images_used_as_product_substitutes": false,
+    "cms_media_contract_added": false
+  },
+  "source_copy_decisions": [
+    {
+      "source_value": "Листвинница",
+      "state": "unresolved",
+      "handling": "Preserve exact source text in the snapshot, SKU crosswalk and material filter; do not normalize it for display or identity matching until the owner confirms copy wording."
+    }
+  ],
+  "platform_contract": {
+    "release_manifest_sha256": "cec27210872b9bfaf0d8f3b3dbb376145bf41c1b28be2f0f6e847550fcf7fc08",
+    "api_contract_sha256": "d33442585f26a61d0be21e732fc08bf964cf1c9c4ac9b5bcbf77b67f9813a83e",
+    "mapping_contract_sha256": "7c18eba6f9698df54522e58ea32a5604b3904ce3b6b8f14c165c5ec787e0fea7"
+  }
+}

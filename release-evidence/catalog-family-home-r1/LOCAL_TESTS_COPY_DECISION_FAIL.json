@@ -1,0 +1,11 @@
+{
+  "command": "node verification/catalog-family-home-r1/run-tests.mjs",
+  "node_version": "v22.16.0",
+  "exit_code": 1,
+  "output_log_path": "release-evidence/catalog-family-home-r1/LOCAL_TESTS_COPY_DECISION_FAIL.log",
+  "output_log_sha256": "35ce9fd046f0223ff7de77383804dbc728a7899b33fed0dbc152a1a9cc8e069e",
+  "tests": 38,
+  "passed": 37,
+  "failed": 1,
+  "skipped": 0
+}

@@ -1,121 +1,115 @@
-import Image from "next/image";
 import Link from "next/link";
+import catalogData from "./catalog/catalog-products.json";
+import { buildCatalogNavigation, sourceMaterialOptions } from "./catalog/catalog-taxonomy";
 
-const directions = [
+const sourceProducts = catalogData.products;
+const navigation = buildCatalogNavigation(sourceProducts);
+const materialOptions = sourceMaterialOptions(sourceProducts);
+const profileOptions = navigation
+  .filter((family) => family.kind === "timber")
+  .flatMap((family) => family.profiles)
+  .sort((left, right) => left.category.localeCompare(right.category, "ru", { numeric: true }));
+
+function catalogHrefForCategories(categories: string[]) {
+  const params = new URLSearchParams();
+  for (const category of categories) params.append("category", category);
+  return "/catalog?" + params.toString();
+}
+
+const categoryDirections = [
   {
-    title: "Пиломатериалы",
-    description: "Начнём с назначения, профиля и нужных размеров.",
-    image: "/images/direction-lumber.jpg",
-    href: "/catalog#lumber",
+    title: "Терраса",
+    categories: ["Террасная доска", "Палубная доска"],
+    href: catalogHrefForCategories(["Террасная доска", "Палубная доска"]),
   },
   {
-    title: "Фасад и планкен",
-    description: "Обсудим профиль, вид поверхности и отделку.",
-    image: "/images/direction-facade.jpg",
-    href: "/catalog#facade",
-  },
-  {
-    title: "Отделка",
-    description: "Шлифование, масло, цвет и брашировка — по согласованию.",
-    image: "/images/direction-finishing.jpg",
-    href: "/finishing",
+    title: "Пол внутри",
+    categories: ["Паркет", "Пол"],
+    href: catalogHrefForCategories(["Паркет", "Пол"]),
   },
 ];
 
 export default function Home() {
   return (
     <main className="site-home">
-      <section className="editorial-hero page-shell">
-        <div className="editorial-hero-copy">
+      <section className="catalog-home-hero page-shell">
+        <div className="catalog-home-copy">
           <p className="eyebrow"><span className="eyebrow-mark" aria-hidden="true" />Лиственница · склад 41-й км</p>
-          <h1>Пиломатериал<br />под задачу.<br /><em>Длина — по<br />партии.</em></h1>
-          <p className="editorial-lede">Цены показываются только для точных вариантов с актуальной публикацией платформы. Остатки посетителям не раскрываются; проверка корзины не создаёт заказ или резерв.</p>
+          <h1>Материал<br /><em>по точному варианту.</em></h1>
+          <p className="editorial-lede">На сайте показываются только опубликованные платформой варианты и розничные цены. Остатки посетителям не раскрываются.</p>
           <div className="editorial-actions">
-            <Link className="button button-dark" href="/catalog">Выбрать материал</Link>
-            <Link className="text-link text-link-dark" href="/request">Обсудить с менеджером</Link>
+            <Link className="button button-dark" href="/catalog">Открыть каталог</Link>
+            <Link className="text-link text-link-dark" href="/request">Связаться с менеджером</Link>
           </div>
-          <p className="editorial-caveat"><span aria-hidden="true">◆</span> Запрос не подтверждает заказ и не резервирует остаток.</p>
+          <p className="editorial-caveat"><span aria-hidden="true">◆</span> Цена и точные характеристики относятся к опубликованной позиции с исходным SKU.</p>
         </div>
 
-        <figure className="editorial-hero-visual photo-frame">
-          <Image src="/images/hero-warehouse.png" alt="Иллюстративное изображение штабеля пиломатериалов" fill preload sizes="(max-width: 760px) 100vw, 52vw" />
-          <figcaption className="editorial-image-caption">
-            <span>Иллюстрация материала</span>
-            <strong>Фактический вид склада и партии может отличаться</strong>
-          </figcaption>
-        </figure>
+        <form className="catalog-start-form" action="/catalog" method="get" aria-label="Быстрый выбор материала">
+          <p className="eyebrow">Быстрый выбор</p>
+          <label>
+            <span>Порода</span>
+            <select name="species" defaultValue="">
+              <option value="">Все породы</option>
+              {materialOptions.map((species) => <option key={species} value={species}>{species}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Профиль / тип</span>
+            <select name="profile" defaultValue="">
+              <option value="">Все профили и типы</option>
+              {profileOptions.map((profile) => <option key={profile.key} value={profile.key}>{profile.category}</option>)}
+            </select>
+          </label>
+          <button className="button button-accent" type="submit">Показать варианты</button>
+          <small>Вариант и цена отображаются, только если они опубликованы платформой.</small>
+        </form>
 
-        <div className="editorial-hero-footer">
-          <span>ЛИСТВЕННИЦА / МОСКВА</span>
-          <span>МАТЕРИАЛ · ДЛИНА · ОТДЕЛКА</span>
+        <div className="catalog-home-footer" aria-label="Правила каталога">
+          <span>ТОЧНЫЙ SKU</span><span>ОПУБЛИКОВАННАЯ ЦЕНА</span><span>ОСТАТКИ НЕ ПОКАЗЫВАЮТСЯ</span>
         </div>
       </section>
 
-      <section className="process-strip" aria-label="Как проходит подбор и оформление">
+      <section className="process-strip" aria-label="Как пользоваться каталогом">
         <div className="page-shell process-strip-inner">
-          <div className="process-strip-heading"><p className="eyebrow">Четыре шага</p><p>От задачи до согласованной доставки</p></div>
+          <div className="process-strip-heading"><p className="eyebrow">Каталог</p><p>От выбора семейства к точной позиции</p></div>
           <ol className="process-strip-list">
-            <li><span>01</span><div><strong>Материал</strong><small>позиция и профиль</small></div></li>
-            <li><span>02</span><div><strong>Длина</strong><small>варианты в карточке товара</small></div></li>
-            <li><span>03</span><div><strong>Отделка</strong><small>цвет и фактура</small></div></li>
-            <li><span>04</span><div><strong>Доставка</strong><small>маршрут и стоимость</small></div></li>
+            <li><span>01</span><div><strong>Семейство</strong><small>категория из источника</small></div></li>
+            <li><span>02</span><div><strong>Профиль / тип</strong><small>только точное название</small></div></li>
+            <li><span>03</span><div><strong>Размер и длина</strong><small>сохраняют исходный SKU</small></div></li>
+            <li><span>04</span><div><strong>Цена</strong><small>только свежая публикация</small></div></li>
           </ol>
         </div>
       </section>
 
-      <section className="direction-editorial">
+      <section className="direction-editorial" aria-labelledby="category-directions-title">
         <div className="page-shell direction-editorial-inner">
           <div className="direction-editorial-heading">
             <div>
-              <p className="eyebrow">С чем помогаем разобраться</p>
-              <h2>Начните<br /><em>с материала.</em></h2>
+              <p className="eyebrow">Переход по категориям</p>
+              <h2 id="category-directions-title">Начните<br /><em>с раздела.</em></h2>
             </div>
-            <p>Это направления для запроса, не онлайн-каталог с подтверждёнными остатками.</p>
+            <p>Ссылки открывают только указанные категории каталога.</p>
           </div>
-          <div className="material-card-grid">
-            {directions.map((item) => (
-              <Link className="material-card" href={item.href} key={item.title}>
-                <figure className="material-card-image photo-frame">
-                  <Image src={item.image} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" />
-                  <figcaption>Иллюстрация</figcaption>
-                </figure>
-                <div className="material-card-copy">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  <span className="material-card-link">Подробнее</span>
-                </div>
+          <div className="category-direction-grid">
+            {categoryDirections.map((direction) => (
+              <Link className="category-direction-card" href={direction.href} key={direction.title}>
+                <span className="category-direction-kicker">Категории</span>
+                <h3>{direction.title}</h3>
+                <p>{direction.categories.join(" · ")}</p>
+                <span className="material-card-link">Открыть раздел</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="finish-feature-editorial page-shell section-space">
-        <div className="finish-feature-editorial-copy">
-          <p className="eyebrow">Материал и поверхность</p>
-          <h2>Отделку выбирают<br /><em>вместе с доской.</em></h2>
-          <p>Можно обсудить шлифование, масло, цвет и брашировку. Доступность, состав и стоимость конкретной обработки менеджер подтвердит отдельно.</p>
-          <ul className="finish-options" aria-label="Варианты отделки для обсуждения">
-            <li>Шлифование</li><li>Масло и цвет</li><li>Брашировка</li>
-          </ul>
-          <Link className="button button-outline" href="/finishing">Об отделке</Link>
-        </div>
-        <figure className="finish-feature-editorial-image photo-frame">
-          <Image src="/images/finishing-oil.png" alt="Иллюстрация нанесения покрытия на деревянную поверхность" fill sizes="(max-width: 760px) 100vw, 49vw" />
-          <figcaption className="editorial-image-caption editorial-image-caption-light">
-            <span>Иллюстрация обработки</span>
-            <strong>Итог согласуется по выбранному материалу</strong>
-          </figcaption>
-        </figure>
-      </section>
-
       <section className="editorial-contact">
         <div className="page-shell editorial-contact-inner">
-          <div><p className="eyebrow eyebrow-light">Есть проект?</p><h2>Соберём запрос<br /><em>по параметрам.</em></h2></div>
+          <div><p className="eyebrow eyebrow-light">Нужна помощь?</p><h2>Уточним точный<br /><em>вариант.</em></h2></div>
           <div className="editorial-contact-copy">
-            <p>Опишите материал, размеры, длину партии, отделку и доставку — насколько знаете. Менеджер уточнит, что нужно проверить.</p>
+            <p>Если нужной позиции нет в опубликованном каталоге, можно подготовить вопрос менеджеру.</p>
             <Link className="button button-light" href="/request">Открыть форму</Link>
-            <small>Тестовая версия: форма пока не отправляет данные.</small>
+            <small>Форма в этой версии не отправляет данные в CRM.</small>
           </div>
         </div>
       </section>

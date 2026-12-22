@@ -1,0 +1,13 @@
+{
+  "command": "node D:\\CodexHome\\visualizations\\2026\\11\\19\\01a1f560-5f21-7580-9517-939722c5de76\\listvennitsa-r6-qa-20261124\\node_modules\\next\\dist\\bin\\next build D:\\CodexHome\\visualizations\\2026\\11\\19\\01a1f560-5f21-7580-9517-939722c5de76\\listvennitsa-r6-qa-20261124\\.local-catalog-family-home-r1-build --webpack --debug",
+  "build_context": "D:\\CodexHome\\visualizations\\2026\\11\\19\\01a1f560-5f21-7580-9517-939722c5de76\\listvennitsa-r6-qa-20261124\\.local-catalog-family-home-r1-build",
+  "node_version": "v22.16.0",
+  "next_version": "16.4.6",
+  "typescript_version": "5.9.3",
+  "source_file_count": 76,
+  "source_context_exact_match": true,
+  "exit_code": 0,
+  "output_log_path": "release-evidence/catalog-family-home-r1/LOCAL_NEXT_BUILD.log",
+  "output_log_sha256": "1cb0b2888465a12a3061db7a319d6ab3fe67f764d867b3049822038893c43580",
+  "result": "Webpack production build and TypeScript completed; 12 static pages generated."
+}
