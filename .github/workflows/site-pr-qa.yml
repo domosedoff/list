@@ -155,7 +155,7 @@ jobs:
 
       - name: Upload QA receipt only
         if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@ea172f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: site-pr-qa-receipt-${{ github.run_id }}
           path: |
@@ -221,7 +221,7 @@ jobs:
 
       - name: Upload exact main image delivery bundle
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@ea172f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: site-release-image-${{ github.run_id }}
           path: ${{ runner.temp }}/site-release-${{ github.run_id }}
