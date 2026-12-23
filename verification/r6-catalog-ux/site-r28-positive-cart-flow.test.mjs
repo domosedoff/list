@@ -118,12 +118,11 @@ test("an exact current timber SKU runs from synthetic retail catalog through the
     assert.equal(formatRetailPrice(retailItem), `1 234,50 ₽ / ${retailItem.price.basis_unit}`);
 
     const cardSource = readFileSync(path.join(root, "app/catalog/catalog-browser.tsx"), "utf8");
-    assert.match(cardSource, /feedStatus === "fresh" && feedItem \?/u);
-    assert.match(cardSource, /aria-label="Розничная цена из платформы"/u);
-    assert.match(cardSource, /formatRetailPrice\(feedItem\)/u);
+    assert.match(cardSource, /calculateLinePricing\(feedItem, selected, unitLabel, requested\)/u);
+    assert.match(cardSource, /formatSiteMoney\(pricing\.unitKopecks\)/u);
     assert.match(cardSource, /sku: selected\.sku/u);
     assert.match(cardSource, /unit: unitLabel/u);
-    assert.match(cardSource, /synthetic && process\.env\.NODE_ENV === "development" && <small>Синтетическая цена локального теста<\/small>/u);
+    assert.match(cardSource, /feed\.mode === "synthetic" && process\.env\.NODE_ENV === "development"/u);
 
     const cartLine = {
       id: "r28-synthetic-cart-line",
@@ -222,7 +221,7 @@ test("an exact current timber SKU runs from synthetic retail catalog through the
     assert.equal(upstreamCalls.length, 4);
 
     const cartSource = readFileSync(path.join(root, "app/cart/cart-contents.tsx"), "utf8");
-    assert.match(cartSource, /buildStockValidationRequest\(cart, productsBySku, feed\.items\)/u);
+    assert.match(cartSource, /buildStockValidationRequest\(normalizedCart, productsBySku, feed\.items\)/u);
     assert.match(cartSource, /requestStockValidation\(validation\.lines, fetch/u);
     const validateCartBody = cartSource.match(/async function validateCart\(\) \{([\s\S]*?)\n  \}/u)?.[1];
     assert.ok(validateCartBody, "cart validation handler exists");

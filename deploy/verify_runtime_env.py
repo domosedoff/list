@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import os
+import re
 import stat
 import sys
 from pathlib import Path
@@ -16,6 +17,7 @@ PRIVATE_DIRECTORY_MODE = 0o700
 PRIVATE_FILE_MODE = 0o600
 ALLOWED_KEYS = {
     "LIST_SITE_RETAIL_FEED_ENABLED",
+    "LIST_SITE_CONTENT_FEED_ENABLED",
     "LIST_SITE_STOCK_VALIDATION_ENABLED",
     "LIST_SITE_API_CONTRACT_VERSION",
     "LIST_SITE_API_BASE_URL",
@@ -23,6 +25,17 @@ ALLOWED_KEYS = {
     "LIST_SITE_ORIGIN",
     "LIST_SITE_MAX_FEED_AGE_SECONDS",
     "LIST_SITE_STOCK_VALIDATION_TOKEN",
+    "LIST_SITE_CHECKOUT_ENABLED",
+    "LIST_SITE_CONSENT_POLICY_VERSION",
+    "LIST_YANDEX_GEOCODER_KEY",
+    "LIST_YANDEX_ROUTER_KEY",
+    "LIST_DELIVERY_SIGNING_KEY",
+    "LIST_SITE_WAREHOUSE_ESTIMATE_ENABLED",
+    "LIST_SITE_WAREHOUSE_ESTIMATE_TOKEN",
+    "LIST_YML_ENABLED",
+    "LIST_YML_SHOP",
+    "LIST_YML_COMPANY",
+    "LIST_YML_UNIT_SKUS",
 }
 
 
@@ -32,16 +45,29 @@ def _safe_environment_names(content: bytes) -> bool:
     except UnicodeDecodeError:
         return False
 
-    seen: set[str] = set()
+    values: dict[str, str] = {}
     for line in lines:
         if not line or line.startswith("#"):
             continue
         key, separator, value = line.partition("=")
-        if (not separator or key not in ALLOWED_KEYS or key in seen
-                or value != value.strip() or any(char.isspace() for char in value)
+        name_with_spaces = key in {"LIST_YML_SHOP", "LIST_YML_COMPANY"}
+        if (not separator or key not in ALLOWED_KEYS or key in values
+                or value != value.strip()
+                or any(char.isspace() and not (name_with_spaces and char == " ") for char in value)
                 or any(char in value for char in "\x00\"'\\$#")):
             return False
-        seen.add(key)
+        values[key] = value
+    if values.get("LIST_YML_ENABLED") not in (None, "false", "true"):
+        return False
+    if values.get("LIST_YML_ENABLED") == "true":
+        skus = values.get("LIST_YML_UNIT_SKUS", "").split(",")
+        if (values.get("LIST_SITE_RETAIL_FEED_ENABLED") != "true"
+                or values.get("LIST_SITE_STOCK_VALIDATION_ENABLED") != "true"
+                or not re.fullmatch(r"[A-Za-z0-9_-]{43}", values.get("LIST_SITE_STOCK_VALIDATION_TOKEN", ""))
+                or not all(0 < len(values.get(key, "")) <= 200 for key in ("LIST_YML_SHOP", "LIST_YML_COMPANY"))
+                or not 0 < len(skus) <= 300 or len(set(skus)) != len(skus)
+                or not all(re.fullmatch(r"[A-Za-zА-Яа-я0-9.,/\\()\[\]=\-]{1,80}", sku) for sku in skus)):
+            return False
     return True
 
 

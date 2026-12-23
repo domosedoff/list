@@ -1,0 +1,818 @@
+{
+  "scope": "draft site-only release candidate; no deployment authorized",
+  "base_commit": "6ad880f752e4bcf9b5b95f7941685886af32c35a",
+  "running_image_id": "sha256:9a2d8466645cfc1601f4cb6b0b8f1962b94fa223b962ffebae171d5a45950025",
+  "parent_manifest_sha256": "aed0701c27f90fa807dd574ad91095679cf0c442bfcf11286ec3fba6948fff2c",
+  "parent_tree_sha256": "a8e13eee38dbebbc9cbf9e2d441483c1d521b2e86214cd52ed196e126bd34b5e",
+  "source_payload": {
+    "file_count": 161,
+    "tree_sha256": "1f4cb22a1160bdc9921d55a4c64a0da67b1c97c4df6263f391f038e9e5636294",
+    "files": [
+      {
+        "path": ".dockerignore",
+        "sha256": "ff0a8dbb3c743b9e5c7340c98028b5b6d75bd10eef2307c0ad41271c7f278f25",
+        "size": 226
+      },
+      {
+        "path": "app/api/site/address-suggestions/route.ts",
+        "sha256": "74844213fbca677c23f5fe3c25c1e6878e02b080ddd5a60a0fc35e32dbcda683",
+        "size": 1533
+      },
+      {
+        "path": "app/api/site/catalog/route.ts",
+        "sha256": "1fe508828a9c40d6b6a1862e970c4f65ca6d21c8c1ff6983a9fcfe8cb7c47630",
+        "size": 4020
+      },
+      {
+        "path": "app/api/site/contact/route.ts",
+        "sha256": "c2a403234cf2ab5d710e9d4eaca757a5d6ec37bd83b89c25edad8e784d37f2d3",
+        "size": 296
+      },
+      {
+        "path": "app/api/site/content/[assetId]/route.ts",
+        "sha256": "b250bba43187b18e42ab32826adaab7c5796fff6bd8df7d2930e17b7b8060fe5",
+        "size": 235
+      },
+      {
+        "path": "app/api/site/delivery-estimate/route.ts",
+        "sha256": "390ddec90c071a8d45aeac15c64030049d7cdb2957d9f5f980df514c99410b5d",
+        "size": 3209
+      },
+      {
+        "path": "app/api/site/delivery/route.ts",
+        "sha256": "62bb4337d0047bad6c2e0a249f33459ec3c29c1e0f3ea752585dc2be1c54ad23",
+        "size": 1839
+      },
+      {
+        "path": "app/api/site/intake/receipt/route.ts",
+        "sha256": "09cf97a1c7b74ba3c78a58a255fd5140889c6374091113143619b49c7c927fcf",
+        "size": 335
+      },
+      {
+        "path": "app/api/site/intake/route.ts",
+        "sha256": "4c2b9eda0ff2a8e4710bfdf2e8e12c402e09fb1d56d0a422233e43cc088d723b",
+        "size": 4716
+      },
+      {
+        "path": "app/api/site/retail-discounts/route.ts",
+        "sha256": "0b378ec1980e263e5c989232722ba53d475da222862db60825edfcfe3829f337",
+        "size": 405
+      },
+      {
+        "path": "app/api/site/stock-validation/route.ts",
+        "sha256": "0b23c14bb580849c76e2d11e2c33053c1a9f1f2d0ab481fa09fee709d57075dc",
+        "size": 232
+      },
+      {
+        "path": "app/breadcrumbs.module.css",
+        "sha256": "e96dd0c834dc71046e8dc557d0387c98e30ce01b2d58226884fdbe1bfa09af1f",
+        "size": 451
+      },
+      {
+        "path": "app/breadcrumbs.tsx",
+        "sha256": "ab55f60518ca42407194063cd3e3438c5faaec4733f4e753c10be277bb88a982",
+        "size": 814
+      },
+      {
+        "path": "app/cart/address-delivery.tsx",
+        "sha256": "3c384ad6719927dc14034f61b1944aecbc6e922b3b03282ee9abcc8d9d8dbccc",
+        "size": 6255
+      },
+      {
+        "path": "app/cart/cart-contents.tsx",
+        "sha256": "2fccebd2aeacb2d27cd539713219a30fe9d38b8b74012dee9c4804bd1f986716",
+        "size": 14572
+      },
+      {
+        "path": "app/cart/cart-pricing.module.css",
+        "sha256": "f27b7bd7f9ac51f2b09fd5c9336f05982c558b1c5ccb4a4477e366a2415e3af0",
+        "size": 453
+      },
+      {
+        "path": "app/cart/cart-quantity.ts",
+        "sha256": "cfacbe70cff11018f9779e18e0526f8a8ca9dd240faa1dc67d76e72fcbd448d7",
+        "size": 1963
+      },
+      {
+        "path": "app/cart/checkout-form.tsx",
+        "sha256": "26150cf98b0995113f7f58e45670669ab13df2f5270faaacd4b3290f809551bd",
+        "size": 5356
+      },
+      {
+        "path": "app/cart/page.tsx",
+        "sha256": "6da88ae8632b849fc48b096fa5f33a6e8e0bee89f771e9413028c7710c6d5e5d",
+        "size": 970
+      },
+      {
+        "path": "app/catalog/cart-storage.ts",
+        "sha256": "d5cdd5c283bab1b7b0fa057743df5ab71bbcfe3316a879322d1ab1cc77adb97b",
+        "size": 4024
+      },
+      {
+        "path": "app/catalog/catalog-browser.tsx",
+        "sha256": "455b1e90718e7d8992dc6261ba8c6ac471ff71b965117d0419a772e45f81a346",
+        "size": 30554
+      },
+      {
+        "path": "app/catalog/catalog-family-photo.tsx",
+        "sha256": "903d50a98477c477e791f3d239edfb33cb557a468f71917151c3071177bd2fd8",
+        "size": 861
+      },
+      {
+        "path": "app/catalog/catalog-metadata.ts",
+        "sha256": "39c997984d13b527407d0b877f1f263f3867eeceb9efebd4ca58761af641917d",
+        "size": 2232
+      },
+      {
+        "path": "app/catalog/catalog-products.json",
+        "sha256": "52d741121483352923d640f1989063e7a2d69f2e3ba0e736ab06801a4bc480dd",
+        "size": 127592
+      },
+      {
+        "path": "app/catalog/catalog-taxonomy.ts",
+        "sha256": "824a1d3c260f285ec629a2c8a08edae6ea58e2c3951d2af96a7a79f11a33118f",
+        "size": 4954
+      },
+      {
+        "path": "app/catalog/catalog.module.css",
+        "sha256": "c40464019d970be1a869ff7b75f4c9a43ac357894fe1ff50485837949c565c22",
+        "size": 18026
+      },
+      {
+        "path": "app/catalog/page.tsx",
+        "sha256": "e90af8786ae183c46e379a62f5c399a0b0a34ea47c95fff45b823f6058ace827",
+        "size": 1634
+      },
+      {
+        "path": "app/catalog/variant-photos.ts",
+        "sha256": "56f75384d4cb1317665b3eba952836d0dbeeaadbccde032be341835324bd2891",
+        "size": 1100
+      },
+      {
+        "path": "app/consent/page.tsx",
+        "sha256": "a2158e460b654b8a764b5062ee8cf3af7a5a1aea9c8570b4dcf7f5ff865d3e79",
+        "size": 3774
+      },
+      {
+        "path": "app/contacts/contact-controls.tsx",
+        "sha256": "30fd9feed2cbaf3da1cc06272ee412f37bae08dcc44ca42ef79719979b6e80e9",
+        "size": 7787
+      },
+      {
+        "path": "app/contacts/contact-version.ts",
+        "sha256": "17a6f4ff8cbc87a2a6e52fdd0bb4ed5895e2690b062903ae9d0e43141818d9da",
+        "size": 420
+      },
+      {
+        "path": "app/contacts/page.tsx",
+        "sha256": "578912e8ae841234aeff2e185ca2b0c9a33f6c2057e343e79d364adb043c98ae",
+        "size": 4240
+      },
+      {
+        "path": "app/delivery-data/page.tsx",
+        "sha256": "b6e06d9576d96690d2c96c05fc323d1a027e96c1f7243eb00afe043c83b3cbd6",
+        "size": 941
+      },
+      {
+        "path": "app/delivery/address-picker.tsx",
+        "sha256": "f970e4c5e4d95dad531034091f337bdb3b51339a1e3612537d6551be70955e21",
+        "size": 5318
+      },
+      {
+        "path": "app/delivery/page.tsx",
+        "sha256": "7159809558ec044b1f69a3965fc598524806c7e88250aceb3a10e9ebe83ed8fc",
+        "size": 2859
+      },
+      {
+        "path": "app/delivery/warehouse-estimate.tsx",
+        "sha256": "660c5efb0116d52288bde8eeb021d424be64fed257e46ca242ff4ce5ee7987ae",
+        "size": 3671
+      },
+      {
+        "path": "app/directions/[slug]/page.tsx",
+        "sha256": "09c92f550247ea29ae7c996734a52ed780549fb102e05209883fc416bc85b6af",
+        "size": 7211
+      },
+      {
+        "path": "app/directions/false-beams-landing.tsx",
+        "sha256": "768c20cdafe73623c8589f855f8f41b3bbefc973fe9144dbc00eca3bf9d08239",
+        "size": 5559
+      },
+      {
+        "path": "app/finishing/[tone]/page.tsx",
+        "sha256": "08f8cd6c92f51fdbd8000ea978a25ef9fe51bce6a6c4ec4745b3d41ad58e4725",
+        "size": 1781
+      },
+      {
+        "path": "app/finishing/colors.ts",
+        "sha256": "7449eb446cc215bc88171db85346d6d1421f1dcfca887efcb5521f9245fc2786",
+        "size": 1597
+      },
+      {
+        "path": "app/finishing/finish-estimate.tsx",
+        "sha256": "1a147b46002b4e2a613a4795c8a30a2d28fa1c808e9dfd318b827ca5931cad19",
+        "size": 5514
+      },
+      {
+        "path": "app/finishing/finishing-options.module.css",
+        "sha256": "32061a7ee0c4b1470c23ea5c64845abd9d8e4b4ff6846b491c969f797bf82072",
+        "size": 706
+      },
+      {
+        "path": "app/finishing/finishing-options.tsx",
+        "sha256": "27cce32b77483fada0ec48d30a8688ae4a6ee144025669c5574ebe4da21e28a4",
+        "size": 2496
+      },
+      {
+        "path": "app/finishing/page.tsx",
+        "sha256": "115017d8e17deeeb9f9dcecf7b3b6c490a39a648355f2c9204c0b58727e1e748",
+        "size": 6067
+      },
+      {
+        "path": "app/finishing/tone-sample.tsx",
+        "sha256": "23a62b268d56e53f25583a1a66086f0ca11e2dcc5fa13bd3564cdc670bcaaf04",
+        "size": 746
+      },
+      {
+        "path": "app/gallery/PhotoGrid.tsx",
+        "sha256": "5b6a1cd97b17e7be976f251fe724cc6347dcaa9b5ee6542f2095f03d2ed5c93a",
+        "size": 2194
+      },
+      {
+        "path": "app/gallery/[collection]/page.tsx",
+        "sha256": "0ed678119f0ef68df98b26d0a3eb83bc500a0d1765f58bd1b143df2dc06a3733",
+        "size": 1007
+      },
+      {
+        "path": "app/gallery/collections.ts",
+        "sha256": "67c865cdccfda8f83659af3923d81787c7d914710625333f9421f6650a463b64",
+        "size": 1198
+      },
+      {
+        "path": "app/gallery/gallery.module.css",
+        "sha256": "3c88d588c37ed1f6547c92fc149b84b56a190edbb7fd58d1e89caefba0565473",
+        "size": 2078
+      },
+      {
+        "path": "app/gallery/page.tsx",
+        "sha256": "e410eab5ed88d2479ecc2805a6ef04e32d58dd0e317af48787b23797723d2952",
+        "size": 1147
+      },
+      {
+        "path": "app/guides/page.tsx",
+        "sha256": "5fd4e249a77718da9b4371994d03e95eb4ade5f0cf8cd681c65921900ad05eba",
+        "size": 3986
+      },
+      {
+        "path": "app/home-family-picker.tsx",
+        "sha256": "4b471c9ec5048dd516026df6608617956ee702c5c0bf98377a09e1fe81340e1b",
+        "size": 3012
+      },
+      {
+        "path": "app/layout.tsx",
+        "sha256": "9a72cd8a37e7b2592da0ebb65caf73d6ab81c669a8bfbc47243bb933af2d6127",
+        "size": 2279
+      },
+      {
+        "path": "app/logo-options/page.tsx",
+        "sha256": "bcdacac08c86e320eb823495b285f1f511a61f033d3eb471f501bb4b6c2c593a",
+        "size": 4050
+      },
+      {
+        "path": "app/material-landing.module.css",
+        "sha256": "7e887b5f2d6080378293131399104961561280b258fa41d95ff862f1bb84516f",
+        "size": 5534
+      },
+      {
+        "path": "app/material-landing.tsx",
+        "sha256": "2d99804068abbe40075a90d6388fe73a3a76cf6e647afdfb84bd2f0045f7d5ef",
+        "size": 6563
+      },
+      {
+        "path": "app/opt/category-select.tsx",
+        "sha256": "c8eeea92763f8303c44c7badb011e3dee462df96994d2dc4d6b1bc2cca826c46",
+        "size": 372
+      },
+      {
+        "path": "app/opt/opt.module.css",
+        "sha256": "fa8b2d2399b8b53d0d9ebdbcbdc63f91412b291349e555ec57cb051a89a6ecec",
+        "size": 904
+      },
+      {
+        "path": "app/opt/page.tsx",
+        "sha256": "94da34f6fd7e0f6aefa1f625ea60906cc860a9840f4353777f60cf4ca7d8e9f0",
+        "size": 4623
+      },
+      {
+        "path": "app/page.tsx",
+        "sha256": "392d90decee5e25e428e7a33d7070547f513f36b602ae850bac231bfadb8133d",
+        "size": 9985
+      },
+      {
+        "path": "app/privacy/page.tsx",
+        "sha256": "2b4b0a458b3d2891c07248e01278ffc955726b3372a11afd7b7561812bdefd7b",
+        "size": 7681
+      },
+      {
+        "path": "app/request/page.tsx",
+        "sha256": "77182bbe637a474ef12aa2e268899fb1d4db731f1ed9e4e9d8b9547fcacf0366",
+        "size": 2203
+      },
+      {
+        "path": "app/site-catalog.ts",
+        "sha256": "06a688eb8958ca4a1e7653ac7623ea76bfe32a6356e81650ff64f2b2a0b32d6f",
+        "size": 10763
+      },
+      {
+        "path": "app/site-interactions.tsx",
+        "sha256": "a031c384d93ccdc529037af08be9c15bdd09b3367093a96f959c3ac4dc33f6f8",
+        "size": 7207
+      },
+      {
+        "path": "app/site-settings.ts",
+        "sha256": "528c78c6e1673eff3f12ab7165f452a2018e41f709ec280733227fd2f153b623",
+        "size": 134
+      },
+      {
+        "path": "app/terrasa/page.tsx",
+        "sha256": "adc9950bbf1fef113915cd37078b1907e5f6f3e3d2a8e3ff4a38eb15334d1e3a",
+        "size": 7156
+      },
+      {
+        "path": "app/terrasa/terrace-price.tsx",
+        "sha256": "b5def96b57ba279d36a3d80dd70e377658fc7be80dd3938899415f60387ac034",
+        "size": 4500
+      },
+      {
+        "path": "app/terrasa/terrace.module.css",
+        "sha256": "33268097e395e317b4f7e942eef3460bc7f380a2849b41733a1a5852d3aef0fd",
+        "size": 2448
+      },
+      {
+        "path": "app/terrasa/terrace.tsx",
+        "sha256": "e1180b9305473534a121dc7a3fc045c399feb7baa675d957602cdda418544f6e",
+        "size": 1330
+      },
+      {
+        "path": "app/yandex.xml/route.ts",
+        "sha256": "95827572904d37d9b20b485e8d9ecc9bfc83690f33216cb9d6523037720ef2a9",
+        "size": 1463
+      },
+      {
+        "path": "deploy/Dockerfile",
+        "sha256": "b4e2422faf19b363060aaaaba1843993ad7308b0b1b06a602130105f268bb327",
+        "size": 666
+      },
+      {
+        "path": "deploy/compose.yaml",
+        "sha256": "e6afa610f584560610ad097bba172b5cd40bb4700f78b1e8c9b28ac738693d23",
+        "size": 1767
+      },
+      {
+        "path": "deploy/listvennitsa-site.service",
+        "sha256": "9c27dcc5fb4159eef45b733cdf5edd6eddc2b6b2f3bab83264de9734045a8ae5",
+        "size": 637
+      },
+      {
+        "path": "deploy/verify_runtime_env.py",
+        "sha256": "f2762758e5e8a83235e6a36ef8bcc38db4925c7832a2e8429d9cc2af3375a17d",
+        "size": 5370
+      },
+      {
+        "path": "lib/business-phone.ts",
+        "sha256": "feed000ad1750692f6962ada1ebe1bbb1ce02355ae2f7d1b897641e2ce6b206a",
+        "size": 484
+      },
+      {
+        "path": "lib/finishing-area.ts",
+        "sha256": "beffb26c10e00a3df2fa7765442f97c1b3b265db8a303b79d4700693d1e59098",
+        "size": 742
+      },
+      {
+        "path": "lib/site-address-index.ts",
+        "sha256": "e5348d7a23abe51b6face530f9a73a7380f6039ba3191697a699eb3779d09af2",
+        "size": 3796
+      },
+      {
+        "path": "lib/site-cart-capabilities.ts",
+        "sha256": "b8c4c324d1318907ae7dab5ffee8ee6d6ae96cad395e115d53cb53ebf40d1252",
+        "size": 814
+      },
+      {
+        "path": "lib/site-cart-pricing.ts",
+        "sha256": "617dbb1987665dae16d371a25620fa2c195cfbe3fa43835ab19b2963565be384",
+        "size": 1192
+      },
+      {
+        "path": "lib/site-checkout.ts",
+        "sha256": "08f4215790c31a5f4b53fe8de1a2175edba84a957510495195cae3b752a87877",
+        "size": 7361
+      },
+      {
+        "path": "lib/site-content-defaults.json",
+        "sha256": "86c6cfc8c3a9c2c2f672936b6373cf2fe328d2c4a4bfb47b3b2a8fa1cbd2fbc8",
+        "size": 4843
+      },
+      {
+        "path": "lib/site-content.ts",
+        "sha256": "a4c936d7d5c5e27d4c8625b940dece1fb4f5e5e4181fbf87d1288b8a91b0af9d",
+        "size": 12676
+      },
+      {
+        "path": "lib/site-delivery.ts",
+        "sha256": "2ed214f48fdab75ab85849692e46819a017dba0293ed1c34b4da7a472de9be0d",
+        "size": 4798
+      },
+      {
+        "path": "lib/site-family-images.ts",
+        "sha256": "60ac4b18297948602f3d43f235c673e2e9b2e349ef3dd35eba53a634a25fb5b5",
+        "size": 2246
+      },
+      {
+        "path": "lib/site-freshness.ts",
+        "sha256": "26b299bbceebf69fde02f7717455f2d22d508380ac096b33d764e9eae4f80b54",
+        "size": 2326
+      },
+      {
+        "path": "lib/site-line-pricing.ts",
+        "sha256": "a07970b2d8e0b5123e2e4a22a6eabfa4186566eba3201f32a6cd5e3b598817cf",
+        "size": 2042
+      },
+      {
+        "path": "lib/site-public-api.ts",
+        "sha256": "0c07452f2afb46775f40a2dc326b615f3ce2bac48389d5e35c68833cc4285e4e",
+        "size": 21563
+      },
+      {
+        "path": "lib/site-public-preview-fixture.ts",
+        "sha256": "951648fb053afec1fcc77e60600f3e7a5734b807fcc5a3f2369988f01d80ff6c",
+        "size": 1613
+      },
+      {
+        "path": "lib/site-public-preview-variants.json",
+        "sha256": "ed95eebfe1c587a4c23760f6faf61d1b16e9ceafbf2e44c7871339f4c7082575",
+        "size": 95669
+      },
+      {
+        "path": "lib/site-warehouse-estimate.ts",
+        "sha256": "55dd0f5f9968aa31b6e3285c2adbbc32c4bef4fd0710b3555df358d8e39b7814",
+        "size": 210
+      },
+      {
+        "path": "lib/site-yandex-feed.ts",
+        "sha256": "51946e4e5d3d1ae00c5f6e064a8162bbd6725c966f34068ef493da975c6bace8",
+        "size": 2551
+      },
+      {
+        "path": "lib/yandex-feed-config.mjs",
+        "sha256": "dfd0b7a681cc47db8d443f63123d9fc86beef5e0626891aac5d6157c53589759",
+        "size": 877
+      },
+      {
+        "path": "lib/yandex-feed-loader.mjs",
+        "sha256": "9413afafdeb690fb0e5688ec777acede59239049dc93da78b25480a18f035ec4",
+        "size": 1240
+      },
+      {
+        "path": "lib/yandex-goods.mjs",
+        "sha256": "051522914ec4ba15463b838619089de127bfb2948ebcb5d86f27934a655463a1",
+        "size": 3538
+      },
+      {
+        "path": "lib/yandex-stock-batches.mjs",
+        "sha256": "d33ec9fbff5209b27da2bf1040872cbf6638bbfdfd92b2a45d61e068c0eceadd",
+        "size": 1315
+      },
+      {
+        "path": "next-env.d.ts",
+        "sha256": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b",
+        "size": 288
+      },
+      {
+        "path": "next.config.ts",
+        "sha256": "09f0aca5ec3543bd7286869fecd92b21f995a59acc916c8ca43565a185ce723b",
+        "size": 254
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "cfd82c5ec6a9428341f6365ae4b7e6ac508c5d5c88063030be345b7f2729b64e",
+        "size": 33365
+      },
+      {
+        "path": "package.json",
+        "sha256": "1fe6488e65c1dae809ea0c3039c1eb160e0738960b5e9903bbb012a6ac0f1639",
+        "size": 425
+      },
+      {
+        "path": "public/images/direction-facade.jpg",
+        "sha256": "0ffade4726f31e71abe79ebab95dd2cf0562de02cb0c567e480891fc16b723ce",
+        "size": 383187
+      },
+      {
+        "path": "public/images/direction-finishing.jpg",
+        "sha256": "4a396c46711484a8498049ae8c4801e70367c23d597d8313e5d2017e9acd4208",
+        "size": 338446
+      },
+      {
+        "path": "public/images/direction-lumber.jpg",
+        "sha256": "efe58291dc4fc45634cad74decd1d5db8fb39a797f196f735b553c67688fbaf9",
+        "size": 332269
+      },
+      {
+        "path": "public/images/false-beams-interior.webp",
+        "sha256": "b997d83cdd6937fda3989b3f84d0bb978a609ac795b6c1e3808b69f0c90e25f6",
+        "size": 168472
+      },
+      {
+        "path": "public/images/false-beams-visualization.svg",
+        "sha256": "5d6783f876bdafbedcadc0ac41366e98327429416a72ed522e8860ca9dd0f3dd",
+        "size": 5736
+      },
+      {
+        "path": "public/images/family-boards.svg",
+        "sha256": "fbe0ff809ead03f72797a6ebb0ee4bd3681b70fe2cf6ea5ac4b43be416a3198c",
+        "size": 297
+      },
+      {
+        "path": "public/images/family-painted.svg",
+        "sha256": "88597c1e88bf98ad2d2c92e788c0f9b655428312715d2af447522184976e5e3a",
+        "size": 294
+      },
+      {
+        "path": "public/images/family-terrace.svg",
+        "sha256": "92898deccc872dd9683d9187b405755b860f202b223577bdfc038819f2c2be4a",
+        "size": 328
+      },
+      {
+        "path": "public/images/family-thermo.svg",
+        "sha256": "d71433d1210bbf99bfb85249fc9b442a59bc361de45ea3e6331541f61daca78b",
+        "size": 297
+      },
+      {
+        "path": "public/images/finishing-oil.png",
+        "sha256": "858503639dfd9e5eff8d0a4391e7f47f7f389fc22065f26144c27c831c92527c",
+        "size": 2699588
+      },
+      {
+        "path": "public/images/finishing-options/finishing-brushing.webp",
+        "sha256": "5e43de51a3b102d44ef902360ce2eac3a49b735b3718815be19ff1d6bf22c334",
+        "size": 146018
+      },
+      {
+        "path": "public/images/finishing-options/finishing-oil.webp",
+        "sha256": "55403ad966a8978f62f2ab4d69770ce491a5219c00e580953ad507bb2657641e",
+        "size": 114874
+      },
+      {
+        "path": "public/images/finishing-options/finishing-sanding.webp",
+        "sha256": "cd556c0e14d82cb219dfcdcef1df3efc03aa025d1b1c7fcabcffa90f44379d0a",
+        "size": 134692
+      },
+      {
+        "path": "public/images/finishing-workshop.webp",
+        "sha256": "d40a6794d839ea47c070cda1018b39aa27df211db37602c2916820301d3e50b4",
+        "size": 231264
+      },
+      {
+        "path": "public/images/hardware-category-20261124.png",
+        "sha256": "38adca050dc08baabd4d0e25c9f3b70fef8ac4acc412b850b33592df6cb1bc24",
+        "size": 2629888
+      },
+      {
+        "path": "public/images/hero-warehouse.png",
+        "sha256": "b17376490fb4c3ad76c5fbba9d91cc0851e3b5ccd2fadb2c4032b49c62f9ee2e",
+        "size": 2875267
+      },
+      {
+        "path": "public/images/larch-background-20261122.webp",
+        "sha256": "330871b8abba2e7eafefe095103d76323cec3fb03986858499ab36808b1d52ef",
+        "size": 116810
+      },
+      {
+        "path": "public/images/larch-bar-illustration-20261124.png",
+        "sha256": "3109bf2f9027e30c1a6ea17611d7cad59e37712287e2cdecd53cab1092e9c349",
+        "size": 2804684
+      },
+      {
+        "path": "public/images/larch-needles-dark.svg",
+        "sha256": "5a89eae016fa55c186e22f7261caef3262555b49c3de60a6ed689834f1072556",
+        "size": 670
+      },
+      {
+        "path": "public/images/larch-needles-paper.svg",
+        "sha256": "3cc21921bf1a0198ee2f1293d104cec21341f9e910fda06943bbb872cbdfd24c",
+        "size": 680
+      },
+      {
+        "path": "public/images/lengths-and-batches.png",
+        "sha256": "0ba9b872008545bdd41555e3744bc01b7df280e3afb371d1293885fed035b075",
+        "size": 2766494
+      },
+      {
+        "path": "public/images/logo-on-dark.svg",
+        "sha256": "bee8663dcb39eaa11ae5e39910c6bf6e799972ac05caf9c58caf72fe4d42f44f",
+        "size": 912
+      },
+      {
+        "path": "public/images/logo-on-light.svg",
+        "sha256": "740e71777c7151997c8bbf1536eb23a06d9579d406d9735950c5571f016dfec4",
+        "size": 912
+      },
+      {
+        "path": "public/images/logo-option-06-leaf.svg",
+        "sha256": "9f4b100bb144667ac050c59904e938652cb67c519d2971a150fba5e8dae14589",
+        "size": 889
+      },
+      {
+        "path": "public/images/logo-option-07-needles.svg",
+        "sha256": "f839c6a3afafa547213af315a595f6763aec310e7d38d410cc74bb3bcf19cd54",
+        "size": 945
+      },
+      {
+        "path": "public/images/logo-option-08-tree.svg",
+        "sha256": "aa7e4477a6b1688f02ebe7ba6d341485fe7a4e520395d6026954ef1871039552",
+        "size": 923
+      },
+      {
+        "path": "public/images/logo-option-09-grove.svg",
+        "sha256": "1f8a2f05320903b26097f6da092017393104f8560cc30abf8048ca7e88736ef4",
+        "size": 1011
+      },
+      {
+        "path": "public/images/logo-option-10-tree-mark.svg",
+        "sha256": "9beb827248248d17466ca4d18715205132ddd738b19ea4044ce665099917ed1b",
+        "size": 853
+      },
+      {
+        "path": "public/images/pine-bar-illustration-20261124.png",
+        "sha256": "be00b78490ddb07bade2ff2f0a1aabd981f5d08209770082f9a8714028661cd6",
+        "size": 2286448
+      },
+      {
+        "path": "public/images/profile-conifer-rail-20261124.png",
+        "sha256": "9f34457722b66a0a363d2d011b391ca61af4d45ed7bffc09faff29edeeb50572",
+        "size": 2774803
+      },
+      {
+        "path": "public/images/profile-decorative-larch-rail-20261124.png",
+        "sha256": "10076b37d5617b425463545a212b56f180ea6df79047f3c93d9807cb56e96ba2",
+        "size": 2012348
+      },
+      {
+        "path": "public/images/profile-flooring-larch-20261124.png",
+        "sha256": "2d223954074d105997549c5f429b61fec61e1666b605aa8ec1b3743013286123",
+        "size": 2770297
+      },
+      {
+        "path": "public/images/profile-imitation-angara-pine-20261124.png",
+        "sha256": "06932dc95356e29fc4c2ed9bd121de6b3b32e2c434926a5cfaf3c9bd14fe4307",
+        "size": 2539893
+      },
+      {
+        "path": "public/images/profile-imitation-larch-20261124.png",
+        "sha256": "0619d1e725e3338f335b80bf046cdd11dbfeba8054834486c89ef7ccbfb26e89",
+        "size": 2830712
+      },
+      {
+        "path": "public/images/profile-parquet-larch-20261124.png",
+        "sha256": "7e9029cdb1d01d9db4b7985091c87ab3eb026055cecf6d56a90596a34617ac43",
+        "size": 3083087
+      },
+      {
+        "path": "public/images/profile-planken-straight-larch-20261124.png",
+        "sha256": "f399a7d2409c5487214c104c28eb95d4d1b74dae3c72be52d6eb7f2af81f195f",
+        "size": 2989198
+      },
+      {
+        "path": "public/images/profile-structural-angara-pine-rail-20261124.png",
+        "sha256": "967515435bf1651877998e821eff64acb9bd643d2a3f022649f03f37144446af",
+        "size": 2559555
+      },
+      {
+        "path": "public/images/profile-structural-larch-rail-20261124.png",
+        "sha256": "ba9b82783f173231eea91d0c84a9235e0f7e83d21632d668b4a71bd502ea276b",
+        "size": 2865616
+      },
+      {
+        "path": "public/images/profile-thermo-planken-larch-20261124.png",
+        "sha256": "d9e699df6ac10d72a51dae139561e67693394eedee6c75f659ddf3d8e30d1927",
+        "size": 2831539
+      },
+      {
+        "path": "public/images/profile-wagon-angara-pine-20261124.png",
+        "sha256": "3a294f26883fc7fc0dab27f36eccb424e43f32c126c420e23e15cd2cdc16d8a6",
+        "size": 2643166
+      },
+      {
+        "path": "public/images/profile-wagon-cedar-20261124.png",
+        "sha256": "fb2b86856f9e3daa949bc843bf092d0549a3bf038ef8a254a20fd17bfcf9f9ae",
+        "size": 2484017
+      },
+      {
+        "path": "public/images/profile-wagon-larch-20261124.png",
+        "sha256": "cf5eaff72aeeddbb6a53db2890ccf02ca5a335b1b95918373ea76e50756daebe",
+        "size": 3018314
+      },
+      {
+        "path": "public/images/terrace/finishes.jpg",
+        "sha256": "e3dd87b8b551fcd57a410dde4aaf544b49710f9af037b4746431aa7dd86143f8",
+        "size": 394121
+      },
+      {
+        "path": "public/images/terrace/hero.jpg",
+        "sha256": "173562677e5c32b133bd6fc71685abb8d58a0b4f328027ad6346da5e00c3d61b",
+        "size": 434148
+      },
+      {
+        "path": "public/images/tonles-logo-slogan-dark.png",
+        "sha256": "d2ce0aa9d1706297620a82dd5e2c30d80595fa42335852a4bda41b1acd2119d8",
+        "size": 86210
+      },
+      {
+        "path": "public/images/tonles-logo-slogan-header.svg",
+        "sha256": "7ab86e2b14e18f415b363cfb127ba631afd9c178b46f5aa9a82aca6c11150ec9",
+        "size": 13563
+      },
+      {
+        "path": "styles.css",
+        "sha256": "a464d8f56c67edc6aea57461abb68feb3286dd4c8134e5cf3ec60ac7ab11d662",
+        "size": 57586
+      },
+      {
+        "path": "tsconfig.json",
+        "sha256": "f47446784970207dcce348b1cdf7df77379f835859ffc4e0bae33eb98f629282",
+        "size": 703
+      },
+      {
+        "path": "verification/cart-feed-readiness.test.mjs",
+        "sha256": "464fc82d69a868f59a336fcca3c059ae1a7053840e53c0c85f1da6b95b4ff387",
+        "size": 7426
+      },
+      {
+        "path": "verification/catalog-price-source.test.mjs",
+        "sha256": "bf88496309886d59a4d6ba75bf3da543b10057e7b797d6d21fffa47143c9ca64",
+        "size": 861
+      },
+      {
+        "path": "verification/finishing-area.test.mjs",
+        "sha256": "a1a9e2648b4cf295f3bd30a705417b2bbe24111c2c698aecd92454c225a7fb35",
+        "size": 660
+      },
+      {
+        "path": "verification/r6-catalog-ux/register-test-loader.mjs",
+        "sha256": "f675a17bea909ae28880911c059a46344d41445a9aac465ea7e4444740f65ab9",
+        "size": 603
+      },
+      {
+        "path": "verification/r6-catalog-ux/resolve-typescript-extension-loader.mjs",
+        "sha256": "d7ff54d364472fcffd057ef0ce2b68619d1797b0b4ca80d6c133d3a2c8b2b06e",
+        "size": 1179
+      },
+      {
+        "path": "verification/r6-catalog-ux/run-tests.mjs",
+        "sha256": "8b18f8bbf691739ea577073a58b497ce663cdbbfc163f4c408ffd86f7e2db0ad",
+        "size": 1330
+      },
+      {
+        "path": "verification/r6-catalog-ux/site-catalog-ux.test.mjs",
+        "sha256": "d298672c5417ae6550265b836e0114685ee4063f683b204e8a560f58606f4e2f",
+        "size": 6150
+      },
+      {
+        "path": "verification/r6-catalog-ux/site-r28-current-assortment-flow.test.mjs",
+        "sha256": "f8ae856a850ef4dc51c135ba1d4f7e3952d1fa478cf2df8698991646d337b448",
+        "size": 6663
+      },
+      {
+        "path": "verification/r6-catalog-ux/site-r28-positive-cart-flow.test.mjs",
+        "sha256": "796dd7a93327ec5b400fe26605ea819eb2dc30d1f18308cde173406c9aa1a352",
+        "size": 10602
+      },
+      {
+        "path": "verification/r6-catalog-ux/site-retail-validation.test.mjs",
+        "sha256": "5938b9459e24a1a19d483c4f96c7a45c42e7e7b586dabe61607c8ef35462f71d",
+        "size": 28225
+      },
+      {
+        "path": "verification/r6-catalog-ux/site-runtime-env.test.mjs",
+        "sha256": "6146ba7172543f9308978735760373ee627e8772e38a6dedb2ec465a15a653ad",
+        "size": 5701
+      },
+      {
+        "path": "verification/stock-validation-boundary.test.mjs",
+        "sha256": "98016dd57214c6e0ff16e0b656a0385dd6ceace67de6fcee860fbfac9e56948f",
+        "size": 2481
+      },
+      {
+        "path": "verification/yandex-feed-loader.test.mjs",
+        "sha256": "0a7baa4355af0f54742781808cd772207c7c85ff1e9ae46c673d5ce742c6f6c6",
+        "size": 1544
+      },
+      {
+        "path": "verification/yandex-runtime-env.test.mjs",
+        "sha256": "5961757997c38d846faedef9284e5619ef2ebdee7e376ef43016152d9f5e1c1f",
+        "size": 1822
+      }
+    ]
+  }
+}

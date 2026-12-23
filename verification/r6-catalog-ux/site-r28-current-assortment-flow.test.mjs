@@ -46,16 +46,17 @@ test("current 267-SKU catalog keeps exact identity, canonical feed UOM, and serv
     const browser = await response.json();
     assert.equal(response.status, 200);
     assert.equal(browser.mode, "synthetic");
-    assert.equal(browser.products.length, 267);
-    assert.equal(new Set(browser.products.map((product) => product.sku)).size, 267);
-    assert.equal(browser.catalog.items.length, 267);
+    assert.equal(staticCatalog.products.length, 267);
+    assert.equal(browser.products.length, 264, "three unapproved painted variants remain hidden");
+    assert.equal(new Set(browser.products.map((product) => product.sku)).size, 264);
+    assert.equal(browser.catalog.items.length, 264);
     const publicProduct = browser.products.find((product) => product.sku === timber.sku);
     assert.deepEqual(publicProduct, timber);
     assert.equal(Object.hasOwn(publicProduct, "image"), false);
     assertNoStockData(browser);
 
     const visibleProducts = filterPublishedProducts(browser.products, browser.catalog.freshness, browser.mode, browser.catalog.items);
-    assert.equal(visibleProducts.length, 267);
+    assert.equal(visibleProducts.length, 264);
 
     const staticOnly = filterPublishedProducts(staticCatalog.products, "fresh", "live", []);
     assert.deepEqual(staticOnly, [], "the static assortment is never a price/feed fallback");

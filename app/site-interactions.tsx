@@ -1,29 +1,53 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { businessPhone } from "../lib/business-phone";
 
-export function SiteHeader() {
+import { cartSnapshotForClient, cartSnapshotForServer, subscribeCart, readCart } from "./catalog/cart-storage";
+
+export function SiteHeader({ galleryVisible = false, phone = businessPhone, logo, requestLabel = "Запросить подбор" }: {
+  galleryVisible?: boolean; phone?: typeof businessPhone; logo?: string; requestLabel?: string;
+} = {}) {
   const [open, setOpen] = useState(false);
+  const count = useSyncExternalStore(subscribeCart, cartSnapshotForClient, cartSnapshotForServer).length;
+  useEffect(() => { readCart(); }, []);
 
   return (
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand brand-header" href="/" aria-label="Лиственница — на главную" onClick={() => setOpen(false)}>
-          <Image className="brand-logo" src="/images/tonles-logo-slogan-header.svg" alt="" width={624} height={216} unoptimized />
+          <Image className="brand-logo" src={logo ?? "/images/tonles-logo-slogan-header.svg"} alt="" width={624} height={216} unoptimized />
         </Link>
-        <div className="header-location"><span className="location-pin" aria-hidden="true">●</span> Склад · 41-й км</div>
+        <a className="business-phone header-phone" href={phone.href}>{phone.label}</a>
+        <Link className="header-cart header-cart-mobile" href="/cart" aria-label={`Корзина, позиций: ${count}`} onClick={() => setOpen(false)}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6M9 20h.01M18 20h.01" strokeLinecap="round" strokeLinejoin="round"/></svg> <span>{count}</span>
+        </Link>
         <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="main-nav" aria-label={open ? "Закрыть меню" : "Открыть меню"} onClick={() => setOpen(!open)}>
           <span></span><span></span>
         </button>
         <nav className={`main-nav${open ? " is-open" : ""}`} id="main-nav" aria-label="Основная навигация">
           <Link href="/catalog" onClick={() => setOpen(false)}>Каталог</Link>
+          <Link href="/terrasa" onClick={() => setOpen(false)}>Терраса</Link>
+          <Link
+            href="/directions/false-beams"
+            onClick={() => setOpen(false)}
+            onNavigate={(event) => {
+              const { pathname, hash } = window.location;
+              if (pathname === "/directions/false-beams" && hash) {
+                // Next may retain the old fragment when the same menu item is selected again.
+                event.preventDefault();
+                window.location.assign(pathname);
+              }
+            }}
+          >Фальшбалки</Link>
           <Link href="/finishing" onClick={() => setOpen(false)}>Отделка</Link>
+          {galleryVisible && <Link href="/gallery" onClick={() => setOpen(false)}>Галерея</Link>}
           <Link href="/delivery" onClick={() => setOpen(false)}>Доставка</Link>
           <Link href="/contacts" onClick={() => setOpen(false)}>Контакты</Link>
-          <Link href="/cart" onClick={() => setOpen(false)}>Корзина</Link>
-          <Link className="nav-cta" href="/request" onClick={() => setOpen(false)}>Запросить подбор</Link>
+          <Link className="header-cart" href="/cart" onClick={() => setOpen(false)}>Корзина <span>{count}</span></Link>
+          <Link className="nav-cta" href="/request" onClick={() => setOpen(false)}>{requestLabel}</Link>
         </nav>
       </div>
     </header>
@@ -46,23 +70,6 @@ export function CookieNotice() {
         <button type="button" onClick={() => setVisible(false)} aria-label="Скрыть уведомление о cookie">Понятно</button>
       </div>
     </aside>
-  );
-}
-
-export function DeliveryCalculator({ rate }: { rate: number | null }) {
-  const [distance, setDistance] = useState("");
-  const km = Number(distance);
-  const amount = rate && rate > 0 && km > 0 ? Math.round(km * rate) : null;
-  const formatted = amount === null ? "Уточнить у менеджера" : `${new Intl.NumberFormat("ru-RU").format(amount)} ₽`;
-
-  return (
-    <div className="delivery-card">
-      <div className="delivery-card-head"><span className="route-icon" aria-hidden="true">↗</span><div><strong>Предварительный расчёт</strong><small>От склада 41-й км до адреса доставки</small></div></div>
-      <label htmlFor="distance">Расстояние от склада, км</label>
-      <div className="distance-input-wrap"><input id="distance" name="distance" type="number" min="1" step="1" inputMode="numeric" placeholder="Например, 35" value={distance} onChange={(event) => setDistance(event.target.value)} /><span>км</span></div>
-      <div className={`delivery-result${amount !== null ? " has-estimate" : ""}`} aria-live="polite"><span>Стоимость</span><strong>{formatted}</strong></div>
-      <p className="delivery-disclaimer">Укажите расстояние — менеджер подтвердит маршрут и стоимость доставки.</p>
-    </div>
   );
 }
 

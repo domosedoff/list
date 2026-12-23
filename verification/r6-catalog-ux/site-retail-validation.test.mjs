@@ -268,7 +268,7 @@ test("stock line builder accepts 100, rejects 101 atomically, and does not trunc
   assert.deepEqual(invalid, { lines: [], blocked: true, error: "invalid_cart" });
 });
 
-test("cart lines stay in tab memory only and are copied defensively", () => {
+test("cart lines stay within the tab and are copied defensively", () => {
   const line = cartLine();
   saveCart([line]);
   const loaded = readCart();
@@ -276,10 +276,10 @@ test("cart lines stay in tab memory only and are copied defensively", () => {
   loaded[0].finishes.push("mutated copy");
   assert.deepEqual(readCart(), [line]);
   const storage = readFileSync(new URL("../../app/catalog/cart-storage.ts", import.meta.url), "utf8");
-  assert.equal(storage.includes("sessionStorage.getItem"), false);
-  assert.equal(storage.includes("sessionStorage.setItem"), false);
+  assert.equal(storage.includes("sessionStorage.getItem"), true);
+  assert.equal(storage.includes("sessionStorage.setItem"), true);
   assert.equal(storage.includes("localStorage"), false);
-  assert.match(storage, /sessionStorage\.removeItem\(LEGACY_CART_KEY\)/u);
+  assert.match(storage, /sessionStorage\.removeItem\(STORAGE_KEY\)/u);
 });
 
 test("browser BFF response is byte-shape identical for every accepted platform status", async () => {
@@ -558,8 +558,8 @@ test("no client module, API response, or test fixture emits token, stock quantit
   assert.equal(server.includes("localStorage"), false);
   assert.equal(server.includes("sessionStorage"), false);
   const cartStorage = readFileSync(new URL("app/catalog/cart-storage.ts", root), "utf8");
-  assert.equal(cartStorage.includes("sessionStorage.getItem"), false);
-  assert.equal(cartStorage.includes("sessionStorage.setItem"), false);
+  assert.equal(cartStorage.includes("sessionStorage.getItem"), true);
+  assert.equal(cartStorage.includes("sessionStorage.setItem"), true);
   assert.equal(cartStorage.includes("localStorage"), false);
   const clientModules = [
     "app/catalog/catalog-browser.tsx",

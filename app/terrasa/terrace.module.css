@@ -1,0 +1,39 @@
+.sectionLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 17px;
+  color: var(--forest-deep);
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-underline-offset: .25em;
+}
+.sectionLink:hover { color: #86552f; }
+.priceTools .sectionLink, .priceEmpty .sectionLink { margin: 0; }
+.shades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.shade { padding: 0; overflow: hidden; border: 1px solid var(--line); background: var(--white); color: var(--forest-deep); cursor: pointer; }
+.shadePhoto { display: block; aspect-ratio: 1.68; background: #ad946d url('/images/terrace/finishes.jpg') no-repeat; background-size: 300% auto; }
+.shadeName { display: block; padding: 12px 8px; font-size: clamp(.78rem, 2.8vw, 1rem); font-weight: 700; overflow-wrap: anywhere; }
+.shade[aria-pressed="true"] .shadeName { background: var(--forest); color: var(--white); }
+.shadeCaption { margin: 12px 0 0; color: var(--ink-soft); font-size: .9rem; line-height: 1.6; }
+.priceTools, .priceEmpty { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 17px; }
+.priceTools { justify-content: space-between; margin-bottom: 14px; }
+.priceTools label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; color: var(--forest); font-weight: 700; }
+.priceTools select { min-height: 42px; padding: 7px 10px; border: 1px solid #b7bdaa; background: var(--white); color: var(--ink); }
+.priceEmpty p { flex: 1 0 100%; margin: 0; line-height: 1.5; }
+.priceTable { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14px; font-size: .95rem; line-height: 1.35; }
+.priceTable :is(th,td) { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.priceTable thead { background: #e7ebdf; color: var(--forest-deep); }
+.priceTable tbody tr:nth-child(even) { background: #f2f0e8; }
+.priceTable tbody th { font-weight: 600; }
+.priceTable a { color: var(--forest-deep); text-underline-offset: .22em; }
+.priceTable small { display: block; margin-top: 2px; color: #526058; font-size: .8rem; font-weight: 400; }
+.priceTable td:last-child strong { white-space: nowrap; }
+@media (max-width: 510px) {
+  .shades { gap: 6px; }
+  .priceTable { font-size: .85rem; }
+  .priceTable :is(th,td) { padding: 8px 4px; }
+  .priceTable small { font-size: .73rem; }
+  .priceTable thead th:nth-child(2) { width: 38%; }
+}

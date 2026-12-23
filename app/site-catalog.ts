@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PublicSiteCatalog, PublicSiteCatalogItem } from "../lib/site-public-api";
-import { expireSnapshotState, remainingSnapshotLifetimeMs, scheduleSnapshotExpiry, visibleSnapshotItems } from "../lib/site-freshness";
+import { expireSnapshotState, scheduleSnapshotExpiry, snapshotRefreshAt, visibleSnapshotItems } from "../lib/site-freshness";
 
 export type SiteCatalogProduct = {
   sku: string;
@@ -16,6 +16,7 @@ export type SiteCatalogProduct = {
   grade: string | null;
   unit: string | null;
   specs: string[];
+  photo?: string;
 };
 
 type FeedState = {
@@ -26,6 +27,7 @@ type FeedState = {
 };
 
 const initialState: FeedState = { status: "loading", mode: null, catalog: null, products: [] };
+const initialRetryDelays = [750, 1_750, 4_000];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -33,7 +35,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function exactKeys(value: Record<string, unknown>, keys: string[]): boolean {
   const actual = Object.keys(value);
-  return actual.length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+  return actual.length === keys.length && keys.every((key) => Object.prototype.hasOwnProperty.call(value, key));
 }
 
 function validBrowserCatalog(value: unknown): value is PublicSiteCatalog {
@@ -58,7 +60,10 @@ function validBrowserProducts(value: unknown): value is SiteCatalogProduct[] {
   if (!Array.isArray(value) || value.length > 1000) return false;
   return value.every((item) => isRecord(item) && exactKeys(item, [
     "sku", "kind", "category", "title", "species", "dimensions", "lengthM", "lengthLabel", "grade", "unit", "specs",
+    ...(Object.prototype.hasOwnProperty.call(item, "photo") ? ["photo"] : []),
   ])
+    && (item.photo === undefined || (typeof item.photo === "string"
+      && /^\/api\/site\/content\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(item.photo)))
     && typeof item.sku === "string" && item.sku.length <= 120
     && typeof item.kind === "string" && typeof item.category === "string" && typeof item.title === "string"
     && (item.species === null || typeof item.species === "string")
@@ -72,73 +77,164 @@ function validBrowserProducts(value: unknown): value is SiteCatalogProduct[] {
 
 export function useSiteCatalog() {
   const [feed, setFeed] = useState<FeedState>(initialState);
+  const [failureCode, setFailureCode] = useState<string | null>(null);
+  const retry = useRef<() => void>(() => {});
 
   useEffect(() => {
     let disposed = false;
     let cancelExpiry: (() => void) | undefined;
-    let markExpired: (() => void) | undefined;
+    let refreshTimer: number | undefined;
+    let inflight: AbortController | null = null;
+    let currentDeadline = 0;
+    let refreshAt = 0;
+    let lastStartedAt = -Infinity;
+    let retriedSinceSuccess = false;
+    let firstLoadAt: number | undefined;
+    let initialFailures = 0;
+    let hasLoadedCatalog = false;
+    // Use elapsed time, not the visitor's calendar clock. Wall elapsed also covers browsers
+    // whose performance clock can pause during device sleep.
+    const startedWall = Date.now();
+    const startedMonotonic = performance.now();
+    let elapsed = 0;
+    function clock() {
+      elapsed = Math.max(elapsed, performance.now() - startedMonotonic, Date.now() - startedWall);
+      return elapsed;
+    }
+
+    function clearRefresh() {
+      if (refreshTimer !== undefined) window.clearTimeout(refreshTimer);
+      refreshTimer = undefined;
+    }
+
+    function expireCurrent() {
+      if (disposed || !currentDeadline || clock() < currentDeadline) return;
+      const deadline = currentDeadline;
+      currentDeadline = 0;
+      setFeed((current) => {
+        if (current.status !== "fresh") return current;
+        const expired = expireSnapshotState(current, deadline, clock(), current.mode);
+        return expired.status === "stale" ? { ...expired, products: current.products } as FeedState : current;
+      });
+    }
+
+    function armRefresh() {
+      clearRefresh();
+      if (!disposed && document.visibilityState !== "hidden" && navigator.onLine !== false) {
+        refreshTimer = window.setTimeout(resume, Math.max(0, refreshAt - clock()));
+      }
+    }
+
+    function resume() {
+      expireCurrent();
+      if (document.visibilityState === "hidden" || navigator.onLine === false) {
+        clearRefresh();
+        return;
+      }
+      if (disposed || inflight) return;
+      if (clock() >= refreshAt) void load();
+      else armRefresh();
+    }
 
     async function load() {
-      setFeed(initialState);
+      if (disposed || inflight) return;
+      clearRefresh();
+      lastStartedAt = clock();
+      firstLoadAt ??= lastStartedAt;
+      const controller = new AbortController();
+      inflight = controller;
+      const timeout = window.setTimeout(() => controller.abort(), 10_000);
+      let nextRefresh = clock() + 15_000;
+      let retrySoon = false;
+      let initialRetry = false;
+      let responseCode: string | null = null;
       try {
-        const response = await fetch("/api/site/catalog", { cache: "no-store", credentials: "same-origin" });
+        const response = await fetch("/api/site/catalog", { cache: "no-store", credentials: "same-origin", signal: controller.signal });
+        const code = response.headers.get("x-catalog-check");
+        if (code && /^[0-9a-f]{12}$/u.test(code)) responseCode = code;
         const value: unknown = await response.json();
         if (!response.ok || !isRecord(value) || !exactKeys(value, ["mode", "catalog", "products"])
           || (value.mode !== "live" && value.mode !== "synthetic") || !validBrowserCatalog(value.catalog)
           || !validBrowserProducts(value.products)) {
           throw new Error("catalog_unavailable");
         }
-        const catalog = value.catalog;
+        if (disposed) return;
+        const { catalog, products } = value;
         const mode = value.mode as FeedState["mode"];
-        const products = value.products;
-        if (catalog.freshness === "stale") {
-          if (!disposed) setFeed({ status: "stale", mode, catalog: null, products: [] });
-          return;
-        }
         const asOf = Date.parse(catalog.as_of ?? "");
         const validUntil = Date.parse(catalog.valid_until ?? "");
-        if (!Number.isFinite(asOf) || !Number.isFinite(validUntil) || catalog.items.some((item) => !item.sku)) {
+        const receivedAt = clock();
+        const serverDate = Date.parse(response.headers.get("date") ?? "");
+        // HTTP Date has whole-second precision. Discount a second and the full round trip.
+        const remaining = validUntil - serverDate - 1_000 - (receivedAt - lastStartedAt);
+        if (catalog.freshness !== "fresh" || !Number.isFinite(asOf) || !Number.isFinite(remaining)
+          || asOf >= validUntil || remaining <= 0 || catalog.items.some((item) => !item.sku)) {
           throw new Error("catalog_unavailable");
         }
-        const remaining = remainingSnapshotLifetimeMs(validUntil, Date.now());
-        if (remaining <= 0) {
-          if (!disposed) setFeed({ status: "stale", mode, catalog: null, products: [] });
-          return;
-        }
-        markExpired = () => {
-          if (!disposed) setFeed((current) => {
-            const expired = expireSnapshotState(current, validUntil, Date.now(), mode);
-            return expired.status === "stale" ? { ...expired, products: [] } as FeedState : current;
-          });
-        };
-        if (!disposed) {
-          setFeed({ status: "fresh", mode, catalog, products });
-          cancelExpiry = scheduleSnapshotExpiry(
-            validUntil,
-            () => Date.now(),
-            (callback, delayMs) => window.setTimeout(callback, delayMs),
-            (handle) => window.clearTimeout(handle),
-            markExpired,
-          );
-          window.addEventListener("focus", markExpired);
-          document.addEventListener("visibilitychange", markExpired);
-        }
+        retriedSinceSuccess = false;
+        hasLoadedCatalog = true;
+        cancelExpiry?.();
+        currentDeadline = receivedAt + remaining;
+        setFeed({ status: "fresh", mode, catalog, products });
+        setFailureCode(null);
+        cancelExpiry = scheduleSnapshotExpiry(
+          currentDeadline,
+          () => clock(),
+          (callback, delayMs) => window.setTimeout(callback, delayMs),
+          (handle) => window.clearTimeout(handle),
+          expireCurrent,
+        );
+        nextRefresh = snapshotRefreshAt(currentDeadline, receivedAt);
       } catch {
-        if (!disposed) setFeed({ status: "error", mode: null, catalog: null, products: [] });
+        if (!disposed) {
+          expireCurrent();
+          if (responseCode) setFailureCode(responseCode);
+          const now = clock();
+          // Keep the initial loading state through short outages, but a slow
+          // upstream failure gets only one quick retry before showing an error.
+          const initialDelay = !hasLoadedCatalog
+            && (initialFailures === 0 || now - firstLoadAt < 8_000)
+            ? initialRetryDelays[initialFailures]
+            : undefined;
+          if (!hasLoadedCatalog) initialFailures += 1;
+          initialRetry = initialDelay !== undefined;
+          retrySoon = initialRetry || (hasLoadedCatalog && !retriedSinceSuccess);
+          if (hasLoadedCatalog) retriedSinceSuccess = true;
+          nextRefresh = now + (initialDelay ?? (retrySoon ? 2_000 : 15_000));
+          if (!currentDeadline && !retrySoon) {
+            setFeed((current) => current.status === "stale" ? current : { status: "error", mode: null, catalog: null, products: [] });
+          }
+        }
+      } finally {
+        window.clearTimeout(timeout);
+        inflight = null;
+        if (!disposed) {
+          refreshAt = initialRetry ? nextRefresh : Math.max(nextRefresh, lastStartedAt + (retrySoon ? 2_000 : 10_000));
+          armRefresh();
+        }
       }
     }
 
-    void load();
+    retry.current = () => {
+      if (disposed || inflight || navigator.onLine === false) return;
+      refreshAt = clock();
+      resume();
+    };
+    window.addEventListener("focus", resume);
+    window.addEventListener("online", resume);
+    document.addEventListener("visibilitychange", resume);
+    resume();
     return () => {
       disposed = true;
+      inflight?.abort();
+      clearRefresh();
       cancelExpiry?.();
-      if (markExpired) {
-        window.removeEventListener("focus", markExpired);
-        document.removeEventListener("visibilitychange", markExpired);
-      }
+      window.removeEventListener("focus", resume);
+      window.removeEventListener("online", resume);
+      document.removeEventListener("visibilitychange", resume);
     };
   }, []);
 
   const items = visibleSnapshotItems(feed.status, feed.catalog) as PublicSiteCatalogItem[] | undefined;
-  return { ...feed, items: items ?? [] };
+  return { ...feed, items: items ?? [], failureCode, refresh: () => retry.current() };
 }

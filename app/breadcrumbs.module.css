@@ -1,0 +1,6 @@
+.trail { color: var(--ink-soft); font-size: .82rem; }
+.trail ol { display: flex; flex-wrap: wrap; gap: .4em .5em; margin: 0; padding: 0; list-style: none; }
+.trail li { display: flex; align-items: baseline; gap: .5em; }
+.trail a, .trail button { color: var(--forest); text-decoration: underline; text-underline-offset: .2em; }
+.trail button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+.divider { color: var(--clay); }

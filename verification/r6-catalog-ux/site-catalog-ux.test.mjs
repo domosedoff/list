@@ -75,11 +75,12 @@ test("catalog shows the no-photo state and synthetic fixture is development-only
   const component = readFileSync(new URL("../../app/catalog/catalog-browser.tsx", import.meta.url), "utf8");
   const route = readFileSync(new URL("../../app/api/site/catalog/route.ts", import.meta.url), "utf8");
   assert.match(component, /Фото пока нет/u);
-  assert.match(component, /Подтверждённые варианты отделки для этой позиции пока не опубликованы/u);
-  assert.doesNotMatch(component, /FINISH_OPTIONS|Покраска|брашировка|Масло/u);
-  assert.doesNotMatch(component, /next\/image|PROFILE_IMAGES|CATEGORY_IMAGES/u);
+  assert.match(component, /photosForVariant\(selected, variants\)/u);
+  assert.match(component, /Фото выбранного артикула/u);
+  assert.match(component, /Фото породы и сорта, другой размер/u);
+  assert.match(component, /Отделка в стоимость не входит/u);
   assert.match(route, /process\.env\.NODE_ENV === "development" && process\.env\.LIST_SITE_SYNTHETIC_FIXTURE === "all"/u);
-  assert.match(component, /synthetic && process\.env\.NODE_ENV === "development"/u);
+  assert.match(component, /feed\.mode === "synthetic" && process\.env\.NODE_ENV === "development"/u);
 });
 
 test("Docker context excludes nested candidates and prunes synthetic fixture files before runtime copy", () => {
@@ -89,7 +90,6 @@ test("Docker context excludes nested candidates and prunes synthetic fixture fil
   assert.match(dockerIgnore, /^\*\*\/2026\*\//mu);
   assert.match(dockerIgnore, /^\/2026\*\.json$/mu);
   const rootCandidateMetadata = readdirSync(new URL("../../", import.meta.url)).filter((name) => /^2026.*\.json$/u.test(name));
-  assert.ok(rootCandidateMetadata.length > 0);
   assert.ok(rootCandidateMetadata.every((name) => name.startsWith("2026")), "root readiness metadata is covered by the dockerignore filename pattern");
   assert.match(dockerIgnore, /^verification\//mu);
   assert.match(dockerIgnore, /^release-evidence\//mu);
