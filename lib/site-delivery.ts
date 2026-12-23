@@ -14,7 +14,7 @@ function sign(payload: string, key: string) {
 
 export function signWarehouseDelivery(address: string, quote: {meters:number;rubles:number}, key: string, now = Date.now()): DeliveryQuote | null {
   if (key.length < 32 || !address || address.length > 240 || !Number.isSafeInteger(quote.meters) ||
-      quote.meters < 0 || quote.meters > 500000 || !Number.isSafeInteger(quote.rubles) || quote.rubles < 0) return null;
+      quote.meters < 0 || quote.meters > 500000 || !Number.isSafeInteger(quote.rubles) || quote.rubles !== deliveryAmount(quote.meters)) return null;
   const expiresAt = now + quoteTtlMs;
   const payload = Buffer.from(JSON.stringify({ address, meters:quote.meters, rubles:quote.rubles, expiresAt })).toString("base64url");
   return { address, ...quote, expiresAt, token:payload+"."+sign(payload,key) };
@@ -27,7 +27,7 @@ export function verifyDelivery(token: string, key: string, now = Date.now(), all
   try {
     const { address, meters, rubles, expiresAt } = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
     if (typeof address !== "string" || !address || address.length > 300 || !Number.isSafeInteger(meters) || meters < 0 ||
-      (rubles !== undefined && (!Number.isSafeInteger(rubles) || rubles < 0)) || !Number.isSafeInteger(expiresAt) || (!allowExpired && expiresAt <= now)) return null;
+      (rubles !== undefined && (!Number.isSafeInteger(rubles) || rubles !== deliveryAmount(meters))) || !Number.isSafeInteger(expiresAt) || (!allowExpired && expiresAt <= now)) return null;
     return { address, meters, rubles: rubles ?? deliveryAmount(meters), expiresAt, token };
   } catch { return null; }
 }

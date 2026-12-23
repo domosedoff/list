@@ -68,3 +68,5 @@
   .contact { padding: 20px 15px; }
   .contactForm :global(.form-row) { grid-template-columns: minmax(0, 1fr); }
 }
+
+.profileDiagram { display: block; width: 120px; height: 90px; margin: 0 0 16px; color: #79512c; }

@@ -3,6 +3,8 @@ import { MaterialCards, MaterialLanding, MaterialSection } from "../material-lan
 import { contactConfiguration } from "../contacts/contact-version";
 import { resolveBusinessPhone } from "../../lib/business-phone";
 import { getPageContent } from "../../lib/site-content";
+import { falseBeamProfiles } from "../../lib/false-beam-profiles.mjs";
+import styles from "../material-landing.module.css";
 
 export const falseBeamsCopy = {
   title: "Деревянные фальшбалки на заказ",
@@ -62,6 +64,17 @@ export default async function FalseBeamsLanding() {
         { href: "/contacts", label: "Контакты и точка выдачи" },
       ]}
     >
+      <MaterialSection id="profiles" eyebrow="Форма сечения" title="Г-, П- и О-образные фальшбалки"
+        intro="Выберите форму и укажите размеры в запросе. Сечение и возможность изготовления согласуем по эскизу.">
+        <div className={styles.cards}>
+          {falseBeamProfiles.map(profile => <article className={styles.card} key={profile.id}>
+            <svg className={styles.profileDiagram} viewBox="0 0 120 90" aria-hidden="true">
+              <path d={profile.path} fill="none" stroke="currentColor" strokeWidth="10" strokeLinejoin="round" strokeLinecap="square" />
+            </svg>
+            <h3>{profile.title}</h3><p>{profile.description}</p>
+          </article>)}
+        </div>
+      </MaterialSection>
       <MaterialSection id="applications" eyebrow="01 / В интерьере" title="Где используют фальшбалки">
         <MaterialCards items={applications} />
       </MaterialSection>

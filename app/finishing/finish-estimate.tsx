@@ -31,7 +31,7 @@ export default function FinishEstimate() {
   const km = value("km");
   const painted = wood !== null && finish !== null ? wood + finish : null;
   const goods = area && painted !== null ? area * painted : null;
-  const delivery = km !== null ? Math.max(deliveryMinimumRub, Math.ceil(km * deliveryRateRubPerKm)) : null;
+  const delivery = km !== null ? Math.max(deliveryMinimumRub, Math.round(km * deliveryRateRubPerKm)) : null;
   const total = goods !== null && delivery !== null ? goods + delivery : null;
   return (
     <section className="finish-process page-shell section-space" aria-labelledby="estimate-heading" id="estimate">

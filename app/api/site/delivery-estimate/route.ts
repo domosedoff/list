@@ -2,6 +2,8 @@ import { assertSameOrigin, getSitePublicationConfig, readRequestBody, requestJso
 import { warehouseEstimateEnabled } from "../../../../lib/site-warehouse-estimate";
 
 import { signWarehouseDelivery } from "../../../../lib/site-delivery";
+import { approvedWarehouseQuote } from "../../../../lib/warehouse-delivery-quote.mjs";
+import { deliveryRateRubPerKm, deliveryMinimumRub } from "../../../site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -35,11 +37,8 @@ export async function POST(request: Request) {
       pieces.push(value);
     }
     const {quote} = JSON.parse(Buffer.concat(pieces).toString("utf8"));
-    const {meters,rubles,rateRubPerKm,minimumRub}=quote ?? {};
-    if (!Number.isSafeInteger(meters) || meters<0 || meters>500000 || !Number.isSafeInteger(rateRubPerKm) ||
-      rateRubPerKm<1 || rateRubPerKm>10000 || !Number.isSafeInteger(minimumRub) || minimumRub<0 || minimumRub>100000 ||
-      rubles!==Math.max(minimumRub,Math.round(meters*rateRubPerKm/1000))) return unavailable();
-    const estimate={meters,rubles,rateRubPerKm,minimumRub};
+    const estimate = approvedWarehouseQuote(quote, deliveryRateRubPerKm, deliveryMinimumRub);
+    if (!estimate) return unavailable();
     if (input.checkout === true) {
       const signed = signWarehouseDelivery(address,estimate,signing);
       return signed ? requestJson({quote:{...estimate,...signed}},200) : unavailable();
