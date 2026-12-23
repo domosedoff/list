@@ -25,7 +25,7 @@ import { readCart, saveCart } from "../../app/catalog/cart-storage.ts";
 import { GET as getCatalog } from "../../app/api/site/catalog/route.ts";
 import { POST as postStockValidation } from "../../app/api/site/stock-validation/route.ts";
 import { POST as postIntake } from "../../app/api/site/intake/route.ts";
-import { GET as getReceipt } from "../../app/api/site/intake/receipt/route.ts";
+import { POST as getReceipt } from "../../app/api/site/intake/receipt/route.ts";
 
 const NOW = Date.now();
 const ORIGIN = "https://list.example.test";
@@ -268,7 +268,7 @@ test("stock line builder accepts 100, rejects 101 atomically, and does not trunc
   assert.deepEqual(invalid, { lines: [], blocked: true, error: "invalid_cart" });
 });
 
-test("cart lines stay in tab memory only and are copied defensively", () => {
+test("cart lines stay within the tab and are copied defensively", () => {
   const line = cartLine();
   saveCart([line]);
   const loaded = readCart();
@@ -276,10 +276,10 @@ test("cart lines stay in tab memory only and are copied defensively", () => {
   loaded[0].finishes.push("mutated copy");
   assert.deepEqual(readCart(), [line]);
   const storage = readFileSync(new URL("../../app/catalog/cart-storage.ts", import.meta.url), "utf8");
-  assert.equal(storage.includes("sessionStorage.getItem"), false);
-  assert.equal(storage.includes("sessionStorage.setItem"), false);
+  assert.equal(storage.includes("sessionStorage.getItem"), true);
+  assert.equal(storage.includes("sessionStorage.setItem"), true);
   assert.equal(storage.includes("localStorage"), false);
-  assert.match(storage, /sessionStorage\.removeItem\(LEGACY_CART_KEY\)/u);
+  assert.match(storage, /sessionStorage\.removeItem\(STORAGE_KEY\)/u);
 });
 
 test("browser BFF response is byte-shape identical for every accepted platform status", async () => {
@@ -530,7 +530,7 @@ test("intake and receipt routes remain hard-disabled and never call upstream", a
   let calls = 0;
   globalThis.fetch = async () => { calls += 1; return jsonResponse({}); };
   const post = await postIntake(new Request(`${ORIGIN}/api/site/intake`, { method: "POST", body: JSON.stringify({ contact: { phone: "+70000000000" } }) }));
-  const receipt = await getReceipt(new Request(`${ORIGIN}/api/site/intake/receipt`, { headers: { origin: ORIGIN } }));
+  const receipt = await getReceipt(new Request(`${ORIGIN}/api/site/intake/receipt`, { method: "POST", headers: { origin: ORIGIN } }));
   assert.equal(post.status, 503);
   assert.deepEqual(await post.json(), { error: "intake_disabled" });
   assert.equal(receipt.status, 503);
@@ -558,8 +558,8 @@ test("no client module, API response, or test fixture emits token, stock quantit
   assert.equal(server.includes("localStorage"), false);
   assert.equal(server.includes("sessionStorage"), false);
   const cartStorage = readFileSync(new URL("app/catalog/cart-storage.ts", root), "utf8");
-  assert.equal(cartStorage.includes("sessionStorage.getItem"), false);
-  assert.equal(cartStorage.includes("sessionStorage.setItem"), false);
+  assert.equal(cartStorage.includes("sessionStorage.getItem"), true);
+  assert.equal(cartStorage.includes("sessionStorage.setItem"), true);
   assert.equal(cartStorage.includes("localStorage"), false);
   const clientModules = [
     "app/catalog/catalog-browser.tsx",

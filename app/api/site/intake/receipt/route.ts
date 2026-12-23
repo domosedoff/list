@@ -1,12 +1,5 @@
-const headers = {
-  "Cache-Control": "no-store, max-age=0",
-  "Pragma": "no-cache",
-  "Referrer-Policy": "no-referrer",
-  "X-Content-Type-Options": "nosniff",
-};
-
+import { handleSiteIntake } from "../../../../../lib/site-intake-adapter";
 export const dynamic = "force-dynamic";
-
-export async function GET(): Promise<Response> {
-  return Response.json({ error: "intake_disabled" }, { status: 503, headers });
+export async function POST(request: Request): Promise<Response> {
+  return handleSiteIntake(request, true);
 }

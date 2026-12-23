@@ -3,7 +3,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
-    image: listvennitsa-site:20261204-r6-catalog-ux-r1
+    image: listvennitsa-site:20261223-cart-yandex-r4
     container_name: listvennitsa-site
     init: true
     environment:
@@ -13,6 +13,11 @@ services:
     env_file:
       - path: /home/leadbot/listvennitsa-site/shared/site-api.env
         required: false
+      - path: /home/leadbot/listvennitsa-site/shared/delivery-estimate.env
+        required: false
+    volumes:
+      - /home/leadbot/listvennitsa-site/shared/osm-address-index-20261210.sqlite3:/app/address-index.sqlite3:ro
+      - /home/leadbot/listvennitsa-site/shared/public-delivery-data-20261210:/app/public/delivery-data:ro
     networks:
       - complexmedia_my_network
     labels:
@@ -22,6 +27,8 @@ services:
       traefik.http.routers.listvennitsa-site.entrypoints: websecure
       traefik.http.routers.listvennitsa-site.tls: "true"
       traefik.http.routers.listvennitsa-site.tls.certresolver: myresolver
+      traefik.http.routers.listvennitsa-site.middlewares: listvennitsa-noindex@docker
+      traefik.http.middlewares.listvennitsa-noindex.headers.customresponseheaders.X-Robots-Tag: noindex
       traefik.http.services.listvennitsa-site.loadbalancer.server.port: "3000"
     security_opt:
       - no-new-privileges:true
