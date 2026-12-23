@@ -32,6 +32,7 @@ export default function CartContents({ checkoutVersion, validationEnabled, deliv
   const [delivery, setDelivery] = useState<DeliveryChoice | null>(null);
   const [receipt, setReceipt] = useState("");
   const [checking, setChecking] = useState(false);
+  const [pendingIntake, setPendingIntake] = useState(false);
   const [message, setMessage] = useState("");
   const [messageError, setMessageError] = useState(false);
 
@@ -58,9 +59,12 @@ export default function CartContents({ checkoutVersion, validationEnabled, deliv
     unit:priced[index]?.basisUnit ?? "" }));
   const validation = buildStockValidationRequest(normalizedCart, productsBySku, feed.items);
   const duplicate = new Set(cart.map(line=>line.sku)).size !== cart.length;
-  const orderLines = !validation.blocked && feed.status === "fresh" && feed.mode === "live" && !duplicate
-    ? validation.lines.map(({sku,quantity,unit},index)=>({
-      sku,quantity,unit,requested_options:{finish:cart[index].finishes.join(", ").slice(0,80),color:cart[index].color.slice(0,80),grade:cart[index].grade.slice(0,80)}
+  // The server re-resolves every SKU. Unverified lines stay in the same request without a guessed conversion.
+  const orderLines = cart.length > 0 && cart.length <= 20 && !duplicate && cart.every(line =>
+    line.finishes.join(", ").length <= 80 && line.color.length <= 80 && line.grade.length <= 80)
+    ? cart.map((line,index)=>({
+      sku:line.sku,quantity:String(line.quantity),unit:priced[index]?.basisUnit ?? line.unit,
+      requested_options:{finish:line.finishes.join(", "),color:line.color,grade:line.grade}
     })) : null;
   const summary = priceCart(priced.map(line=>line?.lineKopecks ?? null), feed.mode === "live" ? rules : null);
   const goodsTotal = summary ? summary.total / 100 : null;
@@ -108,7 +112,7 @@ export default function CartContents({ checkoutVersion, validationEnabled, deliv
     <div className={styles.cartContents}>
       <div className={styles.cartTopline}>
         <h1>Корзина</h1>
-        {cart.length > 0 && <button type="button" disabled={checking} onClick={() => { saveCart([]); setMessage(""); }}>Очистить</button>}
+        {cart.length > 0 && <button type="button" disabled={checking || pendingIntake} onClick={() => { saveCart([]); setMessage(""); }}>Очистить</button>}
       </div>
 
       {feed.status === "stale" && <p className={styles.feedBanner} role="status">Данные о розничных ценах устарели; цены временно не отображаются.</p>}
@@ -141,12 +145,12 @@ export default function CartContents({ checkoutVersion, validationEnabled, deliv
                       {product?.kind === "timber" && <span>Количество целых досок — ориентир. Наличие подтвердит менеджер.</span>}
                     </div>
                     <div className={styles.cartQuantityControls} role="group" aria-label={`Количество: ${title}`}>
-                      <button className={styles.cartQuantityButton} type="button" aria-label={`Уменьшить количество: ${title}`} disabled={checking || decreaseDisabled} onClick={() => saveCart((current) => current.map((item) => item.id === line.id ? changeCartQuantity(item, -1, product) : item))}>−</button>
+                      <button className={styles.cartQuantityButton} type="button" aria-label={`Уменьшить количество: ${title}`} disabled={checking || pendingIntake || decreaseDisabled} onClick={() => saveCart((current) => current.map((item) => item.id === line.id ? changeCartQuantity(item, -1, product) : item))}>−</button>
                       <output className={styles.cartQuantityValue} aria-label={product?.kind === "timber" ? "Ориентир по целым доскам" : "Количество"}>
                         {product?.kind === "timber" ? "≈ " : ""}{formatQuantity(product?.kind === "timber" ? line.roundedQuantity : line.quantity)} {line.unit}
                       </output>
-                      <button className={styles.cartQuantityButton} type="button" aria-label={`Увеличить количество: ${title}`} disabled={checking || step === null} onClick={() => saveCart((current) => current.map((item) => item.id === line.id ? changeCartQuantity(item, 1, product) : item))}>+</button>
-                      <button className={styles.cartRemoveButton} type="button" aria-label={`Удалить ${title} из корзины`} disabled={checking} onClick={() => saveCart((current) => current.filter((item) => item.id !== line.id))}>×</button>
+                      <button className={styles.cartQuantityButton} type="button" aria-label={`Увеличить количество: ${title}`} disabled={checking || pendingIntake || step === null} onClick={() => saveCart((current) => current.map((item) => item.id === line.id ? changeCartQuantity(item, 1, product) : item))}>+</button>
+                      <button className={styles.cartRemoveButton} type="button" aria-label={`Удалить ${title} из корзины`} disabled={checking || pendingIntake} onClick={() => saveCart((current) => current.filter((item) => item.id !== line.id))}>×</button>
                     </div>
                   </li>
                 );
@@ -161,9 +165,9 @@ export default function CartContents({ checkoutVersion, validationEnabled, deliv
               {ruleText && <small>Розничная скидка на материалы: {ruleText}. Доставка в скидку не входит.</small>}
               {feed.mode==="live" && rules===null && <small>Скидка уточняется. Показана цена материалов до скидки.</small>}
             </section>
-            {duplicate && checkoutVersion && <p role="alert">Оставьте одну строку на артикул. Разные варианты отделки укажите в комментарии.</p>}
+
             {checkoutVersion ? <CheckoutForm version={checkoutVersion} deliveryEnabled={deliveryEnabled}
-              lines={orderLines} goodsTotal={goodsTotal} onBusy={setChecking} onPlaced={code=>{saveCart([]);setReceipt(code);}}/> : <>
+              lines={orderLines} goodsTotal={goodsTotal} onBusy={setChecking} onPendingChange={setPendingIntake} onPlaced={code=>{saveCart([]);setReceipt(code);}}/> : <>
               <AddressDelivery ready={deliveryEnabled} warehouse onEstimate={setDelivery} disabled={checking} />
               <p className={styles.cartNote}>Оформление через менеджера: <a href={businessPhone.href}>{businessPhone.label}</a>. Онлайн-оплаты и автоматического резерва пока нет.</p>
               {message && <p className={messageError ? styles.feedBanner : styles.addStatus} role={messageError ? "alert" : "status"}>{message}</p>}
@@ -171,7 +175,9 @@ export default function CartContents({ checkoutVersion, validationEnabled, deliv
                 {checking ? "Проверяем…" : "Проверить корзину"}
               </button> : <p className={styles.cartNote} role="status">Проверка количества сейчас недоступна. Передайте состав корзины менеджеру по телефону выше.</p>}
             </>}
-            {cart.length > 100 && <p className={styles.feedBanner} role="alert">За один раз можно передать не более 100 позиций.</p>}
+            {checkoutVersion && cart.length > 20 && <p className={styles.feedBanner} role="alert">В одной заявке может быть не более 20 позиций. Корзина сохранена, заявка не отправлена.</p>}
+            {checkoutVersion && duplicate && <p role="alert">Объедините одинаковые артикулы перед отправкой.</p>}
+            {!checkoutVersion && cart.length > 100 && <p className={styles.feedBanner} role="alert">За одну проверку можно передать не более 100 позиций.</p>}
             {feed.status === "fresh" && validation.blocked && validation.error !== "line_limit_exceeded" && <p className={styles.feedBanner} role="alert">Не удалось подтвердить точные позиции. Проверьте варианты в каталоге.</p>}
           </>
         ) : (

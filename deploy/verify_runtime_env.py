@@ -26,6 +26,8 @@ ALLOWED_KEYS = {
     "LIST_SITE_MAX_FEED_AGE_SECONDS",
     "LIST_SITE_STOCK_VALIDATION_TOKEN",
     "LIST_SITE_CHECKOUT_ENABLED",
+    "LIST_SITE_INTAKE_CONTRACT_ACK",
+    "LIST_YML_GENERATED_IMAGE_APPROVALS",
     "LIST_SITE_CONSENT_POLICY_VERSION",
     "LIST_YANDEX_GEOCODER_KEY",
     "LIST_YANDEX_ROUTER_KEY",
@@ -57,10 +59,26 @@ def _safe_environment_names(content: bytes) -> bool:
                 or any(char in value for char in "\x00\"'\\$#")):
             return False
         values[key] = value
+    if values.get("LIST_SITE_CHECKOUT_ENABLED") not in (None, "false", "true"):
+        return False
+    if values.get("LIST_SITE_CHECKOUT_ENABLED") == "true":
+        expected = ("site-publication-crm-catalog-mapping-20261126-r10@564e7e6f5a6bf350e17096e5fd068616887e295f1635068b5affc308d83b473c"
+                    "@0d32a80ad6813c84d4547d530432fa252cb11e3b1af5408f81c6e7799786cf96"
+                    "@7c18eba6f9698df54522e58ea32a5604b3904ce3b6b8f14c165c5ec787e0fea7")
+        if (values.get("LIST_SITE_RETAIL_FEED_ENABLED") != "true"
+                or values.get("LIST_SITE_INTAKE_CONTRACT_ACK") != expected
+                or not re.fullmatch(r"[\w.-]{1,80}", values.get("LIST_SITE_CONSENT_POLICY_VERSION", ""), re.ASCII)):
+            return False
     if values.get("LIST_YML_ENABLED") not in (None, "false", "true"):
         return False
     if values.get("LIST_YML_ENABLED") == "true":
         skus = values.get("LIST_YML_UNIT_SKUS", "").split(",")
+        approvals = values.get("LIST_YML_GENERATED_IMAGE_APPROVALS", "")
+        if approvals:
+            entries = [entry.rsplit("=", 1) for entry in approvals.split(",")]
+            if (any(len(entry) != 2 or entry[0] not in skus or not re.fullmatch(r"[0-9a-f]{64}", entry[1]) for entry in entries)
+                    or len({entry[0] for entry in entries}) != len(entries)):
+                return False
         if (values.get("LIST_SITE_RETAIL_FEED_ENABLED") != "true"
                 or values.get("LIST_SITE_STOCK_VALIDATION_ENABLED") != "true"
                 or not re.fullmatch(r"[A-Za-z0-9_-]{43}", values.get("LIST_SITE_STOCK_VALIDATION_TOKEN", ""))

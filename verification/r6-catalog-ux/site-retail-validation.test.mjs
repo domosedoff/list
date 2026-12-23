@@ -25,7 +25,7 @@ import { readCart, saveCart } from "../../app/catalog/cart-storage.ts";
 import { GET as getCatalog } from "../../app/api/site/catalog/route.ts";
 import { POST as postStockValidation } from "../../app/api/site/stock-validation/route.ts";
 import { POST as postIntake } from "../../app/api/site/intake/route.ts";
-import { GET as getReceipt } from "../../app/api/site/intake/receipt/route.ts";
+import { POST as getReceipt } from "../../app/api/site/intake/receipt/route.ts";
 
 const NOW = Date.now();
 const ORIGIN = "https://list.example.test";
@@ -530,7 +530,7 @@ test("intake and receipt routes remain hard-disabled and never call upstream", a
   let calls = 0;
   globalThis.fetch = async () => { calls += 1; return jsonResponse({}); };
   const post = await postIntake(new Request(`${ORIGIN}/api/site/intake`, { method: "POST", body: JSON.stringify({ contact: { phone: "+70000000000" } }) }));
-  const receipt = await getReceipt(new Request(`${ORIGIN}/api/site/intake/receipt`, { headers: { origin: ORIGIN } }));
+  const receipt = await getReceipt(new Request(`${ORIGIN}/api/site/intake/receipt`, { method: "POST", headers: { origin: ORIGIN } }));
   assert.equal(post.status, 503);
   assert.deepEqual(await post.json(), { error: "intake_disabled" });
   assert.equal(receipt.status, 503);

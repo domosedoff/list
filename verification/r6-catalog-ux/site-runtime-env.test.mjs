@@ -70,6 +70,7 @@ test("runtime guard limits names and never prints runtime env values", () => {
   const additional = ["LIST_SITE_CONTENT_FEED_ENABLED", "LIST_SITE_CHECKOUT_ENABLED", "LIST_SITE_CONSENT_POLICY_VERSION",
     "LIST_YANDEX_GEOCODER_KEY", "LIST_YANDEX_ROUTER_KEY", "LIST_DELIVERY_SIGNING_KEY",
     "LIST_SITE_WAREHOUSE_ESTIMATE_ENABLED", "LIST_SITE_WAREHOUSE_ESTIMATE_TOKEN",
+    "LIST_SITE_INTAKE_CONTRACT_ACK", "LIST_YML_GENERATED_IMAGE_APPROVALS",
     "LIST_YML_ENABLED", "LIST_YML_SHOP", "LIST_YML_COMPANY", "LIST_YML_UNIT_SKUS"];
   assert.deepEqual([...allowed].sort(), [...envKeys, ...additional].sort());
   assert.match(guard, /site_runtime_env=absent; integrations_disabled/u);

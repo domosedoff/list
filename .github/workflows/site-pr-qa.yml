@@ -51,21 +51,21 @@ jobs:
           import { copyFileSync, lstatSync, mkdirSync, readFileSync, realpathSync, rmSync } from "node:fs";
           import path from "node:path";
           const root = realpathSync(process.cwd());
-          const manifestPath = path.join(root, "release-evidence/cart-yandex-r5/RELEASE_MANIFEST.json");
-          const expectedManifestSha = "61c3abfc42dbf98ec0f6ca65ce58cc5df4909060f54db72724b1dacda5517dc6";
+          const manifestPath = path.join(root, "release-evidence/cart-yandex-r6/RELEASE_MANIFEST.json");
+          const expectedManifestSha = "3861d3b13d55022b2a2dcf667dbb6f54948c65db3c19426286e820a068313d2e";
           const bytes = readFileSync(manifestPath);
           const manifestSha = createHash("sha256").update(bytes).digest("hex");
           assert.equal(manifestSha, expectedManifestSha, "release manifest hash changed");
           const manifest = JSON.parse(bytes.toString("utf8"));
-          assert.equal(manifest.source_payload.file_count, 165);
-          assert.equal(manifest.source_payload.tree_sha256, "e87afab1a37137a3325e8de2fbc24bfcbed659d50412c61db937be5c6046317e");
+          assert.equal(manifest.source_payload.file_count, 172);
+          assert.equal(manifest.source_payload.tree_sha256, "d735eb6b0aec91a3cd1aeb016e89c1d6746cb70678ae9b838dea6f691160a4f3");
           const context = path.resolve(process.env.SITE_DOCKER_CONTEXT);
           const runnerTemp = realpathSync(process.env.RUNNER_TEMP);
           assert.ok(context.startsWith(runnerTemp + path.sep), "Docker context must stay under runner temp");
           rmSync(context, { recursive: true, force: true });
           mkdirSync(context, { recursive: true });
           const files = manifest.source_payload.files;
-          assert.equal(files.length, 165);
+          assert.equal(files.length, 172);
           for (const entry of files) {
             assert.equal(path.isAbsolute(entry.path), false);
             assert.equal(entry.path.split(/[\\/]/u).includes(".."), false);
@@ -82,7 +82,7 @@ jobs:
           }
           console.log(`manifest ${manifestSha}; source payload ${files.length} files verified`);
           NODE
-          image="listvennitsa-site:20261223-cart-yandex-r5"
+          image="listvennitsa-site:20261223-cart-yandex-r6"
           docker build --pull --file "$context/deploy/Dockerfile" --tag "$image" "$context"
           image_id="$(docker image inspect --format '{{.Id}}' "$image")"
           echo "image=$image" >> "$GITHUB_OUTPUT"
@@ -121,7 +121,7 @@ jobs:
           IMAGE_ID: ${{ steps.image.outputs.image_id }}
         run: |
           set -euo pipefail
-          manifest_sha="$(sha256sum release-evidence/cart-yandex-r5/RELEASE_MANIFEST.json | cut -d' ' -f1)"
+          manifest_sha="$(sha256sum release-evidence/cart-yandex-r6/RELEASE_MANIFEST.json | cut -d' ' -f1)"
           workflow_sha="$(sha256sum .github/workflows/site-pr-qa.yml | cut -d' ' -f1)"
           receipt="${RUNNER_TEMP}/site-pr-qa-receipt.json"
           PR_NUMBER="$PR_NUMBER" PR_HEAD_SHA="$PR_HEAD_SHA" IMAGE_ID="$IMAGE_ID" WORKFLOW_SHA="$workflow_sha" MANIFEST_SHA="$manifest_sha" node --input-type=module - "$receipt" <<'NODE'
@@ -155,7 +155,7 @@ jobs:
 
       - name: Upload QA receipt only
         if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@ea172f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: site-pr-qa-receipt-${{ github.run_id }}
           path: |
@@ -184,7 +184,7 @@ jobs:
             -C "$CONTEXT" -czf "$source_archive" .
           image_sha="$(sha256sum "$image_archive" | cut -d' ' -f1)"
           source_sha="$(sha256sum "$source_archive" | cut -d' ' -f1)"
-          manifest_sha="$(sha256sum release-evidence/cart-yandex-r5/RELEASE_MANIFEST.json | cut -d' ' -f1)"
+          manifest_sha="$(sha256sum release-evidence/cart-yandex-r6/RELEASE_MANIFEST.json | cut -d' ' -f1)"
           workflow_sha="$(sha256sum .github/workflows/site-pr-qa.yml | cut -d' ' -f1)"
           IMAGE="$IMAGE" IMAGE_ID="$IMAGE_ID" SOURCE_COMMIT="$SOURCE_COMMIT" \
             IMAGE_SHA="$image_sha" SOURCE_ARCHIVE_SHA="$source_sha" \
@@ -195,8 +195,8 @@ jobs:
             source_commit_sha: process.env.SOURCE_COMMIT,
             release_manifest_sha256: process.env.MANIFEST_SHA,
             workflow_sha256: process.env.WORKFLOW_SHA,
-            source_payload_tree_sha256: "e87afab1a37137a3325e8de2fbc24bfcbed659d50412c61db937be5c6046317e",
-            source_payload_file_count: 165,
+            source_payload_tree_sha256: "d735eb6b0aec91a3cd1aeb016e89c1d6746cb70678ae9b838dea6f691160a4f3",
+            source_payload_file_count: 172,
             image_ref: process.env.IMAGE,
             image_id: process.env.IMAGE_ID,
             image_archive_sha256: process.env.IMAGE_SHA,
@@ -221,7 +221,7 @@ jobs:
 
       - name: Upload exact main image delivery bundle
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@ea172f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: site-release-image-${{ github.run_id }}
           path: ${{ runner.temp }}/site-release-${{ github.run_id }}

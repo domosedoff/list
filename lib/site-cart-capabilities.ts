@@ -1,11 +1,10 @@
 import { getSitePublicationConfig, siteStockValidationConfigured } from "./site-public-api";
+import { INTAKE_REFERENCE } from "./site-intake-protocol";
 
-// The pinned sale/stock contract contains no reviewed intake operation.
-// A future separately reviewed intake contract must supply this pin before enabling POST.
-const INTAKE_CONTRACT_SHA256: string | null = null;
-
+// This acknowledgment must be set only after the exact platform deployment and profile are reviewed.
 export function siteCheckoutVersion(): string | null {
-  if (!INTAKE_CONTRACT_SHA256 || process.env.LIST_SITE_CHECKOUT_ENABLED !== "true") return null;
+  if (process.env.LIST_SITE_CHECKOUT_ENABLED !== "true" || process.env.LIST_SITE_RETAIL_FEED_ENABLED !== "true"
+    || process.env.LIST_SITE_INTAKE_CONTRACT_ACK !== INTAKE_REFERENCE) return null;
   const version = process.env.LIST_SITE_CONSENT_POLICY_VERSION ?? "";
   if (!/^[\w.-]{1,80}$/u.test(version)) return null;
   try { getSitePublicationConfig(); return version; } catch { return null; }

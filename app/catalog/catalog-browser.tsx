@@ -10,6 +10,7 @@ import type { PublicSiteCatalogItem } from "../../lib/site-public-api";
 import { CatalogFamilyPhoto } from "./catalog-family-photo";
 import type { CatalogFamilyImages } from "../../lib/site-family-images";
 import { photosForVariant } from "./variant-photos";
+import { generatedProductImage } from "../../lib/generated-product-images.mjs";
 import styles from "./catalog.module.css";
 import { businessPhone } from "../../lib/business-phone";
 import { gnaturePalette, toneCode, tones, type Tone } from "../finishing/colors";
@@ -88,6 +89,7 @@ function ProductProfileCard({
   const feedItem = findPublishedVariant(feedItems, selected);
   const measurement = measurementChoice ?? (feedItem && isLinearPriceUnit(feedItem.price.basis_unit) ? "linear" : "area");
   const photos = feedStatus === "fresh" && feedItem ? photosForVariant(selected, variants) : [];
+  const generatedImage = !photos.length && feedStatus === "fresh" && feedItem ? generatedProductImage(selected) : null;
   const klyaymerIllustration = !photos.length && feedStatus === "fresh" && feedItem
     && (selected.sku === "41KM-0013" || selected.sku === "41KM-0014");
 
@@ -312,6 +314,11 @@ function ProductProfileCard({
               </figure>
             ))}
           </div>
+        ) : generatedImage ? (
+          <figure className={styles.variantPhoto}>
+            <img className={styles.skuPhoto} src={generatedImage.path} alt={"Иллюстрация " + selected.title} loading="lazy" />
+            <figcaption>Иллюстрация, созданная ИИ. Внешний вид древесины может отличаться.</figcaption>
+          </figure>
         ) : klyaymerIllustration ? (
           <figure className={styles.variantPhoto}>
             <img className={styles.skuPhoto} src="/catalog-illustrations/klyaymer.webp"
